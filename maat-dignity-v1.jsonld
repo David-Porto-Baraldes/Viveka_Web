@@ -14,6 +14,7 @@
     "MaatUniversalJusticeLifecycleCredential": "maat:MaatUniversalJusticeLifecycleCredential",
     "MaatPacioliVeritasCredential": "maat:MaatPacioliVeritasCredential",
     "MaatScholarlyVeritasCredential": "maat:MaatScholarlyVeritasCredential",
+    "MaatSacredEquationCrownCredential": "maat:MaatSacredEquationCrownCredential",
     "serialNumber": {
       "@id": "maat:serialNumber",
       "@type": "xsd:string"
@@ -457,6 +458,75 @@
     },
     "mostNsfcGovernmentAuditClaimed": {
       "@id": "maat:mostNsfcGovernmentAuditClaimed",
+      "@type": "xsd:boolean"
+    },
+    "coronaSpec": {
+      "@id": "maat:coronaSpec",
+      "@type": "xsd:string"
+    },
+    "sacredEquationFormula": {
+      "@id": "maat:sacredEquationFormula",
+      "@type": "xsd:string"
+    },
+    "sacredEquationCrownScore100": {
+      "@id": "maat:sacredEquationCrownScore100",
+      "@type": "xsd:integer"
+    },
+    "coronaLawsVerified": {
+      "@id": "maat:coronaLawsVerified",
+      "@container": "@list",
+      "@type": "xsd:string"
+    },
+    "peripheralSpheresCount": {
+      "@id": "maat:peripheralSpheresCount",
+      "@type": "xsd:integer"
+    },
+    "activeFoliosCount": {
+      "@id": "maat:activeFoliosCount",
+      "@type": "xsd:integer"
+    },
+    "ca0sVitalityQ": {
+      "@id": "maat:ca0sVitalityQ",
+      "@type": "xsd:string"
+    },
+    "ordreOfAm0rQ": {
+      "@id": "maat:ordreOfAm0rQ",
+      "@type": "xsd:string"
+    },
+    "f0cSynthesisQ": {
+      "@id": "maat:f0cSynthesisQ",
+      "@type": "xsd:string"
+    },
+    "granaryShareQ": {
+      "@id": "maat:granaryShareQ",
+      "@type": "xsd:string"
+    },
+    "humanStewardshipQ": {
+      "@id": "maat:humanStewardshipQ",
+      "@type": "xsd:string"
+    },
+    "verifiedCodexAnchorsCount": {
+      "@id": "maat:verifiedCodexAnchorsCount",
+      "@type": "xsd:integer"
+    },
+    "drbgCommitmentSha256": {
+      "@id": "maat:drbgCommitmentSha256",
+      "@type": "xsd:string"
+    },
+    "twelveFoliosMerkleRoot": {
+      "@id": "maat:twelveFoliosMerkleRoot",
+      "@type": "xsd:string"
+    },
+    "crownHitlVerified": {
+      "@id": "maat:crownHitlVerified",
+      "@type": "xsd:boolean"
+    },
+    "fips1403CertifiedClaimed": {
+      "@id": "maat:fips1403CertifiedClaimed",
+      "@type": "xsd:boolean"
+    },
+    "governmentRegulatoryAuditClaimed": {
+      "@id": "maat:governmentRegulatoryAuditClaimed",
       "@type": "xsd:boolean"
     }
   }

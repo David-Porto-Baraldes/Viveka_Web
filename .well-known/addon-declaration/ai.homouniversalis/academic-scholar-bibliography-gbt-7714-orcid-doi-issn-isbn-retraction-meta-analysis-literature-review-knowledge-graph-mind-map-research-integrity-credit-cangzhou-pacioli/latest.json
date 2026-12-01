@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "ai.homouniversalis/academic-scholar-bibliography-gbt-7714-orcid-doi-issn-isbn-retraction-meta-analysis-literature-review-knowledge-graph-mind-map-research-integrity-credit-cangzhou-pacioli",
+  "version": "1.14.0",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-fuqIaEPdsLaO1IbTV106vjJVJheApLSxEeXJmlMSCsk=",
+    "extras": "sha256-/mNSF0kJljEdUeigaVHB1IYcWlwLeIfV6FSx/O74V/A="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp/diamond"
+    }
+  ],
+  "contact": "mailto:david@homouniversalis.ai",
+  "issuedAt": "2026-12-01T18:55:00Z",
+  "expiresAt": "2027-05-30T18:55:00Z",
+  "key": {
+    "method": "http",
+    "domain": "homouniversalis.ai",
+    "alg": "ed25519",
+    "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
+  },
+  "signature": "BXinoLpsZ5OYOw+0y3/rP5fvF9Ud5tLEbA3ktAJOuGboBLkAJVt2GxVDwTxZM4fzdXMEzsnq4CfvaoC4SLuMAQ=="
+}

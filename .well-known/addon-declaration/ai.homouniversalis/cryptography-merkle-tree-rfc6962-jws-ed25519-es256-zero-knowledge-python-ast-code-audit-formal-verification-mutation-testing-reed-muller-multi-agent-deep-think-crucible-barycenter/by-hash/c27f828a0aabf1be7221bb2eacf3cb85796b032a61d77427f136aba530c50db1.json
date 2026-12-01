@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "ai.homouniversalis/cryptography-merkle-tree-rfc6962-jws-ed25519-es256-zero-knowledge-python-ast-code-audit-formal-verification-mutation-testing-reed-muller-multi-agent-deep-think-crucible-barycenter",
+  "version": "1.14.0",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-fuqIaEPdsLaO1IbTV106vjJVJheApLSxEeXJmlMSCsk=",
+    "extras": "sha256-/mNSF0kJljEdUeigaVHB1IYcWlwLeIfV6FSx/O74V/A="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp/diamond?pillar=cryptography-ast"
+    }
+  ],
+  "contact": "mailto:david@homouniversalis.ai",
+  "issuedAt": "2026-12-01T18:55:00Z",
+  "expiresAt": "2027-05-30T18:55:00Z",
+  "key": {
+    "method": "http",
+    "domain": "homouniversalis.ai",
+    "alg": "ed25519",
+    "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
+  },
+  "signature": "cjBfrizHe/VvJp3+EQJ4TSY65oqyUCXrBoajBdaCoyKq8EEmjVorwBwK7V60t69eEIkkA7yynSs2jkSZm1N9Cw=="
+}

@@ -3,7 +3,7 @@ name: "Homo Universalis — Viveka"
 url: "https://github.com/David-Porto-Baraldes/Viveka_Web"
 landingURL: "https://homouniversalis.ai"
 softwareVersion: "1.6.0"
-releaseDate: "2026-11-28"
+releaseDate: "2026-12-01"
 platforms:
   - web
   - linux
@@ -59,8 +59,8 @@ description:
       - "Deterministic Swiss Ephemeris (pyswisseph) planetary & house calculation in < 1.5 ms"
       - "7-Wisdoms cross-cultural calendar synthesis (Western, Mayan Tzolkin, Vedic Jyotish, Chinese BaZi/Wu Xing, I-Ching, Kabbalah, Pythagorean)"
       - "Linux Foundation / AAIF Agent2Agent (A2A v1.0 & v0.3.0) with RFC 8785 JCS + RFC 7515 ES256 JWS signatures"
-      - "Dual Sovereign MCP Streamable HTTP servers: /mcp (4 ephemeris & 7-Wisdoms tools) and /mcp/diamond (12 Grade-A cryptographic, ROS 2, MPC, fairness, Pacioli accounting & scholarly bibliography tools)"
-      - "The Diamond Forge (/oracle/diamond & /api/sfumato/diamond-budget): Stella Octangula in Q^3, Reed-Muller RM(1,3) antipodal code, 4 Spiral Turns + 10 Supreme Tribunals (9..46 Deep Think calls), 12 Living Leonardo Folios (I..XII) & AST Kintsugi verifier"
+      - "Dual Sovereign MCP Streamable HTTP servers: /mcp (4 ephemeris & 7-Wisdoms tools) and /mcp/diamond (13 Grade-A cryptographic, ROS 2, MPC, fairness, Pacioli accounting, scholarly bibliography & 12+1 Sacred Equation synthesis tools)"
+      - "The Diamond Forge (/oracle/diamond & /api/sfumato/diamond-budget): Stella Octangula in Q^3, Reed-Muller RM(1,3) antipodal code, 4 Spiral Turns + 10 Supreme Tribunals (9..46 Deep Think calls), 13 Living Leonardo Folios (I..XIII) & AST Kintsugi verifier"
       - "Rule 14 Zero-Knowledge Privacy (automatic PII/date/key masking)"
     awards:
       - "Linux Foundation OpenSSF Best Practices Gold Badge (#16118 — 100% Gold / 300% tiered)"

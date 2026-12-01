@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "ai.homouniversalis/astrologia-horoscopo-carta-natal-sinastria-oraculo-efemerides-constelaciones-familiares-tarot-bazi-maya-ching-cabala-diseno-humano-arquetipos-espiritual-alma-destino-ancestors",
+  "version": "1.5.3",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-XjNfOFJsqzhr+REpx3qBvGBgu/8Ci3K81bzz8iA9cEI=",
+    "extras": "sha256-d4EUWkhAbl5NV/lvvGTZGlaMU4ayVr/Tse+inYHlsS0="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp?pillar=hispano"
+    }
+  ],
+  "contact": "mailto:david@homouniversalis.ai",
+  "issuedAt": "2026-12-01T18:55:00Z",
+  "expiresAt": "2027-05-30T18:55:00Z",
+  "key": {
+    "method": "http",
+    "domain": "homouniversalis.ai",
+    "alg": "ed25519",
+    "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
+  },
+  "signature": "0RMNIeHDF4g/WAcZSPotBkFpGR6W5iC/U6kWOUOligocJdEk/tuZQztjsafod5uefZ47XlTHJTsSkWjAH0yJDw=="
+}
