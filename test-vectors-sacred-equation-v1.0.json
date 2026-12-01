@@ -1,0 +1,156 @@
+{
+  "format": "hu-equatio-coronae-test-vectors",
+  "spec": "HU-EQUATIO-CORONAE/v1.0",
+  "sacred_equation": "F0c=Ca0s*0rdre(Am0r_Un1f1cat_Etern)",
+  "vector_set_version": "1.0.0",
+  "url": "https://homouniversalis.ai/codex/test-vectors/sacred-equation-v1.0.json",
+  "folio_url": "https://homouniversalis.ai/oracle/equacio",
+  "license": "Apache-2.0",
+  "zero_float_invariant": true,
+  "vectors_count": 8,
+  "vectors": [
+    {
+      "id": "EC-TV-001",
+      "law": "C1",
+      "title": "NIST SP 800-90B RCT/APT Entropy Health, Gini-Simpson Vitality & 32-Bit Unbiased HMAC-DRBG",
+      "expected": {
+        "samples_count": 32,
+        "max_rct_run": 1,
+        "max_apt_count": 1,
+        "ca0s_vitality_q": "31/32",
+        "draw_span": 100003,
+        "drbg_commitment_sha256": "8840912b5fbc30a8b38eee68f99d3e69824edf38a358b6e3bc91e86b34485935",
+        "verified": true
+      }
+    },
+    {
+      "id": "EC-TV-002",
+      "law": "C2a",
+      "title": "12 + 1 Pythagorean Rational Kissing Shell in Q^3 & Exact (0, 0, 0) Barycenter",
+      "expected": {
+        "peripheral_spheres_count": 12,
+        "central_sphere_origin_q3": [
+          "0",
+          "0",
+          "0"
+        ],
+        "min_pairwise_d2_q": "3098/2809",
+        "twelve_folios_merkle_root": "1479fdb4947733890e8b4bc9687aaf0d98ae39c3dce598500a565d2ba019e638",
+        "verified": true
+      }
+    },
+    {
+      "id": "EC-TV-003",
+      "law": "C2b",
+      "title": "Extended Binary Golay [24, 12, 8]_2 Encoding, <= 3-Bit Correction & Weight-4 Syndrome Halt",
+      "expected": {
+        "golay24_encode_1": 8384513,
+        "golay24_encode_4095": 16777215,
+        "decode_1_error": [
+          1443,
+          1,
+          true
+        ],
+        "decode_3_errors": [
+          1443,
+          3,
+          true
+        ],
+        "decode_4_errors_halt": [
+          -1,
+          4,
+          false
+        ]
+      }
+    },
+    {
+      "id": "EC-TV-004",
+      "law": "C3",
+      "title": "Persephone-Demeter 1/2 + 1/4 + 1/4 Covenant, >= 1/2 Human Crown Stewardship & Vault Sanctuary",
+      "expected": {
+        "granary_total_q": "1/2",
+        "human_stewardship_q": "4/5",
+        "vault_flows_verified": 2,
+        "word_count": 20,
+        "budget_b": 64,
+        "c_levels": 1,
+        "verified": true
+      }
+    },
+    {
+      "id": "EC-TV-005",
+      "law": "C4",
+      "title": "Sacred Equation Synthesis F0c = Ca0s * 0rdre(Am0r) = 217/256, Bilinearity & CA/ES/EN/ZH Diapason",
+      "expected": {
+        "sacred_equation": "F0c=Ca0s*0rdre(Am0r_Un1f1cat_Etern)",
+        "ca0s_vitality_q": "31/32",
+        "ordre_of_am0r_q": "7/8",
+        "f0c_q": "217/256",
+        "bilinear_homomorphism_verified": true,
+        "languages_verified": [
+          "ca",
+          "en",
+          "es",
+          "zh"
+        ],
+        "verified": true
+      }
+    },
+    {
+      "id": "EC-TV-006",
+      "law": "C5",
+      "title": "GB 45438-2025 + EU AI Act Art. 50(2) JCS Implicit Metadata & TC260 v3.0 Crown Guardian HITL",
+      "expected": {
+        "implicit_metadata_sha256": "f817049b5906ad429e6d843a33c109ca71fa6ce795c9256aa330492329af3f66",
+        "agent_id": "agent-viveka-corona-13",
+        "crown_guardian_id": "guardian-corona-david-01",
+        "human_hitl_approved": true,
+        "verified": true
+      }
+    },
+    {
+      "id": "EC-TV-007",
+      "law": "C6",
+      "title": "Cross-Folio I..XII Codex Anchors, ORCID/ISSN/ISBN-13 Checksums & RFC 6962 Inclusion Proofs",
+      "expected": {
+        "verified_anchors_count": 3,
+        "verified_merkle_witnesses_count": 3,
+        "orcid_valid": true,
+        "issn_valid": true,
+        "isbn13_valid": true,
+        "verified": true
+      }
+    },
+    {
+      "id": "EC-TV-008",
+      "law": "C7",
+      "title": "Hex-Free Law U2 Humble Crystal Verified Facts & Cryptographic Commitments Isolation",
+      "expected": {
+        "evaluation_id": "EVAL-CORONA-XIII-2026-Q4",
+        "verified_facts": {
+          "evaluation_id": "EVAL-CORONA-XIII-2026-Q4",
+          "sacred_equation": "F0c=Ca0s*0rdre(Am0r_Un1f1cat_Etern)",
+          "peripheral_spheres_count": 12,
+          "active_folios_count": 12,
+          "verified_anchors_count": 3,
+          "terms_locked_count": 1,
+          "ca0s_vitality_q": "31/32",
+          "granary_total_q": "1/2",
+          "ordre_of_am0r_q": "7/8",
+          "f0c_q": "217/256",
+          "human_stewardship_q": "4/5",
+          "explicit_user_label": "AI-assisted thirteenth-sphere synthesis verified under human Crown Guardian oversight.",
+          "crown_summary": "Twelve rational icosahedral Folios kiss the thirteenth central sphere uniting chaos, Golay order, and eternal love into 217/256 sovereign fire.",
+          "f0c_effective_q": "217/256"
+        },
+        "humble_crystal_hex_free": true,
+        "cryptographic_commitments": {
+          "drbg_commitment_sha256": "8840912b5fbc30a8b38eee68f99d3e69824edf38a358b6e3bc91e86b34485935",
+          "twelve_folios_merkle_root": "1479fdb4947733890e8b4bc9687aaf0d98ae39c3dce598500a565d2ba019e638",
+          "implicit_metadata_sha256": "f817049b5906ad429e6d843a33c109ca71fa6ce795c9256aa330492329af3f66"
+        },
+        "eligible_for_w3c_vc": true
+      }
+    }
+  ]
+}

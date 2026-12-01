@@ -2591,6 +2591,95 @@
           }
         }
       }
+    },
+    "/api/sfumato/sacred-equation": {
+      "get": {
+        "operationId": "sacred_equation_get",
+        "summary": "HU-EQUATIO-CORONAE v1.0 Public Notary Specimen & Living Folio XIII Self-Test (12 + 1 13th Central Sphere in Q^3, Golay [24,12,8]_2, NIST DRBG & F0c = 217/256 Synthesis)",
+        "parameters": [
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["ca", "es", "en", "zh"],
+              "default": "en"
+            }
+          },
+          {
+            "name": "interruption",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["none", "human_crown_veto", "entropy_health_abort", "golay_syndrome_halt", "granary_covenant_breach", "cost_zero_stop"],
+              "default": "none"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Purpose-bound ES256 JWS server attestation with 5 Crown Synthesis Rings, W3C VC 2.0 MaatSacredEquationCrownCredential, exact rational F0c = 217/256 synthesis, RFC 6962 Twelve-Folio Merkle root, and 32/32 mutant self-test.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "spec": { "type": "string", "example": "HU-DIAMOND/v2" },
+                    "corona_spec": { "type": "string", "example": "HU-EQUATIO-CORONAE/v1.0" },
+                    "folio_id": { "type": "string", "example": "folio-XIII-equatio-coronae-sacred-equation" },
+                    "sacred_equation_grade": { "type": "string", "example": "A+ (self-assessed)" },
+                    "passes_internal_crown_criteria": { "type": "boolean" },
+                    "five_crown_rings": { "type": "object" },
+                    "credential": { "type": ["object", "null"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "postSacredEquationAudit",
+        "summary": "Self-Assess a 12 + 1 Central Sphere Multi-Folio Synthesis Trace under HU-EQUATIO-CORONAE v1.0 (Laws C1..C7, NIST SP 800-90B/90A DRBG, Golay [24,12,8]_2, Granary 1/2 & TC260 Crown HITL)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "crown_name": { "type": "string", "example": "Homo Universalis 13th Central Sphere — Equatio Coronae" },
+                  "agent_domain": { "type": "string", "example": "homouniversalis.ai" },
+                  "interruption": { "type": "string", "enum": ["none", "human_crown_veto", "entropy_health_abort", "golay_syndrome_halt", "granary_covenant_breach", "cost_zero_stop"], "default": "none" },
+                  "lang": { "type": "string", "enum": ["ca", "es", "en", "zh"], "default": "en" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed ES256 JWS audit receipt and W3C VC 2.0 MaatSacredEquationCrownCredential when all 7 crown laws pass.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "spec": { "type": "string", "example": "HU-DIAMOND/v2" },
+                    "corona_spec": { "type": "string", "example": "HU-EQUATIO-CORONAE/v1.0" },
+                    "sacred_equation_grade": { "type": "string", "example": "A+ (self-assessed)" },
+                    "passes_internal_crown_criteria": { "type": "boolean" },
+                    "five_crown_rings": { "type": "object" },
+                    "credential": { "type": ["object", "null"] }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

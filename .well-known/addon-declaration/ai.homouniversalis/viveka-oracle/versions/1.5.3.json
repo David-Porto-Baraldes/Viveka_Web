@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "ai.homouniversalis/viveka-oracle",
+  "version": "1.5.3",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-XjNfOFJsqzhr+REpx3qBvGBgu/8Ci3K81bzz8iA9cEI=",
+    "extras": "sha256-d4EUWkhAbl5NV/lvvGTZGlaMU4ayVr/Tse+inYHlsS0="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp"
+    }
+  ],
+  "contact": "mailto:david@homouniversalis.ai",
+  "issuedAt": "2026-12-01T18:55:00Z",
+  "expiresAt": "2027-05-30T18:55:00Z",
+  "key": {
+    "method": "http",
+    "domain": "homouniversalis.ai",
+    "alg": "ed25519",
+    "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
+  },
+  "signature": "BVKdlYDCjCUEO4z7sZETPF7l8uVHfUGkTyhbhpuEvjnBeZNOXp2VILgizYSmX2OOMV+0TKBykT3KsRBOSb8lBQ=="
+}

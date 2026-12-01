@@ -25,11 +25,12 @@ abstract: >-
   HU-SOVEREIGN-SHIELD v1.0
   & HU-SOVEREIGN-BEACON engine (/api/sfumato/sovereign-shield: RFC 6962 Certificate
   Transparency Merkle Audit Trees, Three-Ring Zero-Knowledge Dignity Receipts, and
-  Persephone & Demeter Exact Rational Solidarity Algebra), and the 12 Living Leonardo
-  Folios (Folios I..XII on /mcp/diamond: 12 Grade-A tools spanning W3C VC 2.0 Ma'at,
+  Persephone & Demeter Exact Rational Solidarity Algebra), and the 13 Living Leonardo
+  Folios (Folios I..XIII on /mcp/diamond: 13 Grade-A tools spanning W3C VC 2.0 Ma'at,
   ROS 2 Embodied Symbiosis, Unified Consciousness, A2A-MCP Symbiotic Bridge, Post-Quantum
   Provenance, BGW MPC Barycenter, Universal Justice, Pacioli Double-Entry & RAG Veritas,
-  and Cangzhou Leonardo Scholarly Bibliography & Knowledge Graph). Speaks the Linux Foundation
+  Cangzhou Leonardo Scholarly Bibliography & Knowledge Graph, and the 13th Central Sphere
+  12+1 Sacred Equation Synthesis). Speaks the Linux Foundation
   / AAIF Agent2Agent (lf.a2a.v1 v1.0.0 & v0.3.0 with RFC 8785 JCS + RFC 7515 ES256 JWS
   signatures) and Model Context Protocol (MCP 2026-07-28). Awarded Linux Foundation
   OpenSSF Best Practices Gold Badge (#16118 — 300% tiered) and Glama TDQS Grade A.
@@ -63,4 +64,4 @@ identifiers:
   - type: swh
     value: "swh:1:snp:e3fb7d94dfe1fa61308567357599cbbb7738e4bf"
     description: "UNESCO Software Heritage Persistent Archival Snapshot"
-date-released: "2026-11-28"
+date-released: "2026-12-01"

@@ -67,5 +67,22 @@
   "prompts": [
     "seed_of_life_7_wisdoms_reading",
     "soul_synastry_3d_reading"
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "addonDeclaration": {
+        "url": "https://homouniversalis.ai/.well-known/addon-declaration/ai.homouniversalis/viveka-oracle/by-hash/c8c33378d527de7f87e26fd7470f79b08e87013faa51205cba227eb3b9d55fb0.json",
+        "hash": "sha256:c8c33378d527de7f87e26fd7470f79b08e87013faa51205cba227eb3b9d55fb0"
+      },
+      "dev.modelmarket.histor/tool-sets": {
+        "mtl": "1",
+        "sets": [
+          {
+            "digest": "sha256-XjNfOFJsqzhr+REpx3qBvGBgu/8Ci3K81bzz8iA9cEI=",
+            "count": 4
+          }
+        ]
+      }
+    }
+  }
 }
