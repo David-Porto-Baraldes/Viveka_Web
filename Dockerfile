@@ -9,4 +9,4 @@ RUN pip install --no-cache-dir --require-hashes -r /app/requirements.txt
 COPY . /app
 
 EXPOSE 8080
-CMD ["python3", "main.py", "--stdio"]
+CMD ["python3", "main.py", "--host", "0.0.0.0", "--port", "8080"]

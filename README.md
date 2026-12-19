@@ -141,11 +141,12 @@ You can run the complete MCP & A2A Swiss Ephemeris server locally with zero exte
 git clone https://github.com/David-Porto-Baraldes/Viveka_Web.git
 cd Viveka_Web
 
-# 2. Install Python dependencies (includes pyswisseph, fastapi, uvicorn, cryptography)
-pip install -r requirements.txt
+# 2. Install the single SHA-256 hash-pinned dependency (`pyswisseph==2.10.3.2`)
+pip install --require-hashes -r requirements.txt
 
-# 3. Start the FastAPI / MCP server on port 8080
-uvicorn main:app --host 0.0.0.0 --port 8080
+# 3. Start the zero-dependency Streamable HTTP MCP server on port 8080
+#    (Optional: if you use uvicorn/FastAPI, `uvicorn main:app --host 0.0.0.0 --port 8080` is also supported)
+python3 main.py --host 0.0.0.0 --port 8080
 
 # 4. Query your local MCP server at http://localhost:8080/mcp
 curl -sS -X POST http://localhost:8080/mcp \
@@ -153,7 +154,13 @@ curl -sS -X POST http://localhost:8080/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
 ```
 
-Or run via **Docker**:
+Or run in **stdio** mode (for Claude Desktop / `mcp-proxy` / stdio transports):
+
+```bash
+python3 main.py --stdio
+```
+
+Or run via **Docker** (Streamable HTTP on port `8080` by default, or pass `--stdio` for stdio clients):
 
 ```bash
 docker build -t viveka-oracle-mcp .

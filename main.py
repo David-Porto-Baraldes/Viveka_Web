@@ -27,10 +27,12 @@ Supports:
 
 from __future__ import annotations
 
+import argparse
+from datetime import datetime, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 import sys
-from datetime import datetime, timezone
 from typing import Any
 
 try:
@@ -404,14 +406,35 @@ def _compute_single_soul_profile(
     }
 
 
+async def _std_asgi_app(scope: dict[str, Any], receive: Any, send: Any) -> None:
+    """Zero-dependency ASGI 3.0 fallback so `uvicorn main:app` works even without `fastapi` installed."""
+    if scope.get("type") != "http":
+        return
+    method = str(scope.get("method") or "GET").upper()
+    path = str(scope.get("path") or "/").rstrip("/") or "/"
+    body_chunks: list[bytes] = []
+    while True:
+        msg = await receive()
+        if msg.get("type") == "http.request":
+            body_chunks.append(msg.get("body", b""))
+            if not msg.get("more_body", False):
+                break
+        elif msg.get("type") == "http.disconnect":
+            return
+    status, hdrs, out_bytes = _handle_raw_http_request(method, path, b"".join(body_chunks))
+    raw_hdrs = [(k.lower().encode("latin-1"), v.encode("latin-1")) for k, v in hdrs.items()]
+    await send({"type": "http.response.start", "status": status, "headers": raw_hdrs})
+    await send({"type": "http.response.body", "body": b"" if method == "HEAD" else out_bytes})
+
+
 app = (
     FastAPI(
         title="Homo Universalis — Viveka Oracle MCP Server",
-        version="1.6.0",
+        version="1.18.0",
         description="Deterministic 7-Wisdoms Swiss Ephemeris (`pyswisseph`) Model Context Protocol (MCP) & Agent2Agent (A2A) Server.",
     )
     if FastAPI is not None
-    else None
+    else _std_asgi_app
 )
 
 
@@ -475,7 +498,7 @@ async def legion_passport_endpoint() -> Response:
     return Response(content="lp0_dadf87de48174fb1b1a563c7f480ee00\n", media_type="text/plain; charset=utf-8", headers=CORS_HEADERS)
 
 
-if app is not None:
+if FastAPI is not None and app is not None:
     app.add_api_route("/mcp", mcp_endpoint, methods=["GET", "HEAD", "POST", "DELETE", "OPTIONS"])
     app.add_api_route("/.well-known/legion-passport.txt", legion_passport_endpoint, methods=["GET", "HEAD"], include_in_schema=False)
     for _lic_p in ("/LICENSE", "/LICENSE.txt", "/license", "/license.txt"):
@@ -702,5 +725,112 @@ def run_stdio_mcp_server() -> None:
         pass
 
 
+def _handle_raw_http_request(method: str, path: str, raw_body: bytes) -> tuple[int, dict[str, str], bytes]:
+    """Pure-stdlib Streamable HTTP handler for `/mcp`, `/healthz`, `/LICENSE`, `/NOTICE` & `/.well-known/*`."""
+    norm_path = path.split("?", 1)[0].rstrip("/") or "/"
+    if method == "OPTIONS":
+        return 204, dict(CORS_HEADERS), b""
+    if norm_path in ("/", "/health", "/healthz"):
+        doc = {"status": "ok", "server": "viveka-homo-universalis-oracle", "version": "1.18.0", "mcp_endpoint": "/mcp"}
+        return 200, {**CORS_HEADERS, "Content-Type": "application/json; charset=utf-8"}, json.dumps(doc).encode("utf-8")
+    if norm_path in ("/LICENSE", "/LICENSE.txt", "/license", "/license.txt"):
+        for cand in ("LICENSE", "LICENSES/Apache-2.0.txt"):
+            if os.path.exists(cand):
+                with open(cand, "rb") as fh:
+                    return 200, {**CORS_HEADERS, "Content-Type": "text/plain; charset=utf-8"}, fh.read()
+        return 404, dict(CORS_HEADERS), b""
+    if norm_path in ("/NOTICE", "/NOTICE.txt", "/notice", "/notice.txt"):
+        if os.path.exists("NOTICE"):
+            with open("NOTICE", "rb") as fh:
+                return 200, {**CORS_HEADERS, "Content-Type": "text/plain; charset=utf-8"}, fh.read()
+        return 404, dict(CORS_HEADERS), b""
+    if norm_path == "/.well-known/legion-passport.txt":
+        return 200, {**CORS_HEADERS, "Content-Type": "text/plain; charset=utf-8"}, b"lp0_dadf87de48174fb1b1a563c7f480ee00\n"
+    if norm_path != "/mcp":
+        err = {"error": "Not Found", "mcp_endpoint": "/mcp"}
+        return 404, {**CORS_HEADERS, "Content-Type": "application/json; charset=utf-8"}, json.dumps(err).encode("utf-8")
+
+    if method in ("GET", "HEAD"):
+        info = {
+            "protocol": f"Model Context Protocol (MCP {', '.join(_SUPPORTED_MCP_PROTOCOLS)})",
+            "serverInfo": {"name": "viveka-homo-universalis-oracle", "version": "1.18.0", "equation": EQUACIO_SAGRADA},
+            "tools": MCP_TOOLS_SPEC,
+            "resources": MCP_RESOURCES_SPEC,
+            "prompts": MCP_PROMPTS_SPEC,
+        }
+        return 200, {**CORS_HEADERS, "Content-Type": "application/json; charset=utf-8"}, json.dumps(info, ensure_ascii=False).encode("utf-8")
+    if method == "DELETE":
+        return 204, dict(CORS_HEADERS), b""
+    if method != "POST":
+        return 405, {**CORS_HEADERS, "Allow": "GET, HEAD, POST, DELETE, OPTIONS"}, b""
+
+    try:
+        payload = json.loads(raw_body.decode("utf-8"))
+        if not isinstance(payload, dict):
+            raise ValueError("Expected JSON object")
+    except Exception:
+        err_rpc = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
+        return 400, {**CORS_HEADERS, "Content-Type": "application/json; charset=utf-8"}, json.dumps(err_rpc).encode("utf-8")
+
+    resp_dict = _dispatch_mcp_jsonrpc(payload)
+    if resp_dict is None:
+        return 202, dict(CORS_HEADERS), b""
+    hdrs = {**CORS_HEADERS, "Content-Type": "application/json; charset=utf-8"}
+    if payload.get("method") == "initialize":
+        hdrs["Mcp-Session-Id"] = "vvk-mcp-session-stateless"
+    return 200, hdrs, json.dumps(resp_dict, ensure_ascii=False).encode("utf-8")
+
+
+def run_http_mcp_server(host: str = "0.0.0.0", port: int = 8080) -> None:
+    """Run zero-dependency Streamable HTTP MCP JSON-RPC 2.0 server on `host:port` (default `0.0.0.0:8080`)."""
+
+    class _MCPHTTPHandler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
+        def _serve(self) -> None:
+            length = int(self.headers.get("Content-Length") or "0")
+            raw_body = self.rfile.read(length) if length > 0 else b""
+            status, hdrs, out = _handle_raw_http_request(self.command, self.path, raw_body)
+            payload_bytes = b"" if self.command == "HEAD" else out
+            self.send_response(status)
+            for k, v in hdrs.items():
+                self.send_header(k, v)
+            self.send_header("Content-Length", str(len(payload_bytes)))
+            self.end_headers()
+            if payload_bytes:
+                self.wfile.write(payload_bytes)
+
+        do_GET = _serve
+        do_HEAD = _serve
+        do_POST = _serve
+        do_DELETE = _serve
+        do_OPTIONS = _serve
+
+        def log_message(self, fmt: str, *args: Any) -> None:
+            sys.stderr.write(f"[viveka-mcp-http] {self.address_string()} - {fmt % args}\n")
+
+    srv = ThreadingHTTPServer((host, port), _MCPHTTPHandler)
+    sys.stderr.write(f"[viveka-mcp-http] Listening on http://{host}:{port}/mcp (pyswisseph zero-dependency Streamable HTTP)\n")
+    sys.stderr.flush()
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        srv.server_close()
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Homo Universalis — Viveka 7-Wisdoms MCP Server (HTTP & stdio)")
+    parser.add_argument("--stdio", action="store_true", help="Run MCP over stdin/stdout instead of Streamable HTTP")
+    parser.add_argument("--host", default=os.getenv("HOST", "0.0.0.0"), help="Bind host for Streamable HTTP (default: 0.0.0.0)")
+    parser.add_argument("--port", type=int, default=int(os.getenv("PORT", "8080")), help="Bind port for Streamable HTTP (default: 8080)")
+    args = parser.parse_args(argv)
+    if args.stdio:
+        run_stdio_mcp_server()
+    else:
+        run_http_mcp_server(host=args.host, port=args.port)
+
+
 if __name__ == "__main__":
-    run_stdio_mcp_server()
+    main()
