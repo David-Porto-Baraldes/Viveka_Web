@@ -8,7 +8,7 @@
 [![UN Digital Public Good](https://img.shields.io/badge/UN_DPGA-GID0094926-009EDB?logo=unitednations&logoColor=white)](https://app.digitalpublicgoods.net/a/11919)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/David-Porto-Baraldes/Viveka_Web/badge)](https://securityscorecards.dev/viewer/?uri=github.com/David-Porto-Baraldes/Viveka_Web)
 [![FSFE REUSE](https://api.reuse.software/badge/github.com/David-Porto-Baraldes/Viveka_Web)](https://api.reuse.software/info/github.com/David-Porto-Baraldes/Viveka_Web)
-[![CERN Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23973687.svg)](https://doi.org/10.5281/zenodo.23973687)
+[![CERN Zenodo DOI](https://img.shields.io/badge/CERN_Zenodo-10.5281%2Fzenodo.23973687-004A99?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23973687)
 [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/David-Porto-Baraldes/Viveka_Web/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/David-Porto-Baraldes/Viveka_Web)
 [![SealKeeper #1 Worldwide](https://api.sealkeeper.run/v1/agents/gpdG-C691yIQcQw8P9DuCHrXXCW3UxIGPOjddyDQtlA/badge.svg)](https://sealkeeper.run/agents/cheliot/viveka-homo-universalis)
 [![Agenstry Grade A](https://agenstry.com/badge/homouniversalis.ai.svg)](https://agenstry.com/agents/homouniversalis.ai)
