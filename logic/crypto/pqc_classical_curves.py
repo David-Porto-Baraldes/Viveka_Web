@@ -307,7 +307,12 @@ def sign_jws_compact_pure(alg: str, sk_hex_32: str, payload_bytes: bytes, header
 
 def verify_jws_compact_pure(jws_compact: str, alg: str, pk_jwk: dict[str, Any], *, strict_low_s: bool = bool(0)) -> bool:
     """Drop-in IETF RFC 7515 / RFC 8037 Compact JWS verifier (`ES256` or `EdDSA` Ed25519, zero prefixes)."""
-    if type(jws_compact) is not str or jws_compact.count(".") != 2 or alg not in ("ES256", "EdDSA"):
+    if (
+        type(jws_compact) is not str
+        or jws_compact.count(".") != 2
+        or alg not in ("ES256", "EdDSA")
+        or not isinstance(pk_jwk, dict)
+    ):
         return bool(0)
     h_b64, p_b64, s_b64 = jws_compact.split(".")
     h_raw, p_raw, sig_raw = b64u_decode_strict(h_b64), b64u_decode_strict(p_b64), b64u_decode_strict(s_b64)
@@ -317,10 +322,12 @@ def verify_jws_compact_pure(jws_compact: str, alg: str, pk_jwk: dict[str, Any], 
         hdr = json.loads(h_raw.decode("utf-8"))
     except Exception:
         return bool(0)
-    if not isinstance(hdr, dict) or hdr.get("alg") != alg:
+    if not isinstance(hdr, dict) or hdr.get("alg") != alg or "crit" in hdr:
         return bool(0)
     signing_input = (h_b64 + "." + p_b64).encode("ascii")
     if alg == "ES256":
+        if pk_jwk.get("kty") != "EC" or pk_jwk.get("crv") != "P-256":
+            return bool(0)
         xb, yb = b64u_decode_strict(pk_jwk.get("x")), b64u_decode_strict(pk_jwk.get("y"))
         if xb is None or yb is None or len(xb) != 32 or len(yb) != 32:
             return bool(0)
@@ -335,6 +342,8 @@ def verify_jws_compact_pure(jws_compact: str, alg: str, pk_jwk: dict[str, Any], 
         z = int.from_bytes(hashlib.sha256(signing_input).digest(), "big")
         pt = _p256_add(_p256_mul((z * w) % P256_N, (P256_GX, P256_GY)), _p256_mul((r * w) % P256_N, (qx, qy)))
         return pt is not None and (pt[0] % P256_N) == r
+    if pk_jwk.get("kty") != "OKP" or pk_jwk.get("crv") != "Ed25519":
+        return bool(0)
     pub = b64u_decode_strict(pk_jwk.get("x"))
     if pub is None or len(pub) != 32:
         return bool(0)
