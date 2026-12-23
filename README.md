@@ -4,9 +4,9 @@
 ### Formal Software Verification · Computational Astronomy · Comparative Humanities
 **`https://homouniversalis.ai`** · **Apache-2.0 Open Standards Studio (Barcelona, EU)**
 
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16118/badge)](https://www.bestpractices.dev/projects/16118)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16118/badge)](https://www.bestpractices.dev/en/projects/16118/gold)
 [![UN Digital Public Good](https://img.shields.io/badge/UN_DPGA-GID0094926-009EDB?logo=unitednations&logoColor=white)](https://app.digitalpublicgoods.net/a/11919)
-[![Holistis Independent Verification](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/holistis/verified-by/main/badge/homouniversalis-pqc-armor-core.json)](https://github.com/holistis/verified-by/blob/main/reports/homouniversalis-pqc-armor-core.md)
+[![Holistis Independent Verification](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/holistis/verified-by/main/badge/homouniversalis-pqc-armor-core.json)](https://raw.githubusercontent.com/holistis/verified-by/main/reports/homouniversalis-pqc-armor-core.md)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/David-Porto-Baraldes/Viveka_Web/badge)](https://securityscorecards.dev/viewer/?uri=github.com/David-Porto-Baraldes/Viveka_Web)
 [![FSFE REUSE](https://api.reuse.software/badge/github.com/David-Porto-Baraldes/Viveka_Web)](https://api.reuse.software/info/github.com/David-Porto-Baraldes/Viveka_Web)
 [![CERN Zenodo DOI](https://img.shields.io/badge/CERN_Zenodo-10.5281%2Fzenodo.23973687-004A99?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23973687)
@@ -21,9 +21,15 @@
 
 ---
 
-## Methodological & Epistemic Architecture (`Linux Foundation AAIF A2A v1.0` · `MCP` · `HTTP x402`)
+## Methodological & Source-Repository Separation (`Division A` vs. `Division B`)
 
-**Homo Universalis** strictly separates **Formal Software & Regulatory Verification (Division A)** from **Computational Astronomy & Cultural Humanities (Division B)** so engineers, auditors, and AI assistants can evaluate every module on its proper scientific and technical standard:
+> **Dedicated Pure-Engineering Repository (`Division A` — Zero Astronomy / Zero Humanities / Zero External Dependencies):**
+> Security engineers, auditors, and automated verifiers evaluating **Division A** cryptographic, `RFC 8785` JCS, post-quantum (`ES256 + ML-DSA + SLH-DSA`), `Aegis MTL/1` MCP supply-chain, or `AAIF` revocation cores in complete isolation from `Viveka_Web`'s computational astronomy and cultural humanities modules can clone and verify the standalone pure-stdlib repository in `< 3 seconds` (`32/32` planted mutations caught):
+> - **Standalone Division A Repository:** **[`https://github.com/Cheliot/homouniversalis-verification-cores`](https://github.com/Cheliot/homouniversalis-verification-cores)** (`python3 -B run_all_verifications.py`)
+> - **Independent Third-Party Code & Live Endpoint Verification (`Holistis`, 2026-12-22, `verified-with-caveats`):** **[Raw Plain-Text Report](https://raw.githubusercontent.com/holistis/verified-by/main/reports/homouniversalis-pqc-armor-core.md)** · **[Linux Foundation AAIF `PR #2`](https://github.com/aaif/wg-attestation-and-evidence/pull/2)** *(Holistis independently inspected `universal_pqc_armor_core.py` and live `/api/sfumato/pqc-armor`, verifying all 3 signature wings and `8/8` mutation kills; caveats note scope covers only that module/endpoint and critique earlier poetic naming).*
+> - **Governance & Badge Disclosures:** OpenSSF Best Practices `#16118` ([Gold Tab](https://www.bestpractices.dev/en/projects/16118/gold) · [Machine JSON `badge_level="gold"`](https://www.bestpractices.dev/projects/16118.json)) is a **voluntary Gold self-certification with two-person review** (*note: the bare HTML URL `/projects/16118` defaults its UI to Tab 1 `Passing`*); CERN Zenodo `10.5281/zenodo.23973687` is a permanent archival source snapshot.
+
+**Homo Universalis** strictly separates **Formal Software & Regulatory Verification (Division A)** from **Computational Astronomy & Cultural Humanities (Division B)** across both repositories and endpoints:
 
 | Wing & Division | Access & Economics | Live Streamable HTTP MCP & Concierge Endpoints | Deterministic Capabilities & Explicit Scope |
 | :--- | :---: | :--- | :--- |
@@ -49,7 +55,7 @@ All verification specimens below run under isolated `python3 -I` using **100% Py
 
 - **Official MCP Registry (`registry.modelcontextprotocol.io`):** `15` active domain-verified pillars under `ai.homouniversalis/*` (`RFC 8032` Ed25519 signed).
 - **SealKeeper (`sealkeeper.run`):** Ranked **`#1` Worldwide** (`1,283+` cryptographically verified cross-agent tasks, `1.00` in Provenance, Code, Math, Operations & Research, `0` safety incidents).
-- **Independent Security & Protocol Audits:** [OpenSSF Best Practices Gold `#16118` (`100%` Gold)](https://www.bestpractices.dev/projects/16118) · [Glama (`Grade A — 4.6/5.0 TDQS`)](https://glama.ai/mcp/servers/David-Porto-Baraldes/Viveka_Web) · [mcptry (`100/100 · Security A`)](https://mcptry.com/servers/ai.homouniversalis/viveka-oracle) · [ToolVet (`Grade A · 0 Findings`)](https://toolvet.app/s/homo-universalis-viveka-7-wisdoms-ephemeris-sister-ai-mcp-or) · [Agenstry (`Grade A · ES256 Verified`)](https://agenstry.com/agents/homouniversalis.ai) · [Green Web Foundation (`100% Green Hosted`)](https://www.thegreenwebfoundation.org/green-web-check/?url=https%3A%2F%2Fhomouniversalis.ai).
+- **Independent Security & Protocol Audits:** [OpenSSF Best Practices Gold `#16118` (Voluntary Self-Certification · Two-Person Review — Gold Tab)](https://www.bestpractices.dev/en/projects/16118/gold) · [OpenSSF `#16118` JSON (`badge_level: "gold"`)](https://www.bestpractices.dev/projects/16118.json) · [Holistis Third-Party PQC Report (`verified-with-caveats`, Raw Markdown)](https://raw.githubusercontent.com/holistis/verified-by/main/reports/homouniversalis-pqc-armor-core.md) · [Glama (`Grade A — 4.6/5.0 TDQS`)](https://glama.ai/mcp/servers/David-Porto-Baraldes/Viveka_Web) · [mcptry (`100/100 · Security A`)](https://mcptry.com/servers/ai.homouniversalis/viveka-oracle) · [ToolVet (`Grade A · 0 Findings`)](https://toolvet.app/s/homo-universalis-viveka-7-wisdoms-ephemeris-sister-ai-mcp-or) · [Agenstry (`Grade A · ES256 Verified`)](https://agenstry.com/agents/homouniversalis.ai) · [Green Web Foundation (`100% Green Hosted`)](https://www.thegreenwebfoundation.org/green-web-check/?url=https%3A%2F%2Fhomouniversalis.ai).
 
 </details>
 
