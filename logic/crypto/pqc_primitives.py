@@ -15,6 +15,7 @@ from __future__ import annotations
 from fractions import Fraction
 import hashlib
 import hmac
+import os
 import sys
 from typing import Any
 
@@ -40,6 +41,7 @@ MLDSA_GAMMA1, MLDSA_GAMMA2, MLDSA_TWO_GAMMA2 = 1 << 17, 95232, 190464
 MLDSA_M_ALPHA = (MLDSA_Q - 1) // MLDSA_TWO_GAMMA2  # 44
 MLDSA_Z_BOUND, MLDSA_R0_BOUND = MLDSA_GAMMA1 - MLDSA_BETA, MLDSA_GAMMA2 - MLDSA_BETA
 MLDSA_PK_BYTES = 32 + MLDSA_K * ((MLDSA_N * 10) >> 3)  # 1,312 bytes
+MLDSA_SK_BYTES = 32 + 32 + 64 + (MLDSA_L + MLDSA_K) * ((MLDSA_N * 3) >> 3) + MLDSA_K * ((MLDSA_N * 13) >> 3)  # 2,560 bytes
 MLDSA_PACKED_BYTES = 32 + MLDSA_L * ((MLDSA_N * 18) >> 3) + MLDSA_OMEGA + MLDSA_K  # 2,420 bytes
 
 assert Fraction(MLDSA_Q - 1, MLDSA_TWO_GAMMA2) == Fraction(44, 1)
@@ -284,25 +286,54 @@ def mldsa44_keygen_from_seed(xi32: bytes) -> tuple[bytes, dict[str, Any]]:
     }
 
 
-def mldsa44_sign_pure(sk_state: dict[str, Any], message: bytes, ctx: bytes = b"", deterministic: bool = bool(1)) -> bytes:
-    """Exact NIST FIPS 204 Algorithm 2 & 7 (`ML-DSA-44.Sign` pure mode `M' = 0x00 || len(ctx) || ctx || M`)."""
+def mldsa44_sk_encode(st: dict[str, Any]) -> bytes:
+    """Exact NIST FIPS 204 Algorithm 24 (`skEncode`, `2,560`-byte raw secret key for `ML-DSA-44`)."""
+    d_hi = 1 << (MLDSA_D - 1)
+    return (
+        st["rho"]
+        + st["k_prf"]
+        + st["tr"]
+        + b"".join(_bit_pack(p, MLDSA_ETA, MLDSA_ETA) for p in (st["s1"] + st["s2"]))
+        + b"".join(_bit_pack(p, d_hi - 1, d_hi) for p in st["t0"])
+    )
+
+
+def mldsa44_sk_decode(sk_bytes: bytes) -> dict[str, Any]:
+    """Exact NIST FIPS 204 Algorithm 25 (`skDecode`, `2,560`-byte raw secret key for `ML-DSA-44`)."""
+    if not isinstance(sk_bytes, (bytes, bytearray)) or len(sk_bytes) != MLDSA_SK_BYTES:
+        raise ValueError("ML-DSA-44 encoded secret key must be 2,560 bytes")
+    b, d_hi = bytes(sk_bytes), 1 << (MLDSA_D - 1)
+    eta_vecs = [_bit_unpack(b[128 + 96 * i : 128 + 96 * (i + 1)], MLDSA_ETA, MLDSA_ETA) for i in range(MLDSA_L + MLDSA_K)]
+    if any(abs(v) > MLDSA_ETA for p in eta_vecs for v in p):
+        raise ValueError("Non-canonical ML-DSA-44 secret vector coefficient")
+    t0 = [_bit_unpack(b[896 + 416 * i : 896 + 416 * (i + 1)], d_hi - 1, d_hi) for i in range(MLDSA_K)]
+    return {"rho": b[:32], "k_prf": b[32:64], "tr": b[64:128], "s1": eta_vecs[:MLDSA_L], "s2": eta_vecs[MLDSA_L:], "t0": t0}
+
+
+def mldsa44_sign_pure(
+    sk_state: dict[str, Any] | bytes,
+    message: bytes,
+    ctx: bytes = b"",
+    deterministic: bool = bool(1),
+    rnd: bytes | None = None,
+) -> bytes:
+    """Exact NIST FIPS 204 Algorithm 2 & 7 (`ML-DSA-44.Sign` pure mode: both hedged `rnd` and deterministic `0^32`)."""
     if len(ctx) > 255:
         raise ValueError("FIPS 204 context string must be <= 255 bytes")
-    if not deterministic:
-        raise ValueError("Pure-stdlib deterministic verifier requires deterministic=True (rnd = 0^32)")
-    rho: bytes = sk_state["rho"]
-    k_prf: bytes = sk_state["k_prf"]
-    tr: bytes = sk_state["tr"]
-    s1: list[list[int]] = sk_state["s1"]
-    s2: list[list[int]] = sk_state["s2"]
-    t0: list[list[int]] = sk_state["t0"]
+    st = mldsa44_sk_decode(sk_state) if isinstance(sk_state, (bytes, bytearray)) else sk_state
+    if rnd is not None:
+        if not isinstance(rnd, (bytes, bytearray)) or len(rnd) != 32:
+            raise ValueError("FIPS 204 explicit rnd must be 32 bytes")
+        rnd_bytes = bytes(rnd)
+    else:
+        rnd_bytes = (b"\x00" * 32) if deterministic else os.urandom(32)
+    rho, k_prf, tr = st["rho"], st["k_prf"], st["tr"]
     a_hat = _expand_a_hat_fips204(rho)
-    s1_hat = [ntt_256(p) for p in s1]
-    s2_hat = [ntt_256(p) for p in s2]
-    t0_hat = [ntt_256(p) for p in t0]
-    m_prime = bytes([0, len(ctx)]) + bytes(ctx) + bytes(message)
-    mu = hashlib.shake_256(tr + m_prime).digest(64)
-    rho_pp = hashlib.shake_256(k_prf + (b"\x00" * 32) + mu).digest(64)
+    s1_hat = [ntt_256(p) for p in st["s1"]]
+    s2_hat = [ntt_256(p) for p in st["s2"]]
+    t0_hat = [ntt_256(p) for p in st["t0"]]
+    mu = hashlib.shake_256(tr + bytes([0, len(ctx)]) + bytes(ctx) + bytes(message)).digest(64)
+    rho_pp = hashlib.shake_256(k_prf + rnd_bytes + mu).digest(64)
     for kappa in range(0, 4096, MLDSA_L):
         y = [
             _bit_unpack(hashlib.shake_256(rho_pp + (kappa + r).to_bytes(2, "little")).digest(576), MLDSA_GAMMA1 - 1, MLDSA_GAMMA1)
@@ -562,14 +593,26 @@ def slh_shake_128f_keygen(sk_seed16: bytes, sk_prf16: bytes, pk_seed16: bytes) -
     return pk_bytes, sk_bytes
 
 
-def slh_shake_128f_sign_pure(sk_bytes64: bytes, message: bytes, ctx: bytes = b"") -> bytes:
-    """Exact NIST FIPS 205 Algorithm 19 & 22 (`slh_sign` pure mode, deterministic `opt_rand = PK.seed`)."""
+def slh_shake_128f_sign_pure(
+    sk_bytes64: bytes,
+    message: bytes,
+    ctx: bytes = b"",
+    deterministic: bool = bool(1),
+    addrnd: bytes | None = None,
+) -> bytes:
+    """Exact NIST FIPS 205 Algorithm 19 & 22 (`slh_sign` pure mode: both hedged `addrnd` and deterministic `PK.seed`)."""
     if not isinstance(sk_bytes64, (bytes, bytearray)) or len(sk_bytes64) != 4 * SLH_N or len(ctx) > 255:
         raise ValueError("Invalid SLH-DSA-SHAKE-128f 64-byte secret key or context")
     sk_b = bytes(sk_bytes64)
     sk_seed, sk_prf, pk_seed, pk_root = sk_b[:16], sk_b[16:32], sk_b[32:48], sk_b[48:64]
+    if addrnd is not None:
+        if not isinstance(addrnd, (bytes, bytearray)) or len(addrnd) != SLH_N:
+            raise ValueError("FIPS 205 explicit addrnd must be 16 bytes")
+        opt_rand = bytes(addrnd)
+    else:
+        opt_rand = pk_seed if deterministic else os.urandom(SLH_N)
     m_prime = bytes([0, len(ctx)]) + bytes(ctx) + bytes(message)
-    r_rand = hashlib.shake_256(sk_prf + pk_seed + m_prime).digest(SLH_N)
+    r_rand = hashlib.shake_256(sk_prf + opt_rand + m_prime).digest(SLH_N)
     digest = hashlib.shake_256(r_rand + pk_seed + pk_root + m_prime).digest(SLH_M_BYTES)
     indices, idx_tree, idx_leaf = _slh_split_digest34(digest)
     out = bytearray(r_rand)
