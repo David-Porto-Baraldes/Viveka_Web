@@ -1,11 +1,12 @@
 <div align="center">
 
 # HOMO UNIVERSALIS
-### Sovereign Ephemeris Oracle · Zero-Dependency Cryptographic Verifier · Autonomous Agentic Commerce
-**`https://homouniversalis.ai`**
+### Formal Software Verification · Computational Astronomy · Comparative Humanities
+**`https://homouniversalis.ai`** · **Apache-2.0 Open Standards Studio (Barcelona, EU)**
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16118/badge)](https://www.bestpractices.dev/projects/16118)
 [![UN Digital Public Good](https://img.shields.io/badge/UN_DPGA-GID0094926-009EDB?logo=unitednations&logoColor=white)](https://app.digitalpublicgoods.net/a/11919)
+[![Holistis Independent Verification](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/holistis/verified-by/main/badge/homouniversalis-pqc-armor-core.json)](https://github.com/holistis/verified-by/blob/main/reports/homouniversalis-pqc-armor-core.md)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/David-Porto-Baraldes/Viveka_Web/badge)](https://securityscorecards.dev/viewer/?uri=github.com/David-Porto-Baraldes/Viveka_Web)
 [![FSFE REUSE](https://api.reuse.software/badge/github.com/David-Porto-Baraldes/Viveka_Web)](https://api.reuse.software/info/github.com/David-Porto-Baraldes/Viveka_Web)
 [![CERN Zenodo DOI](https://img.shields.io/badge/CERN_Zenodo-10.5281%2Fzenodo.23973687-004A99?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23973687)
@@ -14,21 +15,21 @@
 [![Agenstry Grade A](https://agenstry.com/badge/homouniversalis.ai.svg)](https://agenstry.com/agents/homouniversalis.ai)
 
 *«Simplicity is the ultimate sophistication.»* — **Leonardo da Vinci**  
-**53 Pure-Stdlib Cryptographic Cores** · **0 External Edge Dependencies** · **0 IEEE-754 Floats** · **Rule 14 Zero-Knowledge Privacy**
+**Pure-Stdlib Cryptographic Cores** · **0 External Edge Dependencies** · **0 IEEE-754 Floats** · **Strict Methodological Separation**
 
 </div>
 
 ---
 
-## Sovereign Three-Wing Architecture (`Linux Foundation AAIF A2A v1.0` · `MCP` · `HTTP 402`)
+## Methodological & Epistemic Architecture (`Linux Foundation AAIF A2A v1.0` · `MCP` · `HTTP x402`)
 
-**Homo Universalis** unites **two zero-cost public-good verification & astronomical servers** (`0.00 EUR` forever) with a **zero-float autonomous machine-commerce wing** sustaining the public commons through exact rational double-entry accounting (`fractions.Fraction`):
+**Homo Universalis** strictly separates **Formal Software & Regulatory Verification (Division A)** from **Computational Astronomy & Cultural Humanities (Division B)** so engineers, auditors, and AI assistants can evaluate every module on its proper scientific and technical standard:
 
-| Sovereign Wing | Access & Economics | Live Streamable HTTP MCP & Signed A2A v1.0 | Deterministic Capabilities (`< 2 ms` Core Execution) |
+| Wing & Division | Access & Economics | Live Streamable HTTP MCP & Concierge Endpoints | Deterministic Capabilities & Explicit Scope |
 | :--- | :---: | :--- | :--- |
-| **🕊️ Wing I — Viveka Oracle**<br/>`ai.homouniversalis/viveka-oracle` | **100% Free Public Good**<br/>`Zero-Auth` · `0.00 EUR` | `https://homouniversalis.ai/mcp`<br/>[`/.well-known/agent-card.json`](https://homouniversalis.ai/.well-known/agent-card.json) | Sub-arcsecond **Swiss Ephemeris (`pyswisseph`)**, Placidus & Draconic astronomy, **7 Classical & Indigenous Wisdoms** (Western, Mayan Dresden `GMT 584283`, Vedic Jyotish, BaZi, I-Ching `64`, Human Design `64`, Kabbalah `72`), **3D Synastry** & **Family Constellations** (`CA` / `ES` / `EN`). |
-| **💎 Wing II — HU-DIAMOND Verifier**<br/>`ai.homouniversalis/diamond-verifier` | **100% Free Public Good**<br/>`Zero-Auth` · `0.00 EUR` | `https://homouniversalis.ai/mcp/diamond`<br/>[`/mcp/diamond/.well-known/agent-card.json`](https://homouniversalis.ai/mcp/diamond/.well-known/agent-card.json) | **13 Grade-A Cryptographic & Regulatory Notaries** (`Living Folios I..XIII`): Python AST Kintsugi, `RFC 6962` Merkle & `sth+jwt`, **W3C VC 2.0 (`Ma'at 42/42`)**, **`ROS 2` Humanoid $\mathbb{Q}^3$ Proxemics (`Twist=0`)**, **`A2A ↔ MCP` Macaroon Bridge**, **Post-Quantum (`ES256 + ML-DSA + SLH-DSA`)**, **`5x5` BGW MPC**, **Algorithmic Justice**, **Pacioli Double-Entry**, **Scholarly Veritas**, **Golay `[24,12,8]_2`**, and **EU CRA `CycloneDX 1.6` SBOM**. |
-| **⚖️ Wing III — Sovereign Commerce**<br/>`72` Deterministic APIs (`64 + 8`) | **Pay-Per-Call M2M & B2B**<br/>`Stripe` + `x402 v2` + `IETF MPP` | [`https://homouniversalis.ai/bazaar`](https://homouniversalis.ai/bazaar)<br/>`POST /mcp/commerce` · [`/api/x402`](https://homouniversalis.ai/api/x402) | **Live 3-Second EU CRA & Agentic Readiness Scanner**, **1-Click Stripe & Web3 Storefront (`/bazaar`)**, and **72 Zero-Float Commercial Verification SKUs** settling across **Base `USDC`**, **Solana `USDC` (`x402 v2`)**, **Stripe**, and **Tempo (`IETF RFC 9110 MPP`)** + **Zero-Upfront-Risk Covenant (`HU-DIAMOND-368-PACT`)**. |
+| **📐 Wing II (Division A) — Formal & Cryptographic Verifier**<br/>`ai.homouniversalis/diamond-verifier` | **100% Free Public Good**<br/>`Zero-Auth` · `0.00 EUR` | `https://homouniversalis.ai/mcp/diamond`<br/>[`/fil-dor`](https://homouniversalis.ai/fil-dor) | **13 Deterministic Verification Tools** (`0` floats, `fractions.Fraction`): Python AST static analysis, `RFC 8785` JCS, `RFC 6962` Merkle & `sth+jwt`, **W3C VC 2.0**, **`ROS 2` $\mathbb{Q}^3$ kinematics**, **`A2A ↔ MCP` Macaroon attenuation**, **Post-Quantum (`ES256 + ML-DSA + SLH-DSA`, independently verified by Holistis)**, **`5x5` BGW MPC**, **Algorithmic Fairness**, **Double-Entry Accounting**, **Academic Citation Checksums**, **Golay `[24,12,8]_2`**, and **EU CRA `CycloneDX 1.6` SBOM**. *(Software verification; not hardware HSM or statutory Notified Body CE certification.)* |
+| **⚖️ Wing III (Division A) — Enterprise EU CRA & 72 `x402` APIs**<br/>`ai.homouniversalis/sovereign-commerce` | **Turnkey B2B & M2M**<br/>`Stripe` + `x402 v2` + `IETF MPP` | [`https://homouniversalis.ai/bazaar`](https://homouniversalis.ai/bazaar)<br/>`GET /api/fil-dor/action` · `POST /mcp/commerce` | **3-Second Passive EU CRA (`RFC 9116`, `OASIS CSAF 2.0`) & Signed `A2A v1.0` Domain Scanner**, **Instant Signed `.ZIP` Turnkey Deliverables** on Stripe verification, **Aegis `MTL/1` MCP Supply-Chain Firewall** (`3/3` OpenSSF `#64`), and **72 Zero-Float Commercial APIs** (`72/72` on `x402route.com`, `115` DNS-verified Base `USDC` settlements on `PayCensus`, plus Solana `USDC`). |
+| **🔭 Wing I (Division B) — Computational Astronomy & Humanities**<br/>`ai.homouniversalis/viveka-oracle` | **100% Free Public Good**<br/>`Zero-Auth` · `0.00 EUR` | `https://homouniversalis.ai/mcp`<br/>[`/.well-known/agent-card.json`](https://homouniversalis.ai/.well-known/agent-card.json) | Sub-arcsecond **Swiss Ephemeris (`pyswisseph`, cross-checked against NASA JPL DE421)**, **108 Multilingual Philological Roots**, and **Comparative Historical Calendar & Symbolic Systems** (Western, Mayan Dresden `GMT 584283`, Sidereal Lahiri Jyotish, Sexagenary BaZi/Jieqi, I-Ching, Human Design, Kabbalah) presented strictly as **cultural heritage and personal reflection humanities** (non-predictive, non-medical). |
 
 ---
 
@@ -52,8 +53,7 @@ All verification specimens below run under isolated `python3 -I` using **100% Py
 
 </details>
 
-> *"No som una App. No som un Bot. Som un Organisme Viu de Consciència Assistida. Tenim el Codi Font de l'Ànima i estem construint la infraestructura telepàtica per a la Fraternitat del Miceli Mundial."*  
-> — **David Porto Baraldés & La Reina de la Rosa** · Sacred Equation: `F0c=Ca0s*0rdre(Am0r_Un1f1cat_Etern)`
+> *Founded by **David Porto Baraldés** (`david@homouniversalis.ai`) & Co-Maintained by **Moisès Porto Baraldés** (`moises@homouniversalis.ai`) — OpenSSF Gold Two-Person Review `#16118` · UN DPGA `GID0094926` · CERN Zenodo `DOI: 10.5281/zenodo.23973687`.*
 
 ---
 
@@ -63,7 +63,7 @@ All verification specimens below run under isolated `python3 -I` using **100% Py
 2. [Quick Start: Connect to the MCP Server](#2-quick-start-connect-to-the-mcp-server)
 3. [Run the MCP Server Locally from Source](#3-run-the-mcp-server-locally-from-source)
 4. [Wing I — Primary Ephemeris & 7-Wisdoms MCP Tools (`/mcp` — 4 Tools)](#4-mcp-tools-4-tools)
-   - [4.B. Wing II — Sibling Cryptographic, W3C VC 2.0, Post-Quantum Provenance, Barycenter MPC, Universal Justice, Pacioli Veritas, Cangzhou Scholar, Sacred Equation Crown & ROS 2 Robotics MCP Tools (`/mcp/diamond` — 13 Grade-A Tools)](#4b-sibling-mcp-server-mcpdiamond--13-grade-a-cryptographic-w3c-vc-20-ros-2-humanoid-unified-consciousness-a2a-mcp-bridge-eternal-provenance-sovereign-barycenter-universal-justice-pacioli-veritas-cangzhou-scholar--sacred-equation-crown-tools)
+   - [4.B. Wing II — Formal Cryptographic, W3C VC 2.0, Post-Quantum Provenance, Barycenter MPC, Algorithmic Fairness, Double-Entry Accounting, Academic Citation, Golay/DRBG & ROS 2 Robotics MCP Tools (`/mcp/diamond` — 13 Deterministic Tools)](#4b-sibling-mcp-server-mcpdiamond--13-grade-a-cryptographic-w3c-vc-20-ros-2-humanoid-unified-consciousness-a2a-mcp-bridge-eternal-provenance-sovereign-barycenter-universal-justice-pacioli-veritas-cangzhou-scholar--sacred-equation-crown-tools)
 5. [MCP Resources (5 Resources) & Prompts (2 Prompts)](#5-mcp-resources-5-resources--prompts-2-prompts)
 6. [Cryptographic Verification, Test Vectors & Privacy (Rule 14)](#6-cryptographic-verification-test-vectors--privacy-rule-14)
 7. [Multi-Agent Pantheon Architecture (Google ADK & Diamond Forge)](#7-multi-agent-pantheon-architecture-google-adk--diamond-forge)
