@@ -509,17 +509,23 @@ def run_self_tests() -> dict[str, Any]:
     mutants.append(("M1_classical_signature_tamper", not hybrid_verify_envelope(jwks, m1)["verified"]))
 
     m2 = _clone(base_env)
-    m2["lattice_wing"]["z_coeffs"][0][0] = 0 if m2["lattice_wing"]["z_coeffs"][0][0] != 0 else 1
-    mutants.append(("M2_lattice_mldsa_z_tamper", not hybrid_verify_envelope(jwks, m2)["verified"]))
+    raw_l2 = bytearray(b64u_decode_strict(m2["lattice_wing"]["sig_b64u"]) or b"\x00" * 2420)
+    raw_l2[64] ^= 0x01
+    m2["lattice_wing"]["sig_b64u"] = b64u_encode(bytes(raw_l2))
+    mutants.append(("M2_lattice_mldsa44_z_tamper", not hybrid_verify_envelope(jwks, m2)["verified"]))
 
     m3 = _clone(base_env)
-    m3["lattice_wing"]["z_coeffs"][0][0] = MLDSA_Z_BOUND
-    mutants.append(("M3_lattice_norm_bound_violation", not hybrid_verify_envelope(jwks, m3)["verified"]))
+    # Tamper non-canonical hint index ordering / trailing bytes in FIPS 204 ML-DSA-44 hint block (last 84 bytes)
+    raw_l3 = bytearray(b64u_decode_strict(m3["lattice_wing"]["sig_b64u"]) or b"\x00" * 2420)
+    raw_l3[-1] = 255
+    m3["lattice_wing"]["sig_b64u"] = b64u_encode(bytes(raw_l3))
+    mutants.append(("M3_lattice_mldsa44_hint_bound_violation", not hybrid_verify_envelope(jwks, m3)["verified"]))
 
     m4 = _clone(base_env)
-    fh = m4["slh_wing"]["fors_sig"][0]["sk_hex"]
-    m4["slh_wing"]["fors_sig"][0]["sk_hex"] = ("1" if fh[0] == "0" else "0") + fh[1:]
-    mutants.append(("M4_slh_fors_secret_tamper", not hybrid_verify_envelope(jwks, m4)["verified"]))
+    raw_s4 = bytearray(b64u_decode_strict(m4["slh_wing"]["sig_b64u"]) or b"\x00" * 17088)
+    raw_s4[24] ^= 0x01
+    m4["slh_wing"]["sig_b64u"] = b64u_encode(bytes(raw_s4))
+    mutants.append(("M4_slh_shake_128f_fors_secret_tamper", not hybrid_verify_envelope(jwks, m4)["verified"]))
 
     rogue = derive_hybrid_keyset(b"ROGUE-QUANTUM-ADVERSARY-SEED-000", "hu-pqc-pantheon-v1", "ES256")
     m5 = _clone(base_env)
@@ -560,4 +566,4 @@ def run_self_tests() -> dict[str, Any]:
 if __name__ == "__main__":
     res = run_self_tests()
     assert res["all_passed"] and res["mutants_killed"] == 8
-    sys.stdout.write(json.dumps(res, indent=2, sort_keys=bool(1)) + "\n")
+    sys.stdout.write(jcs_canonicalize(res).decode("utf-8") + "\n")
