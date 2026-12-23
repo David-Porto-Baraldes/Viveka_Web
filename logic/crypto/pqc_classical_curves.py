@@ -267,6 +267,91 @@ def classical_verify_digest(pk_bundle: dict[str, Any], message_digest_48: bytes,
     return hmac.compare_digest(_ed_encode(_ed_mul(s_sc, _ED_B)), _ed_encode(_ed_add(r_pt, _ed_mul(k_sc, a_pt))))
 
 
+def sign_jws_compact_pure(alg: str, sk_hex_32: str, payload_bytes: bytes, header_extra: dict[str, Any] | None = None) -> str:
+    """Drop-in IETF RFC 7515 / RFC 8037 Compact JWS signer (`ES256` low-S or `EdDSA` Ed25519, zero prefixes)."""
+    if alg not in ("ES256", "EdDSA") or not isinstance(payload_bytes, (bytes, bytearray)):
+        raise ValueError("Unsupported JWS alg or payload")
+    hdr_dict = {"alg": alg, **(header_extra or {})}
+    hdr_json = "{" + ",".join(f"{json.dumps(k)}:{json.dumps(hdr_dict[k])}" for k in hdr_dict) + "}"
+    signing_input = (b64u_encode(hdr_json.encode("utf-8")) + "." + b64u_encode(bytes(payload_bytes))).encode("ascii")
+    kb = decode_lower_hex(sk_hex_32, 32)
+    if kb is None:
+        raise ValueError("sk_hex_32 must be 64 lowercase hex chars")
+    if alg == "ES256":
+        d = int.from_bytes(kb, "big")
+        if not (1 <= d < P256_N):
+            raise ValueError("Out-of-range ES256 scalar")
+        hm = hashlib.sha256(signing_input).digest()
+        z = int.from_bytes(hm, "big")
+        k = _deterministic_hmac_p256_nonce(d, hm)
+        pt = _p256_mul(k, (P256_GX, P256_GY))
+        assert pt is not None
+        r = pt[0] % P256_N
+        s = (pow(k, P256_N - 2, P256_N) * (z + r * d)) % P256_N
+        if s > (P256_N >> 1):
+            s = P256_N - s
+        sig_b = r.to_bytes(32, "big") + s.to_bytes(32, "big")
+    else:
+        h = bytearray(hashlib.sha512(kb).digest())
+        h[0] &= 248
+        h[31] = (h[31] & 127) | 64
+        a = int.from_bytes(h[:32], "little")
+        pub = _ed_encode(_ed_mul(a, _ED_B))
+        r_sc = int.from_bytes(hashlib.sha512(bytes(h[32:]) + signing_input).digest(), "little") % ED_L
+        r_enc = _ed_encode(_ed_mul(r_sc, _ED_B))
+        k_sc = int.from_bytes(hashlib.sha512(r_enc + pub + signing_input).digest(), "little") % ED_L
+        s_sc = (r_sc + k_sc * a) % ED_L
+        sig_b = r_enc + s_sc.to_bytes(32, "little")
+    return signing_input.decode("ascii") + "." + b64u_encode(sig_b)
+
+
+def verify_jws_compact_pure(jws_compact: str, alg: str, pk_jwk: dict[str, Any], *, strict_low_s: bool = bool(0)) -> bool:
+    """Drop-in IETF RFC 7515 / RFC 8037 Compact JWS verifier (`ES256` or `EdDSA` Ed25519, zero prefixes)."""
+    if type(jws_compact) is not str or jws_compact.count(".") != 2 or alg not in ("ES256", "EdDSA"):
+        return bool(0)
+    h_b64, p_b64, s_b64 = jws_compact.split(".")
+    h_raw, p_raw, sig_raw = b64u_decode_strict(h_b64), b64u_decode_strict(p_b64), b64u_decode_strict(s_b64)
+    if h_raw is None or p_raw is None or sig_raw is None or len(sig_raw) != 64:
+        return bool(0)
+    try:
+        hdr = json.loads(h_raw.decode("utf-8"))
+    except Exception:
+        return bool(0)
+    if not isinstance(hdr, dict) or hdr.get("alg") != alg:
+        return bool(0)
+    signing_input = (h_b64 + "." + p_b64).encode("ascii")
+    if alg == "ES256":
+        xb, yb = b64u_decode_strict(pk_jwk.get("x")), b64u_decode_strict(pk_jwk.get("y"))
+        if xb is None or yb is None or len(xb) != 32 or len(yb) != 32:
+            return bool(0)
+        qx, qy = int.from_bytes(xb, "big"), int.from_bytes(yb, "big")
+        if not (0 < qx < P256_P and 0 < qy < P256_P and (qy * qy - (qx * qx * qx - 3 * qx + P256_B)) % P256_P == 0):
+            return bool(0)
+        r, s = int.from_bytes(sig_raw[:32], "big"), int.from_bytes(sig_raw[32:], "big")
+        s_hi = (P256_N >> 1) if strict_low_s else (P256_N - 1)
+        if not (1 <= r < P256_N and 1 <= s <= s_hi):
+            return bool(0)
+        w = pow(s, P256_N - 2, P256_N)
+        z = int.from_bytes(hashlib.sha256(signing_input).digest(), "big")
+        pt = _p256_add(_p256_mul((z * w) % P256_N, (P256_GX, P256_GY)), _p256_mul((r * w) % P256_N, (qx, qy)))
+        return pt is not None and (pt[0] % P256_N) == r
+    pub = b64u_decode_strict(pk_jwk.get("x"))
+    if pub is None or len(pub) != 32:
+        return bool(0)
+    a_pt, r_pt = _ed_decode(pub), _ed_decode(sig_raw[:32])
+    s_sc = int.from_bytes(sig_raw[32:], "little")
+    if a_pt is None or r_pt is None or s_sc >= ED_L or _ed_encode(r_pt) != sig_raw[:32] or _ed_encode(a_pt) != pub:
+        return bool(0)
+    k_sc = int.from_bytes(hashlib.sha512(sig_raw[:32] + pub + signing_input).digest(), "little") % ED_L
+    return hmac.compare_digest(_ed_encode(_ed_mul(s_sc, _ED_B)), _ed_encode(_ed_add(r_pt, _ed_mul(k_sc, a_pt))))
+
+
+def jcs_bytes_for_cli(obj: dict[str, Any]) -> str:
+    """Minimal deterministic key-sorted JSON serializer for CLI output (WO-08)."""
+    pairs = [f"{json.dumps(k)}:{json.dumps(obj[k])}" for k in sorted(obj.keys())]
+    return "{" + ",".join(pairs) + "}"
+
+
 def run_classical_curves_self_test() -> dict[str, Any]:
     seed = hashlib.sha384(b"HU-PQC-CLASSICAL-CURVES-KAT-v1").digest()
     msg48 = hashlib.sha384(b"HU-PQC-CLASSICAL-MSG-KAT-v1").digest()
@@ -281,4 +366,4 @@ def run_classical_curves_self_test() -> dict[str, Any]:
 if __name__ == "__main__":
     r = run_classical_curves_self_test()
     assert r["all_passed"]
-    sys.stdout.write(json.dumps(r, sort_keys=bool(1)) + "\n")
+    sys.stdout.write(jcs_bytes_for_cli(r) + "\n")

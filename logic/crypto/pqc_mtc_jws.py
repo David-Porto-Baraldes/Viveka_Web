@@ -8,7 +8,7 @@ Universal Post-Quantum Merkle Tree Certificates & Sub-400-Byte Compact Credentia
 Solves the global Post-Quantum Signature Bloat bottleneck (`~15,700` bytes -> `~281` bytes for N=16,
 `< 400` bytes up to N=32 with FULL 48-byte `SHA-384` / `192`-bit post-Grover security):
   1. A Batch Authority signs ONE `MTC Batch Root` conjunctively with ALL THREE WINGS
-     (`ES256`/`Ed25519` + `NIST FIPS 204 ML-DSA Ring-NTT` + `NIST FIPS 205 SLH-DSA FORS-24 + WOTS+-SHA256`).
+     (`ES256`/`Ed25519` + `NIST FIPS 204 ML-DSA-44` + `NIST FIPS 205 SLH-DSA-SHAKE-128f`).
   2. Each individual credential, message, or agent attestation travels ONLY with a binary-packed
      `mtc1.<base64url>` inclusion token (`15 + 48 * ceil(log2(N))` binary bytes -> `281` ASCII bytes
      at `N = 16`, `345` ASCII bytes at `N = 32`), verifiable offline in `< 0.05 ms` against the cached
@@ -314,10 +314,11 @@ def run_mtc_self_tests() -> dict[str, Any]:
     mutants.append(("M3_leaf_index_swap", not verify_mtc_compact_token_against_root(c0["payload"], batch["credentials"][1]["mtc_token"], trusted_merkle_root_hex=root_hex)))
     # M4: Wrong batch root substitution
     mutants.append(("M4_wrong_batch_root", not verify_mtc_compact_token_against_root(c0["payload"], tok0, trusted_merkle_root_hex=batch_13["merkle_root_sha384_hex"])))
-    # M5: Root SLH-DSA signature tamper in end-to-end verifier
+    # M5: Root SLH-DSA-SHAKE-128f signature tamper in end-to-end verifier
     bad_root_env = json.loads(json.dumps(root_env))
-    fh = bad_root_env["slh_wing"]["fors_sig"][0]["sk_hex"]
-    bad_root_env["slh_wing"]["fors_sig"][0]["sk_hex"] = ("1" if fh[0] == "0" else "0") + fh[1:]
+    raw_slh = bytearray(b64u_decode_strict(bad_root_env["slh_wing"]["sig_b64u"]) or b"\x00" * 17088)
+    raw_slh[20] ^= 0x01
+    bad_root_env["slh_wing"]["sig_b64u"] = b64u_encode(bytes(raw_slh))
     mutants.append(("M5_root_pqc_slh_tamper", not verify_mtc_credential_end_to_end(jwks, bad_root_env, c0["payload"], tok0)))
     # M6: Malformed version / truncated token
     mutants.append(("M6_truncated_or_bad_prefix_token", not verify_mtc_compact_token_against_root(c0["payload"], "mtc2." + tok0[5:], trusted_merkle_root_hex=root_hex)))
@@ -346,4 +347,4 @@ def run_mtc_self_tests() -> dict[str, Any]:
 if __name__ == "__main__":
     res = run_mtc_self_tests()
     assert res["all_passed"] and res["under_400_bytes"] and res["mutants_killed"] == 8
-    sys.stdout.write(json.dumps(res, indent=2, sort_keys=bool(1)) + "\n")
+    sys.stdout.write(jcs_canonicalize(res).decode("utf-8") + "\n")
