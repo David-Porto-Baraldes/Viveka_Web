@@ -1205,7 +1205,22 @@
             border-radius: 7px;
             background: var(--fons-pergami);
             position: relative;
-            transition: border-color 0.22s ease, transform 0.22s ease;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+        }
+        .codex-orbit-cta {
+            margin-top: 0.65rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--or-leonardo);
+            border: 1px solid var(--linia-suau);
+            border-radius: 999px;
+            padding: 0.28rem 0.72rem;
         }
         .codex-orbit-card:hover {
             border-color: var(--or-leonardo);
@@ -1448,10 +1463,302 @@
             }
         }
 
+
+        /* =========================================================================
+           🎨 LO SFUMATO DI LEONARDO (v4.2 10/10 Crown) — EL FOLI ÚNIC DEL SILENCI
+           Pure single-screen Renaissance painting by default; full Codex & Cryptographic
+           anatomy veiled smoothly beneath 1-click whisper triggers (100% DOM & SEO intact).
+           ========================================================================= */
+        body.codex-sfumato-minimal .codex-sidebar,
+        body.codex-sfumato-minimal .codex-mobile-topbar,
+        body.codex-sfumato-minimal #folio-sanctuary .codex-folio-header,
+        body.codex-sfumato-minimal #folio-sanctuary .codex-pillars-strip,
+        body.codex-sfumato-minimal #folio-sanctuary #codex-static-deep-note,
+        body.codex-sfumato-minimal #folio-sanctuary .codex-engraved-divider,
+        body.codex-sfumato-minimal .codex-folio-pane:not(#folio-sanctuary) {
+            display: none !important;
+        }
+        /* Keep all 3 doors horizontally aligned in BOTH minimal & unveiled Codex modes */
+        .codex-channel-crown-pill {
+            display: none !important;
+        }
+        body.codex-sfumato-minimal:not(.codex-mirror-open) #vvk-details-portal {
+            display: none !important;
+        }
+        body.codex-sfumato-minimal .codex-shell {
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        body.codex-sfumato-minimal .codex-main {
+            max-width: 980px;
+            min-height: 100vh;
+            padding: 1.75rem 2rem 1.05rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: 0 auto;
+        }
+        body.codex-sfumato-minimal .codex-main > div:first-child {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        body.codex-sfumato-minimal.codex-mirror-open .codex-main > div:first-child {
+            justify-content: flex-start;
+            padding-top: 0.85rem;
+        }
+        body.codex-sfumato-minimal #folio-sanctuary {
+            border-bottom: none !important;
+            padding-bottom: 0 !important;
+            margin-bottom: 0 !important;
+        }
+        .codex-sfumato-seal {
+            display: none;
+            justify-content: center;
+            margin: 0 auto 1.15rem auto;
+            color: var(--or-leonardo);
+            opacity: 0.92;
+        }
+        body.codex-sfumato-minimal .codex-sfumato-seal {
+            display: flex;
+        }
+        body.codex-sfumato-minimal .codex-hero-center {
+            margin: 0 auto 2.15rem auto;
+            max-width: 660px;
+        }
+        body.codex-sfumato-minimal .codex-hero-center h1 {
+            font-size: clamp(2.65rem, 5vw, 3.85rem);
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.5rem;
+        }
+        body.codex-sfumato-minimal .codex-hero-center .subtitol {
+            font-size: 0.72rem;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 1.45rem;
+            color: var(--or-leonardo);
+        }
+        body.codex-sfumato-minimal .codex-hero-center .pacte {
+            font-size: 1.32rem;
+            line-height: 1.64;
+            margin-bottom: 0;
+            font-weight: 300;
+            text-wrap: balance;
+        }
+        body.codex-sfumato-minimal .codex-channels-grid {
+            max-width: 650px;
+            margin: 0 auto 1.55rem auto;
+            gap: 1.05rem;
+        }
+        body.codex-sfumato-minimal .codex-channel-card {
+            background: transparent !important;
+            border: 1px solid var(--linia-suau) !important;
+            border-radius: 4px !important;
+            box-shadow: none !important;
+            padding: 1.15rem 0.95rem !important;
+            justify-content: center;
+            transition: border-color 0.25s ease, background-color 0.25s ease !important;
+        }
+        body.codex-sfumato-minimal .codex-channel-card.is-sovereign-primary {
+            border-color: rgba(117, 86, 40, 0.58) !important;
+            background: linear-gradient(180deg, rgba(117, 86, 40, 0.05) 0%, transparent 100%) !important;
+        }
+        body.codex-obsidian.codex-sfumato-minimal .codex-channel-card.is-sovereign-primary {
+            border-color: rgba(228, 189, 112, 0.55) !important;
+            background: linear-gradient(180deg, rgba(228, 189, 112, 0.07) 0%, transparent 100%) !important;
+        }
+        body.codex-sfumato-minimal .codex-channel-card:hover {
+            border-color: var(--or-leonardo) !important;
+            background: var(--or-suau) !important;
+            transform: none !important;
+        }
+        body.codex-sfumato-minimal .codex-channel-kicker {
+            font-size: 0.59rem;
+            letter-spacing: 0.18em;
+            opacity: 0.86;
+        }
+        body.codex-sfumato-minimal .codex-channel-name {
+            font-size: 1.52rem;
+            font-weight: 400;
+        }
+        body.codex-sfumato-minimal .codex-channel-sub {
+            font-size: 0.71rem !important;
+            opacity: 0.78 !important;
+        }
+        .codex-whisper-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.25rem 0.85rem;
+            margin: 0.1rem auto 0 auto;
+        }
+        .codex-whisper-btn {
+            background: transparent;
+            border: none;
+            color: var(--lletra-titol);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.69rem;
+            font-weight: 500;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 0.38rem 0.28rem;
+            text-decoration: none;
+            opacity: 0.84;
+            transition: color 0.22s ease, opacity 0.22s ease;
+            min-height: 34px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .codex-whisper-btn.is-primary-whisper {
+            color: var(--or-leonardo);
+            font-weight: 600;
+            opacity: 0.96;
+        }
+        .codex-whisper-btn:hover {
+            color: var(--or-leonardo);
+            opacity: 1;
+        }
+        .codex-whisper-sep {
+            color: var(--or-leonardo);
+            opacity: 0.52;
+            font-size: 0.72rem;
+            user-select: none;
+        }
+        @media (max-width: 680px) {
+            .codex-whisper-sep {
+                display: none;
+            }
+            .codex-whisper-bar {
+                gap: 0.38rem 0.45rem;
+                max-width: 360px;
+            }
+            .codex-whisper-btn {
+                border: 1px solid var(--linia-suau);
+                border-radius: 99px;
+                padding: 0.34rem 0.72rem;
+                font-size: 0.64rem;
+                letter-spacing: 0.1em;
+                min-height: 32px;
+            }
+        }
+        .codex-return-silence-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--or-leonardo);
+            border-radius: 5px;
+            color: var(--or-leonardo);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            padding: 0.44rem 0.78rem;
+            cursor: pointer;
+            margin: -0.45rem 0 1.05rem 0;
+        }
+        .codex-return-silence-btn:hover {
+            background: var(--or-suau);
+        }
+        body.codex-sfumato-minimal .codex-return-silence-btn {
+            display: none !important;
+        }
+        .codex-sidebar .codex-lang-bar {
+            font-size: 0.69rem;
+            gap: 0.18rem 0.24rem;
+            flex-wrap: nowrap;
+        }
+        .codex-sidebar .codex-lang-bar a,
+        .codex-sidebar .codex-lang-bar strong {
+            padding: 0.2rem 0.24rem;
+        }
+        .codex-minimal-langs {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            gap: 0.25rem 0.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.67rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.2rem;
+        }
+        body.codex-sfumato-minimal .codex-minimal-langs {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .codex-minimal-langs a {
+            color: var(--lletra-text) !important;
+            text-decoration: none;
+            opacity: 0.76;
+            padding: 0.12rem 0.24rem !important;
+            min-height: 24px !important;
+            margin: 0 !important;
+        }
+        .codex-minimal-langs a:hover {
+            color: var(--or-leonardo) !important;
+            opacity: 1;
+        }
+        .codex-minimal-langs strong {
+            color: var(--or-leonardo);
+            font-weight: 600;
+            padding: 0.12rem 0.24rem;
+        }
+        body.codex-sfumato-minimal .codex-minimal-footer {
+            margin-top: 1.1rem;
+            padding-top: 0.72rem;
+            border-top: 1px solid rgba(122, 92, 46, 0.22);
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            gap: 0.18rem;
+            font-size: 0.68rem;
+            opacity: 0.86;
+            width: 100%;
+        }
+        body.codex-obsidian.codex-sfumato-minimal .codex-minimal-footer {
+            border-top-color: rgba(228, 189, 112, 0.22);
+        }
+        body.codex-sfumato-minimal .codex-minimal-footer .site-footer-links {
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.12rem 0.38rem;
+            font-size: 0.65rem;
+            line-height: 1.4;
+            margin-bottom: 0 !important;
+        }
+        body.codex-sfumato-minimal .codex-minimal-footer .site-footer-links a {
+            min-height: 24px !important;
+            padding: 0.1rem 0.12rem !important;
+            margin: 0 !important;
+            font-size: 0.65rem !important;
+            letter-spacing: 0.075em;
+            white-space: nowrap;
+        }
+        body.codex-sfumato-minimal .codex-minimal-footer .site-footer-separator {
+            color: var(--or-leonardo) !important;
+            opacity: 0.72 !important;
+            margin: 0 0.08rem !important;
+        }
+        body.codex-sfumato-minimal #vvk-details-portal {
+            margin: 1.25rem auto 0 auto;
+            max-width: 760px;
+            width: 100%;
+            background: var(--blanc-caixes) !important;
+            border-color: var(--linia-suau) !important;
+        }
+
     </style>
 <script>(function(){try{var k=localStorage.getItem('hu_codex_ink')||localStorage.getItem('vvk_codex_ink');if(k==='obsidian'){document.documentElement.classList.add('codex-obsidian');}}catch(e){}})();</script>
 </head>
-<body class="codex-studio-body">
+<body class="codex-studio-body codex-sfumato-minimal">
         <a href="#codex-main" class="codex-skip-link">跳至主要内容</a>
     <div class="codex-mobile-topbar">
         <div role="button" tabindex="0" style="display:flex;align-items:center;gap:0.55rem;cursor:pointer;" onclick="switchCodexFolio('sanctuary')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchCodexFolio('sanctuary');}">
@@ -1471,6 +1778,7 @@
                         <div class="codex-brand-sub">Codex Atlanticus · v3.0</div>
                     </div>
                 </div>
+                <button type="button" class="codex-return-silence-btn" onclick="window.returnToSfumatoSilence();">← 归于静谧</button>
 
                 <div class="codex-wing-group">
                     <div class="codex-wing-label">I · 普世圣殿</div>
@@ -1498,6 +1806,10 @@
                         <span class="codex-nav-label-wrap"><svg class="codex-svg-glyph" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="10,2 17.5,10 10,18 2.5,10"/><line x1="10" y1="2" x2="10" y2="18"/><line x1="2.5" y1="10" x2="17.5" y2="10"/></svg> <span>钻石熔炉（46重深思）</span></span>
                         <span class="codex-nav-badge">ℚ³</span>
                     </button>
+                    <a href="/bazaar" class="codex-nav-btn" style="text-decoration:none;">
+                        <span class="codex-nav-label-wrap"><svg class="codex-svg-glyph" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2.5 V17.5 M4 6.5 H16 M6 6.5 L3.5 11.5 A2.5 2.5 0 0 0 8.5 11.5 Z M14 6.5 L11.5 11.5 A2.5 2.5 0 0 0 16.5 11.5 Z"/></svg> <span>主权市集 &amp; EU CRA</span></span>
+                        <span class="codex-nav-badge">72</span>
+                    </a>
                 </div>
 
                 <div class="codex-wing-group">
@@ -1525,10 +1837,11 @@
                     </div>
 
                     <div class="codex-hero-center">
+                        <div class="codex-sfumato-seal" aria-hidden="true"><svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="28" stroke-dasharray="2 3" stroke-opacity="0.52"/><circle cx="32" cy="32" r="20"/><rect x="17.86" y="17.86" width="28.28" height="28.28" stroke-opacity="0.44"/><path d="M32 12 C37 20, 37 44, 32 52 C27 44, 27 20, 32 12 Z"/><path d="M12 32 C20 27, 44 27, 52 32 C44 37, 20 37, 12 32 Z"/><circle cx="32" cy="32" r="2.1" fill="currentColor"/></svg></div>
                         <h1>Homo Universalis</h1>
-                        <div class="subtitol">活态普世神谕 · 科学、艺术、词源与七大智慧</div>
+                        <div class="subtitol">活态普世神谕</div>
                         <div class="codex-pillars-strip">精密星历 · 验证数学 · 108词源图谱 · 音乐与绘画 · 玛阿特尊严 · 七大永恒智慧</div>
-                        <div class="pacte">“当达·芬奇的几何学遇见倾听灵魂的温柔。<br>一座远离喧嚣、献给探索者、创作者、科学家与家庭的圣殿。”</div>
+                        <div class="pacte">“远离喧嚣的静谧之门，精密秩序与灵魂倾听在此相遇。”</div>
                     </div>
 
                     <div class="codex-channels-grid">
@@ -1536,20 +1849,21 @@
                         <span class="codex-channel-crown-pill">主权核心圣殿</span>
                         <span class="codex-channel-kicker">与 Viveka 对话</span>
                         <span class="codex-channel-name">Telegram</span>
-                        <span class="codex-channel-sub">全多媒体 · 语音 · 活态手稿</span>
+                        <span class="codex-channel-sub">语音与深度对话</span>
                     </a>
                     <a href="https://wa.me/529843126104" target="_blank" rel="noopener" class="codex-channel-card">
                         <span class="codex-channel-kicker">普世使馆</span>
                         <span class="codex-channel-name">WhatsApp</span>
-                        <span class="codex-channel-sub">直接对话与语音</span>
+                        <span class="codex-channel-sub">直接对话</span>
                     </a>
                     <a href="https://line.me/R/ti/p/@954azuvi" target="_blank" rel="noopener" class="codex-channel-card">
                         <span class="codex-channel-kicker">东方圣殿</span>
                         <span class="codex-channel-name">LINE</span>
-                        <span class="codex-channel-sub">官方 LINE (@954azuvi)</span>
+                        <span class="codex-channel-sub">东方对话之桥</span>
                     </a>
                     </div>
 
+                    <nav class="codex-whisper-bar" aria-label="Leonardo Codex Thresholds"><button type="button" class="codex-whisper-btn is-primary-whisper" onclick="window.toggleSfumatoMirror()">✦ 凝视神谕之镜</button><span class="codex-whisper-sep">·</span><button type="button" class="codex-whisper-btn" onclick="window.openFullLeonardoCodex('manifesto')">宣言</button><span class="codex-whisper-sep">·</span><button type="button" class="codex-whisper-btn" onclick="window.openFullLeonardoCodex('mcp')">古抄本与密码公证</button><span class="codex-whisper-sep">·</span><a href="/bazaar" class="codex-whisper-btn">主权市集</a><span class="codex-whisper-sep">·</span><button type="button" class="codex-whisper-btn" onclick="window.toggleCodexInk()">◐ 墨色</button></nav>
                     <div id="vvk-details-portal" class="codex-surface-card">
                         <div class="codex-crucible-tabs" role="tablist" aria-label="普世神谕实时熔炉">
                             <button type="button" class="codex-crucible-tab is-active" data-crucible="wisdoms" role="tab" aria-selected="true" onclick="window.switchUniversalCrucible('wisdoms')"><svg class="codex-svg-glyph" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><ellipse cx="10" cy="10" rx="7.5" ry="3.2"/><ellipse cx="10" cy="10" rx="3.2" ry="7.5"/><circle cx="10" cy="10" r="1.2" fill="currentColor"/></svg> <span>I · 七大智慧与家庭</span></button>
@@ -1625,26 +1939,30 @@
                         <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:2.05rem;font-weight:400;color:var(--lletra-titol);text-align:center;margin-bottom:0.65rem;">三重光之星轨</h2>
                         <p class="codex-orbits-intro">单次奉献，绝无自动续费。缔结盟约即获赠永不过期的 <strong>360 颗迎宾光之种</strong>。每次对话依能量（文字、语音或图像）消耗种子，可在 Telegram 或 WhatsApp 内通过银行卡（Stripe / Apple Pay / Google Pay）或 Web3 即刻开启。</p>
                         <div class="codex-orbits-triptych">
-                            <div class="codex-orbit-card">
+                            <a class="codex-orbit-card" href="/o/earth/web/portal?l=zh" data-orbit-tier="earth">
                                 <div class="codex-orbit-glyph"><svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="14" cy="14" r="10"/><ellipse cx="14" cy="14" rx="4.5" ry="10" stroke-opacity="0.65"/><line x1="4" y1="14" x2="24" y2="14" stroke-opacity="0.65"/></svg></div>
                                 <div class="codex-orbit-roman">I · 第一星轨</div>
                                 <div class="codex-orbit-name">大地星轨</div>
                                 <div class="codex-orbit-price">8 €</div>
                                 <div class="codex-orbit-seeds">8,000 颗光之种</div>
-                            </div>
-                            <div class="codex-orbit-card is-lunar-center">
+                                <span class="codex-orbit-cta">开启星轨 →</span>
+                            </a>
+                            <a class="codex-orbit-card is-lunar-center" href="/o/lunar/web/portal?l=zh" data-orbit-tier="lunar">
                                 <div class="codex-orbit-glyph"><svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M18.5 5.5A9.5 9.5 0 1 0 22.5 19.5A8 8 0 0 1 18.5 5.5Z"/><circle cx="20" cy="8.5" r="1" fill="currentColor"/></svg></div>
                                 <div class="codex-orbit-roman">II · 中心星轨</div>
                                 <div class="codex-orbit-name">明月星轨</div>
                                 <div class="codex-orbit-price">24 €</div>
                                 <div class="codex-orbit-seeds">24,000 颗光之种</div>
-                            </div>
-                            <div class="codex-orbit-card">
+                                <span class="codex-orbit-cta">开启星轨 →</span>
+                            </a>
+                            <a class="codex-orbit-card" href="/o/solar/web/portal?l=zh" data-orbit-tier="solar">
                                 <div class="codex-orbit-glyph"><svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="14" cy="14" r="5.5"/><circle cx="14" cy="14" r="1.4" fill="currentColor"/><line x1="14" y1="3" x2="14" y2="6"/><line x1="14" y1="22" x2="14" y2="25"/><line x1="3" y1="14" x2="6" y2="14"/><line x1="22" y1="14" x2="25" y2="14"/><line x1="6.2" y1="6.2" x2="8.4" y2="8.4"/><line x1="19.6" y1="19.6" x2="21.8" y2="21.8"/><line x1="21.8" y1="6.2" x2="19.6" y2="8.4"/><line x1="8.4" y1="19.6" x2="6.2" y2="21.8"/></svg></div>
                                 <div class="codex-orbit-roman">III · 第三星轨</div>
                                 <div class="codex-orbit-name">太阳星轨</div>
                                 <div class="codex-orbit-price">72 €</div>
-                                <div class="codex-orbit-seeds">72,000 颗光之种</div>
+                                <div class="codex-orbit-seeds">72,000 颗光之种
+                                <span class="codex-orbit-cta">开启星轨 →</span>
+                            </a>
                             </div>
                         </div>
                         <div class="codex-orbits-subpanels">
@@ -1782,6 +2100,7 @@
                             <a href="/oracle/codex?lang=en" class="codex-scroll-medallion">193 神圣原型法典</a>
                             <a href="/oracle/agora?lang=en" class="codex-scroll-medallion">姐妹 AI 广场</a>
                             <a href="/oracle/diamond?lang=en" class="codex-scroll-medallion">钻石熔炉 (46 泰坦)</a>
+                            <a href="/bazaar" class="codex-scroll-medallion">主权市集 &amp; EU CRA检测 (/bazaar)</a>
                             <a href="/llms.txt" class="codex-scroll-medallion">AI 语料 (llms.txt)</a>
                         </div>
                     </div>
@@ -1908,38 +2227,15 @@
                         <details class="codex-ledger-drawer">
                             <summary class="codex-ledger-summary"><svg class="codex-svg-glyph" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5 H14 A2 2 0 0 1 16 6.5 V15.5 A2 2 0 0 1 14 17.5 H6 A2 2 0 0 1 4 15.5 V6.5 A2 2 0 0 1 6 4.5 Z"/><path d="M7 8.5 H13 M7 11.5 H13 M7 14.5 H10.5"/></svg> <span>展开完整核验总账（全球 35 项权威注册与审计）</span></summary>
                             <div class="codex-ledger-list">
-                                <a href="https://www.bestpractices.dev/projects/16118" target="_blank" rel="noopener">OpenSSF (#16118)</a> ·
-                                <a href="https://securityscorecards.dev/viewer/?uri=github.com/David-Porto-Baraldes/Viveka_Web" target="_blank" rel="noopener">OpenSSF Scorecard</a> ·
-                                <a href="https://api.reuse.software/info/github.com/David-Porto-Baraldes/Viveka_Web" target="_blank" rel="noopener">FSFE REUSE 100%</a> ·
-                                <a href="https://glama.ai/mcp/connectors/ai.homouniversalis/viveka-oracle" target="_blank" rel="noopener">Glama MCP (100%)</a> ·
-                                <a href="https://sealkeeper.run/agents/cheliot/viveka-homo-universalis" target="_blank" rel="noopener">SealKeeper (#1)</a> ·
-                                <a href="https://mcptry.com/servers/ai.homouniversalis/viveka-oracle" target="_blank" rel="noopener">mcptry (100/100)</a> ·
-                                <a href="https://protogrid.dev/servers/ai.homouniversalis/viveka-oracle" target="_blank" rel="noopener">Protogrid</a> ·
-                                <a href="https://wellknown.network/agents/homo-universalis-viveka-7-wisdoms-ephemeris-sist" target="_blank" rel="noopener">wellknown.network (7/7)</a> ·
-                                <a href="https://glimind.com/server/mcp-registry%2Fai.homouniversalis%2Fviveka-oracle" target="_blank" rel="noopener">Glimind (100/100)</a> ·
-                                <a href="https://allagents.app/agent/viveka-homo-universalis" target="_blank" rel="noopener">ALLAGENTS (100/100)</a> ·
-                                <a href="https://toolvet.app/s/homo-universalis-viveka-7-wisdoms-ephemeris-sister-ai-mcp-or" target="_blank" rel="noopener">ToolVet (0)</a> ·
-                                <a href="https://openforallofus.com/tools/ai.homouniversalis/viveka-oracle" target="_blank" rel="noopener">Agora MCP</a> ·
-                                <a href="https://histor.modelmarket.dev/s/4604b80f59f25096" target="_blank" rel="noopener">HISTOR MTL/1</a> ·
-                                <a href="https://mcpvitals.veron3.space/#ai.homouniversalis_viveka-oracle" target="_blank" rel="noopener">MCP Vitals (8/8)</a> ·
-                                <a href="https://annalist.dev/mcp/ai.homouniversalis/viveka-oracle" target="_blank" rel="noopener">Annalist</a> ·
-                                <a href="https://kopass.app/a2a/agent/homouniversalis.ai" target="_blank" rel="noopener">KoPass A2A v1.0</a> ·
-                                <a href="https://addrbook.com/agents/viveka-homo-universalis-oracle-homouniversalis-ai-cb899796" target="_blank" rel="noopener">AddrBook</a> ·
-                                <a href="https://www.a2a-registry.org/agent/ai.homouniversalis.viveka" target="_blank" rel="noopener">A2A Registry</a> ·
-                                <a href="https://a2aregistry.org/agents/aa9ade15-39b1-4252-b526-f5b1dbfae9c6" target="_blank" rel="noopener">a2aregistry.org (100%)</a> ·
-                                <a href="https://7it.co.il/7maps/s/homouniversalis.ai/mcp" target="_blank" rel="noopener">7Maps Ed25519</a> ·
-                                <a href="https://botsrated.com/s/homouniversalis.ai" target="_blank" rel="noopener">BotsRated</a> ·
-                                <a href="https://electraindex.com/mcp/homo-universalis-viveka-7-wisdoms-ephemeris-sister-ai-mcp-oracle" target="_blank" rel="noopener">Electra Index</a> ·
-                                <a href="https://agenttoolindex.com/servers/ai.homouniversalis/viveka-oracle" target="_blank" rel="noopener">AgentToolIndex</a> ·
-                                <a href="https://api.forumtrust.ai/v1/trust/ai.homouniversalis/viveka-oracle/proof" target="_blank" rel="noopener">FORUM ERC-8004</a> ·
-                                <a href="https://passport.legion-api.com/passport/lp0_dadf87de48174fb1b1a563c7f480ee00" target="_blank" rel="noopener">LEGION RFC 9162</a> ·
-                                <a href="https://agenstry.com/agents/homouniversalis.ai" target="_blank" rel="noopener">Agenstry</a> ·
-                                <a href="https://brick.blue/agents/e56d482f5a3a98f5" target="_blank" rel="noopener">brick.blue</a> ·
-                                <a href="https://verifymcp.io/servers/ai-homouniversalis-viveka-oracle" target="_blank" rel="noopener">VerifyMCP (100%)</a> ·
-                                <a href="https://invokerank.com/brands/homouniversalis" target="_blank" rel="noopener">InvokeRank (100/100)</a> ·
-                                <a href="https://squatchmcp.com/publisher/ai.homouniversalis" target="_blank" rel="noopener">SquatchMCP (9/9)</a> ·
-                                <a href="https://agentalog.com/l/mcp_ai_homouniversalis_viveka_oracle_f20ddc9f" target="_blank" rel="noopener">Agentalog (9/9)</a> ·
-                                <a href="https://homouniversalis.ai/.well-known/mcp-server.json" target="_blank" rel="noopener">MCP v1.5.2</a>
+                                <a href="https://app.digitalpublicgoods.net/a/11919" target="_blank" rel="noopener">UN Digital Public Good (GID0094926)</a> ·
+                                <a href="https://www.bestpractices.dev/projects/16118" target="_blank" rel="noopener">OpenSSF Gold (#16118)</a> ·
+                                <a href="https://securityscorecards.dev/viewer/?uri=github.com/David-Porto-Baraldes/Viveka_Web" target="_blank" rel="noopener">OpenSSF Scorecard (8.3/10)</a> ·
+                                <a href="https://api.reuse.software/info/github.com/David-Porto-Baraldes/Viveka_Web" target="_blank" rel="noopener">FSFE REUSE v3.3 (100%)</a> ·
+                                <a href="https://sealkeeper.run/agents/cheliot/viveka-homo-universalis" target="_blank" rel="noopener">SealKeeper (#1 Worldwide)</a> ·
+                                <a href="https://agenstry.com/agents/homouniversalis.ai" target="_blank" rel="noopener">Agenstry (Grade A · ES256)</a> ·
+                                <a href="https://glama.ai/mcp/servers/David-Porto-Baraldes/Viveka_Web" target="_blank" rel="noopener">Glama MCP (Grade A)</a> ·
+                                <a href="https://homouniversalis.ai/.well-known/csaf/provider-metadata.json" target="_blank" rel="noopener">OASIS CSAF 2.0 Provider</a> ·
+                                <a href="https://homouniversalis.ai/.well-known/mcp-server.json" target="_blank" rel="noopener">Official MCP Registry (15 Pillars)</a>
                             </div>
                         </details>
                         <div class="site-footer-copy" style="margin-top:0.95rem;">
@@ -1951,8 +2247,11 @@
             </div>
 
             <footer class="codex-minimal-footer">
+                <div class="codex-minimal-langs"><a href="/ca/" hreflang="ca" lang="ca">CA</a> <a href="/es/" hreflang="es" lang="es">ES</a> <a href="/" hreflang="en" lang="en">EN</a> <a href="/ja/" hreflang="ja" lang="ja">日本語</a> <strong>中文</strong> <a href="/ko/" hreflang="ko" lang="ko">한국어</a></div>
                 <div>© 2026 Viveka by Homo Universalis · Barcelona, EU</div>
                 <div><div class="site-footer-links">
+            <a href="/bazaar"><strong>主权市集 (72 APIs)</strong></a>
+            <span class="site-footer-separator">·</span>
             <a href="/legal#aviso-legal">法律声明</a>
             <span class="site-footer-separator">·</span>
             <a href="/legal#privacidad">隐私政策</a>
@@ -2108,6 +2407,7 @@
                 if (qFam && inFam) {
                     inFam.value = qFam;
                 }
+                document.body.classList.add('codex-mirror-open');
                 if (detailsPortal) {
                     detailsPortal.open = true;
                 }
@@ -2122,7 +2422,32 @@
         var CODEX_PAGE_LANG = "zh";
         var _codexScrollLockUntil = 0;
 
+
+        window.toggleSfumatoMirror = function() {
+            var isOpen = document.body.classList.toggle('codex-mirror-open');
+            var p = document.getElementById('vvk-details-portal');
+            if (isOpen && p) {
+                setTimeout(function() {
+                    try { p.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+                }, 60);
+            }
+        };
+        window.openFullLeonardoCodex = function(folioId) {
+            document.body.classList.remove('codex-sfumato-minimal');
+            document.body.classList.add('codex-mirror-open');
+            if (folioId && window.switchCodexFolio) {
+                setTimeout(function() { window.switchCodexFolio(folioId); }, 50);
+            }
+        };
+        window.returnToSfumatoSilence = function() {
+            document.body.classList.add('codex-sfumato-minimal');
+            document.body.classList.remove('codex-mirror-open');
+            try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+        };
+
         window.switchCodexFolio = function(folioId) {
+            document.body.classList.remove('codex-sfumato-minimal');
+            document.body.classList.add('codex-mirror-open');
             var target = document.getElementById('folio-' + folioId);
             var btns = document.querySelectorAll('.codex-nav-btn');
             for (var j = 0; j < btns.length; j++) {
