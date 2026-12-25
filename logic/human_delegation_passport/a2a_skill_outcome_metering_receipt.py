@@ -5,12 +5,9 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-import copy
+import copy, hashlib, hmac, re, sys, unicodedata
 from fractions import Fraction
-import hashlib
-import hmac
-import re
-import unicodedata
+sys.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 
 from logic.human_delegation_passport import (
     jcs_p256_merkle_delegation_kernel as m1,
@@ -30,10 +27,7 @@ _MAX_STR_BYTES = 262_144
 _TERMINAL_STATES = frozenset("completed partially_completed failed canceled rejected".split())
 _OUTCOME_STATUSES = frozenset("delivered partial failed".split())
 
-_HEX96_RE = re.compile(r"^[0-9a-f]{96}$")
-_HEX64_RE = re.compile(r"^[0-9a-f]{64}$")
-_HEX128_RE = re.compile(r"^[0-9a-f]{128}$")
-_ID_RE = re.compile(r"^[A-Za-z0-9._:/@-]{1,256}$")
+_HEX96_RE, _HEX64_RE, _HEX128_RE, _ID_RE = map(re.compile, (r"^[0-9a-f]{96}$", r"^[0-9a-f]{64}$", r"^[0-9a-f]{128}$", r"^[A-Za-z0-9._:/@-]{1,256}$"))
 _PII_RE = re.compile(
     r"(?i)(?:[A-Za-z0-9._%+-]++@(?:[A-Za-z0-9-]++\.)++[A-Za-z]{2,}"
     r"|\bsk_(?:live|test)_[A-Za-z0-9_]{4,}\b|\bghp_[A-Za-z0-9]{16,}\b"

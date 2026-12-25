@@ -35,6 +35,7 @@ import time
 from typing import Any, Callable, Final, Mapping, Sequence
 import unicodedata
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.jcs import jcs_signable_bytes
 from logic.robotics.embodied_edge_core import (
     canonical_leaf_bytes,

@@ -38,6 +38,7 @@ import uuid
 
 from cryptography.hazmat.primitives.asymmetric import ec
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.es256 import SECP256R1_ORDER, sign_jose_es256_low_s
 from logic.engines.embodied_symbiosis_crucible import IEEE_7001_AUDIENCES
 from logic.engines.maat_w3c_vc_notary_crucible import (

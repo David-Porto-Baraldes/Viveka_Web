@@ -31,6 +31,7 @@ import time
 from typing import Any, Final, Mapping, Sequence
 import uuid
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.es256 import SECP256R1_ORDER
 from logic.engines.maat_w3c_vc_notary_crucible import (
     CredentialErrorCode,

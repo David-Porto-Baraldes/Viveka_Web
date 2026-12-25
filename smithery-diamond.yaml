@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2025-2026 David Porto Baraldés (Homo Universalis — Viveka)
+# SPDX-License-Identifier: Apache-2.0
+# Smithery.ai Remote MCP Server Configuration — Homo Universalis Wing II (HU-DIAMOND v1.1 Verifier)
+# Canonical Wing II Remote MCP Endpoint: https://homouniversalis.ai/mcp/diamond (Zero-Auth, Streamable HTTP, 13 Grade-A Tools)
+# Enterprise OAuth 2.1 + PKCE S256 Sibling Connector: https://homouniversalis.ai/mcp/diamond/oauth
+
+name: ai.homouniversalis/diamond-verifier
+displayName: Homo Universalis — HU-DIAMOND v1.1 Cryptographic, AST Kintsugi & Formal Verifier
+description: >-
+  Zero-auth deterministic cryptographic and formal verification MCP server (13 Grade-A read-only tools, 0.00 EUR, Rule 14 Zero-Knowledge Privacy):
+  AST Kintsugi & Reed-Muller RM(1,3) verifier, RFC 6962 SHA-256 Merkle notary, W3C VC 2.0 Ma'at credentials, ROS 2 humanoid proxemics,
+  three-level consciousness & A2A-MCP bridge audit, post-quantum eternal provenance, MPC rational barycenter, universal justice,
+  Pacioli exact-Q double-entry accounting, Cangzhou scholarly citation provenance, and Sacred Equation crown synthesis.
+homepage: https://homouniversalis.ai/oracle/diamond
+repository: https://github.com/David-Porto-Baraldes/viveka_web
+license: Apache-2.0
+
+remote:
+  type: streamable-http
+  url: https://homouniversalis.ai/mcp/diamond
+
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false

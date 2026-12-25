@@ -31,6 +31,7 @@ import time
 from typing import Any, Final, Mapping, Sequence
 import uuid
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.consciousness.unified_consciousness_core import (
     DEFAULT_DEPTH_THRESHOLD_Q,
     EVENT_COST_ZERO_STOP,

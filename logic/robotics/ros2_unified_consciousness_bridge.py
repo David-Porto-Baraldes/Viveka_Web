@@ -34,6 +34,7 @@ import threading
 from typing import Any, Callable, Final, Mapping
 import uuid
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.consciousness.unified_consciousness_core import (
     DEFAULT_ENVELOPE_TTL_MS,
     EVENT_COST_ZERO_STOP,

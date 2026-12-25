@@ -12,6 +12,7 @@ import re
 from typing import Any, Final, Sequence
 import unicodedata
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.human_delegation_passport import jcs_p256_merkle_delegation_kernel as m1
 
 __all__ = [

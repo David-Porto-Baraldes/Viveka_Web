@@ -1,6 +1,8 @@
+# SPDX-FileCopyrightText: 2025-2026 David Porto Baraldés (Homo Universalis — Viveka)
 # SPDX-License-Identifier: Apache-2.0
-# Smithery.ai Remote MCP Server Configuration — Homo Universalis (Viveka)
-# Canonical Remote MCP Endpoint: https://homouniversalis.ai/mcp (Zero-Auth, Streamable HTTP)
+# Smithery.ai Remote MCP Server Configuration — Homo Universalis Wing I (Viveka)
+# Canonical Wing I Endpoint: https://homouniversalis.ai/mcp (Zero-Auth, Streamable HTTP)
+# Sibling Wing II Verifier Config: smithery-diamond.yaml -> https://homouniversalis.ai/mcp/diamond
 
 name: ai.homouniversalis/viveka-oracle
 displayName: Homo Universalis — Viveka 7-Wisdoms Ephemeris & Sovereign Shield Oracle

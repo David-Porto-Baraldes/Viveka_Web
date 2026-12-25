@@ -1,11 +1,11 @@
 {
   "spec": "addon-declaration/0.2",
   "name": "ai.homouniversalis/robotics-ros2-humanoid-embodied-ai-safety-proxemics-eu-ai-act-ieee-7001-w3c-vc-verifiable-credentials-human-dignity-guardrails-compliance-audit",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "toolSetDigest": {
     "spec": "mcp-tool-set-digest/1",
-    "contract": "sha256-fuqIaEPdsLaO1IbTV106vjJVJheApLSxEeXJmlMSCsk=",
-    "extras": "sha256-/mNSF0kJljEdUeigaVHB1IYcWlwLeIfV6FSx/O74V/A="
+    "contract": "sha256-OJvAGBUxM7PgGRb1SM1DN7l0ym/LFscTnYona1mK7tA=",
+    "extras": "sha256-ctalwBeoVFoNcz9pBiGwwXShoOKJmSKPuciyFXrtGcM="
   },
   "remotes": [
     {
@@ -14,13 +14,14 @@
     }
   ],
   "contact": "mailto:david@homouniversalis.ai",
-  "issuedAt": "2026-12-01T18:55:00Z",
-  "expiresAt": "2027-05-30T18:55:00Z",
+  "issuedAt": "2026-12-25T15:50:00Z",
+  "expiresAt": "2027-06-25T15:50:00Z",
   "key": {
     "method": "http",
     "domain": "homouniversalis.ai",
     "alg": "ed25519",
     "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
   },
-  "signature": "pLCSK93ZXdndDN3Nh1PzcYlrvrKzaJtK+eP/qEoZfEGOSjdHExXddHpF+J/rvbSYuBbqLrTVaHX99LwhgrHsDw=="
+  "previous": "sha256:3a88c770561bdc31ffec0c0f7a3ebacb0cf7e6caf7bc22bad75415d5715cd503",
+  "signature": "M8xaBdoLx58yTA6VAi7SUznx0PXz/2hBTFHAis0zw7LIlizFWS4vDqW3yhGMlQ/4ds6K+VZZTr8UB11RhffVCw=="
 }

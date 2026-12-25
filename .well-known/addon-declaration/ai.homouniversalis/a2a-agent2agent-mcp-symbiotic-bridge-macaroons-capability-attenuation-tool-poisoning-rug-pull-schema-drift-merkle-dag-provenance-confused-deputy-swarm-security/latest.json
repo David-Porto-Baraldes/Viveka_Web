@@ -1,11 +1,11 @@
 {
   "spec": "addon-declaration/0.2",
   "name": "ai.homouniversalis/a2a-agent2agent-mcp-symbiotic-bridge-macaroons-capability-attenuation-tool-poisoning-rug-pull-schema-drift-merkle-dag-provenance-confused-deputy-swarm-security",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "toolSetDigest": {
     "spec": "mcp-tool-set-digest/1",
-    "contract": "sha256-fuqIaEPdsLaO1IbTV106vjJVJheApLSxEeXJmlMSCsk=",
-    "extras": "sha256-/mNSF0kJljEdUeigaVHB1IYcWlwLeIfV6FSx/O74V/A="
+    "contract": "sha256-OJvAGBUxM7PgGRb1SM1DN7l0ym/LFscTnYona1mK7tA=",
+    "extras": "sha256-ctalwBeoVFoNcz9pBiGwwXShoOKJmSKPuciyFXrtGcM="
   },
   "remotes": [
     {
@@ -14,13 +14,14 @@
     }
   ],
   "contact": "mailto:david@homouniversalis.ai",
-  "issuedAt": "2026-12-01T18:55:00Z",
-  "expiresAt": "2027-05-30T18:55:00Z",
+  "issuedAt": "2026-12-25T15:50:00Z",
+  "expiresAt": "2027-06-25T15:50:00Z",
   "key": {
     "method": "http",
     "domain": "homouniversalis.ai",
     "alg": "ed25519",
     "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
   },
-  "signature": "JsVh+Bi2tToBbopQJRU1jJEPGPzGxJ9zDGRfmxwskX48JLx0aZdTMq4cNY0+phhZ2dtqo52E/rUw5OM1Os15Dg=="
+  "previous": "sha256:42be11732acae9fc6fbd61c0b6c648058713ca6b172b5273633d4718294e1ee8",
+  "signature": "+L3k1yZ3jhR8GHu7GlHjDlW2ErxbJfCoo00ZNm+OC4BpRfsIg0mSSbXXGII0sWOlRhSRJB0X3I5qLL4+sMKQBw=="
 }

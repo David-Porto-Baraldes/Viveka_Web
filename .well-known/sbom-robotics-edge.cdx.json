@@ -2,7 +2,7 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
   "version": 1,
-  "serialNumber": "urn:uuid:5e8a42c0-7f19-5b32-9c14-f1d59d5b2e42",
+  "serialNumber": "urn:uuid:5e8a42c0-7f19-5b32-9c14-a841664bb2d1",
   "metadata": {
     "component": {
       "type": "framework",
@@ -31,7 +31,7 @@
     "properties": [
       {
         "name": "hu:rfc6962_components_merkle_root",
-        "value": "f1d59d5b2e425b904149a3821783d20d1d46f33895ab0e2f49568432cfee72d0"
+        "value": "a841664bb2d1d33a8448f14904da7c8cb9e6a7445d9a132d405b0cde0a023b8b"
       },
       {
         "name": "hu:external_third_party_packages_count",
@@ -109,7 +109,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "c3291b608d1b18f400e75ab335bfc2a29aa2452e05bb9f26027992870edb35ec"
+          "content": "46092483801272c2a9e4867f9edf8db88c186997b12629e23e6c2dee012e164e"
         }
       ],
       "licenses": [
@@ -126,7 +126,7 @@
         },
         {
           "name": "hu:size_bytes",
-          "value": "40475"
+          "value": "40555"
         },
         {
           "name": "hu:runtime_dependencies",
@@ -144,7 +144,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "e474a8a617fe926c1e92881d48f0f2776eca1630176f517c59e25201d31949cd"
+          "content": "76e915b2271b27d3c68c62a74396a34ec657a3c8edd29f87c39e763b0da26fc8"
         }
       ],
       "licenses": [
@@ -161,7 +161,7 @@
         },
         {
           "name": "hu:size_bytes",
-          "value": "33500"
+          "value": "33580"
         },
         {
           "name": "hu:runtime_dependencies",
@@ -179,7 +179,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "44d540dc1b952e7da474f554ba325b5b5434868a0e5095f680023a537c2025e4"
+          "content": "184e32b52318ad8fad90b641686b8b7c79f397ae2d06c0e6a84844b2443af934"
         }
       ],
       "licenses": [
@@ -196,7 +196,7 @@
         },
         {
           "name": "hu:size_bytes",
-          "value": "47611"
+          "value": "47691"
         },
         {
           "name": "hu:runtime_dependencies",
@@ -214,7 +214,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "04def449119b25c2036f2b14009c3ef59720a4238ed2c1ba3a6a5b0b9d8686e7"
+          "content": "f03e68b6044f1ba7247a0cf3d5129836dae1aa200f90cdf2dad1a9c40c36f9b2"
         }
       ],
       "licenses": [
@@ -231,7 +231,7 @@
         },
         {
           "name": "hu:size_bytes",
-          "value": "41415"
+          "value": "64863"
         },
         {
           "name": "hu:runtime_dependencies",
@@ -249,7 +249,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "4b5303407ff4ff58f894f5a2f99be7daf0241e0392f8178ffff82e3e89a13977"
+          "content": "bbda4d5a22d2822389c8d5ff6fd6c501cc8e6fd893c81131e09dee650fd5739b"
         }
       ],
       "licenses": [
@@ -266,7 +266,7 @@
         },
         {
           "name": "hu:size_bytes",
-          "value": "68287"
+          "value": "68367"
         },
         {
           "name": "hu:runtime_dependencies",
@@ -284,7 +284,7 @@
       "hashes": [
         {
           "alg": "SHA-256",
-          "content": "8f0a272d2f1311c99a28e4d751f1bfbe0765c9e00c7b3c1172169c853174b2f9"
+          "content": "7f2e5c701408840d2b80374250816f3ec6d9aec0fee9391a396a4835bae22894"
         }
       ],
       "licenses": [
@@ -301,7 +301,7 @@
         },
         {
           "name": "hu:size_bytes",
-          "value": "29592"
+          "value": "29672"
         },
         {
           "name": "hu:runtime_dependencies",
@@ -553,6 +553,1651 @@
           "value": "python-stdlib-only"
         }
       ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-edge-pqc-classical-curves",
+      "name": "logic/crypto/pqc_classical_curves.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "Universal PQC pure-stdlib ES256 P-256 low-S & Ed25519 Classical Elliptic-Curve Primitives",
+      "purl": "pkg:generic/homouniversalis/hu-edge-pqc-classical-curves@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "099f4b2169d0331c5cba73d6c0d9f5d0a551667a73d9b4e24582a0a7f5b53dcf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/crypto/pqc_classical_curves.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "16389"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-edge-pqc-primitives",
+      "name": "logic/crypto/pqc_primitives.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "Universal PQC pure-stdlib ML-DSA Ring-NTT (q=8380417) & SLH-DSA FORS-24 + WOTS+-SHA256 Primitives",
+      "purl": "pkg:generic/homouniversalis/hu-edge-pqc-primitives@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "51bf4bef936c4e422546fea488b309447180e2d4a2457e1e76d2c90eb176accf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/crypto/pqc_primitives.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "34424"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-edge-universal-pqc-armor-core",
+      "name": "logic/crypto/universal_pqc_armor_core.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "Universal PQC pure-stdlib Triple-Wing Hybrid Envelope, RFC 6962 SHA-384 Merkle Tree & Rule 14 Sanctuary",
+      "purl": "pkg:generic/homouniversalis/hu-edge-universal-pqc-armor-core@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "26fc6b362e2770418dd889961046fc715f44e9ecc61f2aa12abc54e5f18782ec"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/crypto/universal_pqc_armor_core.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "25001"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-edge-pqc-mtc-jws",
+      "name": "logic/crypto/pqc_mtc_jws.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "Universal PQC pure-stdlib Merkle Tree Certificates & Sub-400-Byte (283 B) SHA-384 Compact Proofs",
+      "purl": "pkg:generic/homouniversalis/hu-edge-pqc-mtc-jws@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e84e717e84c344dc3109bf0cc52776d313e91e93975a2698c214b189f4ed01cc"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/crypto/pqc_mtc_jws.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "15215"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-edge-folio-pocket-lens",
+      "name": "logic/crypto/folio_pocket_lens_core.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "Universal PQC pure-stdlib ISO/IEC 18004 QR SVG Seal Codec & Exact-Q EvidenceAtom Hallucination Firewall",
+      "purl": "pkg:generic/homouniversalis/hu-edge-folio-pocket-lens@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1984b2953b8da2756c1b1389c8cf3a7ddfbe2274b5f707dc101603985685db0d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/crypto/folio_pocket_lens_core.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "40703"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-edge-crystal-pact-escrow-notary",
+      "name": "logic/crypto/crystal_pact_escrow_notary_core.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "368-Titan pure-stdlib Zero-Custody Proof-of-Delivery, Cost-Zero-Stop & Exact-Q 50/25/25 Escrow Notary",
+      "purl": "pkg:generic/homouniversalis/hu-edge-crystal-pact-escrow-notary@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a09be6e949859df1d82128ba23b3e9b3c5a81ca64fbfb3e136a9ef545a8f42b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/crypto/crystal_pact_escrow_notary_core.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "44981"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-edge-aegis-mcp-supply-chain-sentinel",
+      "name": "logic/crypto/aegis_mcp_supply_chain_sentinel_core.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "368-Titan pure-stdlib MCP Supply-Chain, MTL/1 Digest, Unicode Trojan, Schema Shadowing & Rug-Pull Sentinel",
+      "purl": "pkg:generic/homouniversalis/hu-edge-aegis-mcp-supply-chain-sentinel@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a547c75ad55b9ef5ebc2c55e52e53cfb19187c2caa27d4dd9ae32d02ad9dd053"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/crypto/aegis_mcp_supply_chain_sentinel_core.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "39209"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-trust-mesh-m1-jcs-p256-ed25519-merkle-kernel",
+      "name": "logic/trust_mesh/jcs_p256_ed25519_merkle_kernel.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Cathedral M1 pure-stdlib RFC 8785 JCS, Exact-Q, NIST P-256 low-S, Ed25519 & RFC 6962 SHA-384 Kernel",
+      "purl": "pkg:generic/homouniversalis/hu-trust-mesh-m1-jcs-p256-ed25519-merkle-kernel@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a8580281c66ddfdd9467690ff36540ef38f8dcc6fc6392b3d74bf81867d224f0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/trust_mesh/jcs_p256_ed25519_merkle_kernel.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "30765"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-trust-mesh-m2-mcp-a2a-dpop-rfc8707-guard",
+      "name": "logic/trust_mesh/mcp_a2a_dpop_rfc8707_guard.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Cathedral M2 pure-stdlib MCP 2026-07-28 & A2A v1.0 OAuth 2.1 RFC 9449 DPoP + RFC 8707 Resource Guard",
+      "purl": "pkg:generic/homouniversalis/hu-trust-mesh-m2-mcp-a2a-dpop-rfc8707-guard@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "758869c794282bdf4a72ab6d002a843f0deecaf2c364dd3a2478159bb100d159"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/trust_mesh/mcp_a2a_dpop_rfc8707_guard.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "37602"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-trust-mesh-m3-plants-mtc09-c2sp-tlog-verifier",
+      "name": "logic/trust_mesh/plants_mtc09_c2sp_tlog_verifier.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Cathedral M3 pure-stdlib IETF PLANTS MTC-09 Subtree Proofs, C2SP Tlog-Tiles & Hybrid Cosignature Verifier",
+      "purl": "pkg:generic/homouniversalis/hu-trust-mesh-m3-plants-mtc09-c2sp-tlog-verifier@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d9871a4d71a574f4959f045249fbc6a2cd75ef613c7fa1606f0c33ad858dd42"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/trust_mesh/plants_mtc09_c2sp_tlog_verifier.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "39236"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-trust-mesh-m4-eu-cra-cyclonedx-csaf-enisa-engine",
+      "name": "logic/trust_mesh/eu_cra_cyclonedx_csaf_enisa_engine.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Cathedral M4 pure-stdlib EU CRA Art. 14 ENISA 24h/72h/14d Clock, CycloneDX 1.6, CSAF 2.0 & OpenVEX Engine",
+      "purl": "pkg:generic/homouniversalis/hu-trust-mesh-m4-eu-cra-cyclonedx-csaf-enisa-engine@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a72070e0006894756d432129c7397d0607563d293c0331ff30cc16bea85a8cbf"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/trust_mesh/eu_cra_cyclonedx_csaf_enisa_engine.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "33383"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-trust-mesh-m5-rule14-epistemic-receipt-sanctuary",
+      "name": "logic/trust_mesh/rule14_epistemic_receipt_sanctuary.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Cathedral M5 pure-stdlib Rule 14 Zero-PII Sanctuary, Signed Tool Receipts & Anti-Hallucination Gate",
+      "purl": "pkg:generic/homouniversalis/hu-trust-mesh-m5-rule14-epistemic-receipt-sanctuary@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "592733046c2038870e176c03d67a0deae56ad28167c70e72f84b2184dfa759ae"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/trust_mesh/rule14_epistemic_receipt_sanctuary.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "32024"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-trust-mesh-m6-x402-erc8004-escrow-arbiter",
+      "name": "logic/trust_mesh/x402_erc8004_escrow_arbiter.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Cathedral M6 pure-stdlib Conditional x402-Escrow State Machine, Exact-Q 50/25/25 Split & ERC-8004 Proof",
+      "purl": "pkg:generic/homouniversalis/hu-trust-mesh-m6-x402-erc8004-escrow-arbiter@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9f2819356cf79d5ad48476bf32c3ede7f4c0601db2c40213a4cf131ab0af5037"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/trust_mesh/x402_erc8004_escrow_arbiter.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "35735"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-trust-mesh-m7-zero-trust-aaif-mesh-gateway",
+      "name": "logic/trust_mesh/zero_trust_aaif_mesh_gateway.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Cathedral M7 pure-stdlib Unified A2A v1.0 + MCP 2026-07-28 Zero-Trust Mesh Gateway",
+      "purl": "pkg:generic/homouniversalis/hu-trust-mesh-m7-zero-trust-aaif-mesh-gateway@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d027241b4db9a7fe9baf04115ddc205cbb9e42b51efd618ba26e64a87977435f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/trust_mesh/zero_trust_aaif_mesh_gateway.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "35105"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-trust-mesh-m8-sovereign-mesh-crown-integrator",
+      "name": "logic/trust_mesh/sovereign_mesh_crown_integrator.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Cathedral M8 pure-stdlib Sovereign Mesh Crown Integrator (67/67 Constellation Mutants Killed)",
+      "purl": "pkg:generic/homouniversalis/hu-trust-mesh-m8-sovereign-mesh-crown-integrator@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8ba143faa3c78927df2c5958e9116772885b8d0b83dd927d7d7e2667d14606aa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/trust_mesh/sovereign_mesh_crown_integrator.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "29004"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-abundance-treasury-m1-exact-q-multicurrency-pricing-kernel",
+      "name": "logic/abundance_treasury/exact_q_multicurrency_pricing_kernel.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Abundance Cathedral M1 pure-stdlib Exact-Q Multi-Currency Pricing, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel",
+      "purl": "pkg:generic/homouniversalis/hu-abundance-treasury-m1-exact-q-multicurrency-pricing-kernel@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f28e8a5db8316faac7b575167756f25f29e8ed631ccd1a100225ee6303bdf40c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/abundance_treasury/exact_q_multicurrency_pricing_kernel.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "33801"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-abundance-treasury-m2-latam-impulse-checkout-orchestrator",
+      "name": "logic/abundance_treasury/latam_impulse_checkout_orchestrator.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Abundance Cathedral M2 pure-stdlib LATAM/Global Multi-Currency Checkout, Lazy HMAC Shortlinks & Concise Gate",
+      "purl": "pkg:generic/homouniversalis/hu-abundance-treasury-m2-latam-impulse-checkout-orchestrator@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a006ae994f827f6c188063109304aa93670851001143ed217b728d45f8f717a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/abundance_treasury/latam_impulse_checkout_orchestrator.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "34855"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-abundance-treasury-m3-x402-mpp-wellknown-catalog-engine",
+      "name": "logic/abundance_treasury/x402_mpp_wellknown_catalog_engine.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Abundance Cathedral M3 pure-stdlib Signed x402, W3C Payment Manifest & MPP Discovery Catalog Engine",
+      "purl": "pkg:generic/homouniversalis/hu-abundance-treasury-m3-x402-mpp-wellknown-catalog-engine@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "700a9857d009e0787c047c6b0770893dd55fc462019db9f9cb6ff65747cc175a"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/abundance_treasury/x402_mpp_wellknown_catalog_engine.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "39654"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-abundance-treasury-m4-web-direct-vvk-orbit-cashier",
+      "name": "logic/abundance_treasury/web_direct_vvk_orbit_cashier.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Abundance Cathedral M4 pure-stdlib Zero-Login Web Direct VVK-XXXX-YYYY Orbit Cashier & Single-Use Vouchers",
+      "purl": "pkg:generic/homouniversalis/hu-abundance-treasury-m4-web-direct-vvk-orbit-cashier@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "438ae100cadd04c7d8d691c5f0eea6894fded1640c84ebe9c80c72e987e7c9d0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/abundance_treasury/web_direct_vvk_orbit_cashier.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "36924"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-abundance-treasury-m5-persephone-30m-daily-grace-valve",
+      "name": "logic/abundance_treasury/persephone_30m_daily_grace_valve.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Abundance Cathedral M5 pure-stdlib 30M-Arrival Persephone Daily Grace Valve & Zero-Bill Ceiling Invariant",
+      "purl": "pkg:generic/homouniversalis/hu-abundance-treasury-m5-persephone-30m-daily-grace-valve@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "875596be3be2b7201a33c9129fadab0385ddab8153a8fa3f8a43e6a2afb2f430"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/abundance_treasury/persephone_30m_daily_grace_valve.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "39390"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-abundance-treasury-m6-pacioli-demeter-persephone-treasury",
+      "name": "logic/abundance_treasury/pacioli_demeter_persephone_treasury.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Abundance Cathedral M6 pure-stdlib Pacioli Double-Entry 50/25/25 Sovereign Treasury & Family Referral Engine",
+      "purl": "pkg:generic/homouniversalis/hu-abundance-treasury-m6-pacioli-demeter-persephone-treasury@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0c3f29d509f5675cf3d3232df85ce78354f308399a5b1de78fc7e9d01c486409"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/abundance_treasury/pacioli_demeter_persephone_treasury.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "35753"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-abundance-treasury-m7-universal-abundance-funnel-gateway",
+      "name": "logic/abundance_treasury/universal_abundance_funnel_gateway.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Abundance Cathedral M7 pure-stdlib Omnichannel CoW Abundance Funnel & Free-MCP (0/1) Discovery Gateway",
+      "purl": "pkg:generic/homouniversalis/hu-abundance-treasury-m7-universal-abundance-funnel-gateway@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "319d4e432e2a589798d20038f1cc1c7207cc81e74ef9571a95ef8cca297f1859"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/abundance_treasury/universal_abundance_funnel_gateway.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "37845"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-abundance-treasury-m8-abundance-treasury-crown-integrator",
+      "name": "logic/abundance_treasury/abundance_treasury_crown_integrator.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Abundance Cathedral M8 pure-stdlib Sovereign Abundance Crown Integrator (64/64 Constellation Mutants Killed)",
+      "purl": "pkg:generic/homouniversalis/hu-abundance-treasury-m8-abundance-treasury-crown-integrator@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "329fc9a54fc030e5d73d4a6e9f091aaec59eeddcdd8652f5bfca470cdc323fc7"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/abundance_treasury/abundance_treasury_crown_integrator.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "41130"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-sovereign-commerce-m1-commerce-jcs-crypto-pricing-kernel",
+      "name": "logic/sovereign_commerce/commerce_jcs_crypto_pricing_kernel.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Wing III Commerce Cathedral M1 pure-stdlib Exact-Q Pricing, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel",
+      "purl": "pkg:generic/homouniversalis/hu-sovereign-commerce-m1-commerce-jcs-crypto-pricing-kernel@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "79289c057293d2bf7246fdc6a0b34c1396dd8920081bdac1a10b0273fb041733"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/sovereign_commerce/commerce_jcs_crypto_pricing_kernel.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "29540"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-sovereign-commerce-m2-x402-v2-mcp-http-protocol-engine",
+      "name": "logic/sovereign_commerce/x402_v2_mcp_http_protocol_engine.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Wing III Commerce Cathedral M2 pure-stdlib Linux Foundation x402 V2 HTTP & MCP Transport Engine",
+      "purl": "pkg:generic/homouniversalis/hu-sovereign-commerce-m2-x402-v2-mcp-http-protocol-engine@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eb7fd4b740cd58624b077f5a126bde46d53e39397b79a5c03920134c469f540b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/sovereign_commerce/x402_v2_mcp_http_protocol_engine.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "43316"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-sovereign-commerce-m3-mpp-rfc9110-mcp-challenge-engine",
+      "name": "logic/sovereign_commerce/mpp_rfc9110_mcp_challenge_engine.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Wing III Commerce Cathedral M3 pure-stdlib Stripe & Tempo MPP RFC 9110 WWW-Authenticate Payment & MCP -32042 Engine",
+      "purl": "pkg:generic/homouniversalis/hu-sovereign-commerce-m3-mpp-rfc9110-mcp-challenge-engine@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9aecadfd263376c3a0433af42669563c83961fa2a3ddb03a8732eb1cc953b322"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/sovereign_commerce/mpp_rfc9110_mcp_challenge_engine.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "33676"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-sovereign-commerce-m4-sovereign-seed-meter-and-voucher-gate",
+      "name": "logic/sovereign_commerce/sovereign_seed_meter_and_voucher_gate.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Wing III Commerce Cathedral M4 pure-stdlib Prepaid Orbit Seed Voucher & CoW Credit Meter",
+      "purl": "pkg:generic/homouniversalis/hu-sovereign-commerce-m4-sovereign-seed-meter-and-voucher-gate@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34a29b9c941085c524e6d2faa3cd428660215a85f2fe7c3dba7eac8d25d0162b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/sovereign_commerce/sovereign_seed_meter_and_voucher_gate.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "35009"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-sovereign-commerce-m5-enterprise-sku-catalog-and-sanctuary",
+      "name": "logic/sovereign_commerce/enterprise_sku_catalog_and_sanctuary.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Wing III Commerce Cathedral M5 pure-stdlib Enterprise SKU Catalog, Rule 14 Sanctuary & MTL/1 Tool-Set Digest",
+      "purl": "pkg:generic/homouniversalis/hu-sovereign-commerce-m5-enterprise-sku-catalog-and-sanctuary@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "28ae0a1a5eda2144f89a2bd56abcb46e6d290a2c2b446b8416d49e8fa5c66ddb"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/sovereign_commerce/enterprise_sku_catalog_and_sanctuary.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "50100"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-sovereign-commerce-m6-pacioli-x402-mpp-settlement-notary",
+      "name": "logic/sovereign_commerce/pacioli_x402_mpp_settlement_notary.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Wing III Commerce Cathedral M6 pure-stdlib Pacioli 50/25/25 Settlement Notary & Dual-Signed Verifiable Receipts",
+      "purl": "pkg:generic/homouniversalis/hu-sovereign-commerce-m6-pacioli-x402-mpp-settlement-notary@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e6d95fe711ea23959dacedb7d3c463c930e9ca0ba60b21d369dd2ef36dc8d602"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/sovereign_commerce/pacioli_x402_mpp_settlement_notary.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "28930"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-sovereign-commerce-m7-wing3-mcp-a2a-commercial-gateway",
+      "name": "logic/sovereign_commerce/wing3_mcp_a2a_commercial_gateway.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Wing III Commerce Cathedral M7 pure-stdlib /mcp/commerce + /mcp/commerce/a2a Commercial Gateway & Free Wing I/II Firewall",
+      "purl": "pkg:generic/homouniversalis/hu-sovereign-commerce-m7-wing3-mcp-a2a-commercial-gateway@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd883eff1d22d44d7e22e44800504d00dfd79704f2b4bbb6d66d46c727e5ceba"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/sovereign_commerce/wing3_mcp_a2a_commercial_gateway.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "37028"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-sovereign-commerce-m8-sovereign-commerce-crown-integrator",
+      "name": "logic/sovereign_commerce/sovereign_commerce_crown_integrator.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan Wing III Commerce Cathedral M8 pure-stdlib Sovereign Commerce Crown Integrator (64/64 Constellation Mutants Killed)",
+      "purl": "pkg:generic/homouniversalis/hu-sovereign-commerce-m8-sovereign-commerce-crown-integrator@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b3204440c44403abe8f94116545126f4ec33d3e089d112cfb92eed1bc99dea39"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/sovereign_commerce/sovereign_commerce_crown_integrator.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "27247"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-kya-mandate-m1-kya-jcs-crypto-rational-kernel",
+      "name": "logic/kya_mandate_charter/kya_jcs_crypto_rational_kernel.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan KYA Mandate Cathedral M1 pure-stdlib Exact-Q Rational, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel",
+      "purl": "pkg:generic/homouniversalis/hu-kya-mandate-m1-kya-jcs-crypto-rational-kernel@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "424ef55571cd6c9e39f3df110763c988cbf838612a25ea5246d1925f93ffc19f"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/kya_mandate_charter/kya_jcs_crypto_rational_kernel.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "30261"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-kya-mandate-m2-zk-kya-principal-sanctuary",
+      "name": "logic/kya_mandate_charter/zk_kya_principal_sanctuary.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan KYA Mandate Cathedral M2 pure-stdlib Zero-Knowledge Principal Sanctuary (VVK-XXXX-YYYY) & W3C VC 2.0 Agent Passport",
+      "purl": "pkg:generic/homouniversalis/hu-kya-mandate-m2-zk-kya-principal-sanctuary@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "cc6c2dc561a2be0a7f8da4ac92ecb07a5b2b4083d437a2296d59ead82077000d"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/kya_mandate_charter/zk_kya_principal_sanctuary.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "44764"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-kya-mandate-m3-bounded-spend-and-action-mandate-engine",
+      "name": "logic/kya_mandate_charter/bounded_spend_and_action_mandate_engine.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan KYA Mandate Cathedral M3 pure-stdlib AP2 / PSD3-SCA Bounded Spend & ROS 2 Action Mandate Charter Engine",
+      "purl": "pkg:generic/homouniversalis/hu-kya-mandate-m3-bounded-spend-and-action-mandate-engine@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "94c4383ca257e2605655157da84113072976671239de1b14187f7da10b637a6c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/kya_mandate_charter/bounded_spend_and_action_mandate_engine.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "38075"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-kya-mandate-m4-shadow-mcp-causal-intent-firewall",
+      "name": "logic/kya_mandate_charter/shadow_mcp_causal_intent_firewall.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan KYA Mandate Cathedral M4 pure-stdlib Shadow-MCP MTL/1 Pinning & Causal Intent Anti-Prompt-Injection Firewall",
+      "purl": "pkg:generic/homouniversalis/hu-kya-mandate-m4-shadow-mcp-causal-intent-firewall@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5cd194dc66b2d2a75f6268a6f43ba40ef2a28abb42b3682f9aacf151356b9b0c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/kya_mandate_charter/shadow_mcp_causal_intent_firewall.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "42940"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-kya-mandate-m5-rail-preauth-and-ros2-gatekeeper",
+      "name": "logic/kya_mandate_charter/rail_preauth_and_ros2_gatekeeper.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan KYA Mandate Cathedral M5 pure-stdlib Multi-Rail (x402 v2, MPP, Orbit Seeds) & ROS 2 Twist=0 Pre-Auth Gatekeeper",
+      "purl": "pkg:generic/homouniversalis/hu-kya-mandate-m5-rail-preauth-and-ros2-gatekeeper@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9c76e8b75179685ede9d7a2347617692d9872aaef107480d3b3302008584c08b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/kya_mandate_charter/rail_preauth_and_ros2_gatekeeper.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "36192"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-kya-mandate-m6-insurable-cra-ai-act-liability-notary",
+      "name": "logic/kya_mandate_charter/insurable_cra_ai_act_liability_notary.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan KYA Mandate Cathedral M6 pure-stdlib EU CRA & EU AI Act Art. 12/19/50 Insurable Flight-Recorder & Pacioli 50/25/25 Notary",
+      "purl": "pkg:generic/homouniversalis/hu-kya-mandate-m6-insurable-cra-ai-act-liability-notary@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0f38efe7534a17feeb4f3eadb95a7ab51d7d843f8bde9cbc8da0c2a765f2f790"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/kya_mandate_charter/insurable_cra_ai_act_liability_notary.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "43986"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-kya-mandate-m7-sovereign-kya-mandate-gateway",
+      "name": "logic/kya_mandate_charter/sovereign_kya_mandate_gateway.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan KYA Mandate Cathedral M7 pure-stdlib /.well-known/kya-mandate.json & /api/sfumato/kya-mandate Zero-Trust Gateway",
+      "purl": "pkg:generic/homouniversalis/hu-kya-mandate-m7-sovereign-kya-mandate-gateway@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "060858ef4efc0791ad5c59c3a7dd67f09d1e2a1c50bab0a08be490d63376c4a8"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/kya_mandate_charter/sovereign_kya_mandate_gateway.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "38074"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-kya-mandate-m8-kya-mandate-crown-integrator",
+      "name": "logic/kya_mandate_charter/kya_mandate_crown_integrator.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan KYA Mandate Cathedral M8 pure-stdlib Sovereign KYA & Mandate Charter Crown Integrator (64/64 Constellation Mutants Killed)",
+      "purl": "pkg:generic/homouniversalis/hu-kya-mandate-m8-kya-mandate-crown-integrator@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "850af05f3f40f8545d5334134d68a3e2dc4f92e0e000ccbe657389e1bf92830c"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/kya_mandate_charter/kya_mandate_crown_integrator.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "34269"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-human-delegation-passport-m1-jcs-p256-merkle-delegation-kernel",
+      "name": "logic/human_delegation_passport/jcs_p256_merkle_delegation_kernel.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan AAIF Human Delegation Cathedral M1 pure-stdlib RFC 8785 JCS, Exact-Q, Ed25519/P-256 & RFC 6962 SHA-384 Merkle Kernel",
+      "purl": "pkg:generic/homouniversalis/hu-human-delegation-passport-m1-jcs-p256-merkle-delegation-kernel@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb1edf8e1fa218cb4fb4c99ff701098414221a73877f2dabdf023b22df71db48"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/human_delegation_passport/jcs_p256_merkle_delegation_kernel.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "41905"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-human-delegation-passport-m2-voice-accessibility-human-passport-vc",
+      "name": "logic/human_delegation_passport/voice_accessibility_human_passport_vc.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan AAIF Human Delegation Cathedral M2 pure-stdlib W3C VC 2.0 & eIDAS 2.0 Voice-Readback Accessible Passport & Kill Switch",
+      "purl": "pkg:generic/homouniversalis/hu-human-delegation-passport-m2-voice-accessibility-human-passport-vc@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "748ff5e2cc2c609cf90d559ef7fbb8ddbfe8958ddc7e21d6d28f2c209768a39e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/human_delegation_passport/voice_accessibility_human_passport_vc.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "43122"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-human-delegation-passport-m3-rfc8693-multihop-a2a-mcp-attenuator",
+      "name": "logic/human_delegation_passport/rfc8693_multihop_a2a_mcp_attenuator.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan AAIF Human Delegation Cathedral M3 pure-stdlib A2A #2537 Multi-Hop RFC 8693 Attenuator & RFC 9728 Protected Resource Binder",
+      "purl": "pkg:generic/homouniversalis/hu-human-delegation-passport-m3-rfc8693-multihop-a2a-mcp-attenuator@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d05407f96fe6f32ac707cffa6a2bc2e91e1c45c859887c4ecf2f3f2713316c30"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/human_delegation_passport/rfc8693_multihop_a2a_mcp_attenuator.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "36880"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-human-delegation-passport-m4-merkle-step-reasoning-blackbox-ledger",
+      "name": "logic/human_delegation_passport/merkle_step_reasoning_blackbox_ledger.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan AAIF Human Delegation Cathedral M4 pure-stdlib MCP #3639 Step-by-Step Auditable Action & Content Provenance Merkle STH Ledger",
+      "purl": "pkg:generic/homouniversalis/hu-human-delegation-passport-m4-merkle-step-reasoning-blackbox-ledger@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "58ed8a7a411f7a4c343577db1408f4d743a5ab1a896beddb16cac501fa2858f0"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/human_delegation_passport/merkle_step_reasoning_blackbox_ledger.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "42908"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-human-delegation-passport-m5-a2a-skill-outcome-metering-receipt",
+      "name": "logic/human_delegation_passport/a2a_skill_outcome_metering_receipt.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan AAIF Human Delegation Cathedral M5 pure-stdlib A2A #2670 SkillOutcomeReceipt & Advertised AgentCard Verification Engine",
+      "purl": "pkg:generic/homouniversalis/hu-human-delegation-passport-m5-a2a-skill-outcome-metering-receipt@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3b4a65756e9443a6cdcb7c8f8c7a0bed59849795c66930d3aa153a3838d3e066"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/human_delegation_passport/a2a_skill_outcome_metering_receipt.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "39963"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-human-delegation-passport-m6-a2a-dispute-resolution-escrow-arbiter",
+      "name": "logic/human_delegation_passport/a2a_dispute_resolution_escrow_arbiter.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan AAIF Human Delegation Cathedral M6 pure-stdlib A2A #2530 Rev 3 Dispute-Resolution Extension & Exact-Q Escrow Arbiter",
+      "purl": "pkg:generic/homouniversalis/hu-human-delegation-passport-m6-a2a-dispute-resolution-escrow-arbiter@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7817d3db6aea047a4c8a897a2abf336cbd10cd200864c22520e9c43d3bca1a8b"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/human_delegation_passport/a2a_dispute_resolution_escrow_arbiter.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "34829"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-human-delegation-passport-m7-mycelium-accessibility-compliance-verifier",
+      "name": "logic/human_delegation_passport/mycelium_accessibility_compliance_verifier.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan AAIF Human Delegation Cathedral M7 pure-stdlib EU AI Act Art. 14/50, European Accessibility Act & AAIF Conformity Verifier",
+      "purl": "pkg:generic/homouniversalis/hu-human-delegation-passport-m7-mycelium-accessibility-compliance-verifier@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9899107b744a25aa3eaeee9d6db85db22329d4ad737ad8a1d3b507e20c1f2083"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/human_delegation_passport/mycelium_accessibility_compliance_verifier.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "41593"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "hu-human-delegation-passport-m8-aaif-human-delegation-crown-integrator",
+      "name": "logic/human_delegation_passport/aaif_human_delegation_crown_integrator.py",
+      "version": "HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "description": "2,944-Titan AAIF Human Delegation Cathedral M8 pure-stdlib End-to-End Accessible Delegation & Dispute Crown Integrator (64/64 Mutants Killed)",
+      "purl": "pkg:generic/homouniversalis/hu-human-delegation-passport-m8-aaif-human-delegation-crown-integrator@HU-ROBOTIC-REGULATORY-PASSPORT-v1.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c1eec8f908331d3bf8fc9c0d1dc45f58a39c87091e433bc885a0fca4519c8ea9"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "hu:relative_path",
+          "value": "logic/human_delegation_passport/aaif_human_delegation_crown_integrator.py"
+        },
+        {
+          "name": "hu:size_bytes",
+          "value": "51360"
+        },
+        {
+          "name": "hu:runtime_dependencies",
+          "value": "python-stdlib-only"
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -572,7 +2217,54 @@
         "hu-edge-universal-justice-core",
         "hu-edge-pacioli-veritas-core",
         "hu-edge-scholar-veritas-core",
-        "hu-edge-sacred-equation-core"
+        "hu-edge-sacred-equation-core",
+        "hu-edge-pqc-classical-curves",
+        "hu-edge-pqc-primitives",
+        "hu-edge-universal-pqc-armor-core",
+        "hu-edge-pqc-mtc-jws",
+        "hu-edge-folio-pocket-lens",
+        "hu-edge-crystal-pact-escrow-notary",
+        "hu-edge-aegis-mcp-supply-chain-sentinel",
+        "hu-trust-mesh-m1-jcs-p256-ed25519-merkle-kernel",
+        "hu-trust-mesh-m2-mcp-a2a-dpop-rfc8707-guard",
+        "hu-trust-mesh-m3-plants-mtc09-c2sp-tlog-verifier",
+        "hu-trust-mesh-m4-eu-cra-cyclonedx-csaf-enisa-engine",
+        "hu-trust-mesh-m5-rule14-epistemic-receipt-sanctuary",
+        "hu-trust-mesh-m6-x402-erc8004-escrow-arbiter",
+        "hu-trust-mesh-m7-zero-trust-aaif-mesh-gateway",
+        "hu-trust-mesh-m8-sovereign-mesh-crown-integrator",
+        "hu-abundance-treasury-m1-exact-q-multicurrency-pricing-kernel",
+        "hu-abundance-treasury-m2-latam-impulse-checkout-orchestrator",
+        "hu-abundance-treasury-m3-x402-mpp-wellknown-catalog-engine",
+        "hu-abundance-treasury-m4-web-direct-vvk-orbit-cashier",
+        "hu-abundance-treasury-m5-persephone-30m-daily-grace-valve",
+        "hu-abundance-treasury-m6-pacioli-demeter-persephone-treasury",
+        "hu-abundance-treasury-m7-universal-abundance-funnel-gateway",
+        "hu-abundance-treasury-m8-abundance-treasury-crown-integrator",
+        "hu-sovereign-commerce-m1-commerce-jcs-crypto-pricing-kernel",
+        "hu-sovereign-commerce-m2-x402-v2-mcp-http-protocol-engine",
+        "hu-sovereign-commerce-m3-mpp-rfc9110-mcp-challenge-engine",
+        "hu-sovereign-commerce-m4-sovereign-seed-meter-and-voucher-gate",
+        "hu-sovereign-commerce-m5-enterprise-sku-catalog-and-sanctuary",
+        "hu-sovereign-commerce-m6-pacioli-x402-mpp-settlement-notary",
+        "hu-sovereign-commerce-m7-wing3-mcp-a2a-commercial-gateway",
+        "hu-sovereign-commerce-m8-sovereign-commerce-crown-integrator",
+        "hu-kya-mandate-m1-kya-jcs-crypto-rational-kernel",
+        "hu-kya-mandate-m2-zk-kya-principal-sanctuary",
+        "hu-kya-mandate-m3-bounded-spend-and-action-mandate-engine",
+        "hu-kya-mandate-m4-shadow-mcp-causal-intent-firewall",
+        "hu-kya-mandate-m5-rail-preauth-and-ros2-gatekeeper",
+        "hu-kya-mandate-m6-insurable-cra-ai-act-liability-notary",
+        "hu-kya-mandate-m7-sovereign-kya-mandate-gateway",
+        "hu-kya-mandate-m8-kya-mandate-crown-integrator",
+        "hu-human-delegation-passport-m1-jcs-p256-merkle-delegation-kernel",
+        "hu-human-delegation-passport-m2-voice-accessibility-human-passport-vc",
+        "hu-human-delegation-passport-m3-rfc8693-multihop-a2a-mcp-attenuator",
+        "hu-human-delegation-passport-m4-merkle-step-reasoning-blackbox-ledger",
+        "hu-human-delegation-passport-m5-a2a-skill-outcome-metering-receipt",
+        "hu-human-delegation-passport-m6-a2a-dispute-resolution-escrow-arbiter",
+        "hu-human-delegation-passport-m7-mycelium-accessibility-compliance-verifier",
+        "hu-human-delegation-passport-m8-aaif-human-delegation-crown-integrator"
       ]
     },
     {
@@ -629,6 +2321,194 @@
     },
     {
       "ref": "hu-edge-sacred-equation-core",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-edge-pqc-classical-curves",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-edge-pqc-primitives",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-edge-universal-pqc-armor-core",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-edge-pqc-mtc-jws",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-edge-folio-pocket-lens",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-edge-crystal-pact-escrow-notary",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-edge-aegis-mcp-supply-chain-sentinel",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-trust-mesh-m1-jcs-p256-ed25519-merkle-kernel",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-trust-mesh-m2-mcp-a2a-dpop-rfc8707-guard",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-trust-mesh-m3-plants-mtc09-c2sp-tlog-verifier",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-trust-mesh-m4-eu-cra-cyclonedx-csaf-enisa-engine",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-trust-mesh-m5-rule14-epistemic-receipt-sanctuary",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-trust-mesh-m6-x402-erc8004-escrow-arbiter",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-trust-mesh-m7-zero-trust-aaif-mesh-gateway",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-trust-mesh-m8-sovereign-mesh-crown-integrator",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-abundance-treasury-m1-exact-q-multicurrency-pricing-kernel",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-abundance-treasury-m2-latam-impulse-checkout-orchestrator",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-abundance-treasury-m3-x402-mpp-wellknown-catalog-engine",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-abundance-treasury-m4-web-direct-vvk-orbit-cashier",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-abundance-treasury-m5-persephone-30m-daily-grace-valve",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-abundance-treasury-m6-pacioli-demeter-persephone-treasury",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-abundance-treasury-m7-universal-abundance-funnel-gateway",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-abundance-treasury-m8-abundance-treasury-crown-integrator",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-sovereign-commerce-m1-commerce-jcs-crypto-pricing-kernel",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-sovereign-commerce-m2-x402-v2-mcp-http-protocol-engine",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-sovereign-commerce-m3-mpp-rfc9110-mcp-challenge-engine",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-sovereign-commerce-m4-sovereign-seed-meter-and-voucher-gate",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-sovereign-commerce-m5-enterprise-sku-catalog-and-sanctuary",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-sovereign-commerce-m6-pacioli-x402-mpp-settlement-notary",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-sovereign-commerce-m7-wing3-mcp-a2a-commercial-gateway",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-sovereign-commerce-m8-sovereign-commerce-crown-integrator",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-kya-mandate-m1-kya-jcs-crypto-rational-kernel",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-kya-mandate-m2-zk-kya-principal-sanctuary",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-kya-mandate-m3-bounded-spend-and-action-mandate-engine",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-kya-mandate-m4-shadow-mcp-causal-intent-firewall",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-kya-mandate-m5-rail-preauth-and-ros2-gatekeeper",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-kya-mandate-m6-insurable-cra-ai-act-liability-notary",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-kya-mandate-m7-sovereign-kya-mandate-gateway",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-kya-mandate-m8-kya-mandate-crown-integrator",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-human-delegation-passport-m1-jcs-p256-merkle-delegation-kernel",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-human-delegation-passport-m2-voice-accessibility-human-passport-vc",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-human-delegation-passport-m3-rfc8693-multihop-a2a-mcp-attenuator",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-human-delegation-passport-m4-merkle-step-reasoning-blackbox-ledger",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-human-delegation-passport-m5-a2a-skill-outcome-metering-receipt",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-human-delegation-passport-m6-a2a-dispute-resolution-escrow-arbiter",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-human-delegation-passport-m7-mycelium-accessibility-compliance-verifier",
+      "dependsOn": []
+    },
+    {
+      "ref": "hu-human-delegation-passport-m8-aaif-human-delegation-crown-integrator",
       "dependsOn": []
     }
   ],

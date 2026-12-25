@@ -24,6 +24,7 @@ import json
 import sys
 from typing import Any, Final
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.pqc_classical_curves import b64u_decode_strict, b64u_encode
 from logic.crypto.universal_pqc_armor_core import (
     GROVER_BITS_INT,

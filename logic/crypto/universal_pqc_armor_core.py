@@ -19,6 +19,7 @@ import re
 import sys
 from typing import Any, Final
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.pqc_primitives import (
     ALG_LATTICE,
     ALG_SLH,

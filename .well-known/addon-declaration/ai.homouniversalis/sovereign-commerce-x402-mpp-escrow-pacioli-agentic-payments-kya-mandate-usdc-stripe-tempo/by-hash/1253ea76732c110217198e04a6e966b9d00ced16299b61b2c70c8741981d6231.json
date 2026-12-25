@@ -1,0 +1,26 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "ai.homouniversalis/sovereign-commerce-x402-mpp-escrow-pacioli-agentic-payments-kya-mandate-usdc-stripe-tempo",
+  "version": "1.18.0",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-kvN2dVStNkNQ9KEd3VRdEebiLo6uc7cuothQvM0GoOU=",
+    "extras": "sha256-0vAIT1+xHHjDn6X2SNeRgZ91VUkEZlAZBcx6SamtxRk="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp/commerce"
+    }
+  ],
+  "contact": "mailto:david@homouniversalis.ai",
+  "issuedAt": "2026-12-25T15:50:00Z",
+  "expiresAt": "2027-06-25T15:50:00Z",
+  "key": {
+    "method": "http",
+    "domain": "homouniversalis.ai",
+    "alg": "ed25519",
+    "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
+  },
+  "signature": "WdBV1Ls7C3a/bzcgppx+Spfvitem8Hq+9AM/GbZkbOnbu9WzTkHpVakG1P0pydpzWz1i3R6tvWYCOis8yudlDw=="
+}

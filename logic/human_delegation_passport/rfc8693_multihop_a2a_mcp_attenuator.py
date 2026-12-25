@@ -5,25 +5,18 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-import copy
+import copy, hashlib, hmac, re, sys, unicodedata
 from fractions import Fraction
-import hashlib
-import hmac
-import re
-import unicodedata
+sys.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 
-from logic.human_delegation_passport import jcs_p256_merkle_delegation_kernel as m1
-from logic.human_delegation_passport import voice_accessibility_human_passport_vc as m2
+from logic.human_delegation_passport import (
+    jcs_p256_merkle_delegation_kernel as m1,
+    voice_accessibility_human_passport_vc as m2,
+)
 
 MULTIHOP_ATTENUATOR_PROTOCOL_ID = "HDP-M3-RFC8693-A2A-MCP-ATTENUATOR-V1"
 
-__all__ = [
-    "MULTIHOP_ATTENUATOR_PROTOCOL_ID",
-    "bind_oauth_protected_resource_card",
-    "mint_attenuated_hop_delegation_token",
-    "verify_multihop_delegation_chain",
-    "run_self_tests",
-]
+__all__ = "MULTIHOP_ATTENUATOR_PROTOCOL_ID bind_oauth_protected_resource_card mint_attenuated_hop_delegation_token verify_multihop_delegation_chain run_self_tests".split()
 
 _DOM_CARD = "HDP-M3-RFC9728-RESOURCE-CARD-ED25519-V1"
 _DOM_HOP = "HDP-M3-RFC8693-HOP-TOKEN-ED25519-V1"
@@ -37,20 +30,18 @@ _MAX_REV = 128
 _MAX_TIME_S = 253402300799
 _MAX_LEAF = 131072
 
-_HOST_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
-_ID_RE = re.compile(r"^[A-Za-z0-9._:/-]{3,256}$")
-_CAMEL_RE = re.compile(r"([a-z0-9])([A-Z])")
+_HOST_RE, _ID_RE, _CAMEL_RE = map(re.compile, (r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$", r"^[A-Za-z0-9._:/-]{3,256}$", r"([a-z0-9])([A-Z])"))
 
 _PII_OK = frozenset("tokenid cardid passportid voicereadbacktranscript voicecommandtranscript rule14hmacsha384".split())
 _PII_STEMS = tuple("email phone mobile taxid iban birthdate street postal cardpan voiceprint biometric rawaudio seed32 privatekey secret".split())
 _PII_TOKS = frozenset("ssn bic dob zip pan cvv".split())
 
-_CARD_TOP = frozenset(("protocol_id", "core", "proof"))
+_CARD_TOP = frozenset("protocol_id core proof".split())
 _CARD_KEYS = frozenset("card_id agent_id agent_public_key_hex resource authorization_servers scopes_supported mcp_tool_names issued_at_s expires_at_s".split())
-_HOP_TOP = frozenset(("protocol_id", "core", "proof", "merkle"))
+_HOP_TOP = frozenset("protocol_id core proof merkle".split())
 _HOP_KEYS = frozenset("token_id issuer_did issuer_public_key_hex subject_did subject_public_key_hex resource_card_id resource_card_sha384 target_resource allowed_resources mcp_tool_name scopes max_spend max_actions issued_at_s expires_at_s hop_depth max_hops act".split())
 _ACT_KEYS = frozenset("actor_did actor_public_key_hex human_principal_did parent_leaf_sha384 prior".split())
-_MERKLE_KEYS = frozenset(("merkle_root_sha384", "ancestry_leaves_hex", "inclusion_proofs"))
+_MERKLE_KEYS = frozenset("merkle_root_sha384 ancestry_leaves_hex inclusion_proofs".split())
 
 
 def _need(cond, msg):

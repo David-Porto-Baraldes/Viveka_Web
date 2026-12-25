@@ -1,0 +1,27 @@
+{
+  "spec": "addon-declaration/0.2",
+  "name": "ai.homouniversalis/algorithmic-fairness-disparate-impact-bias-audit-nyc-local-law-144-counterfactual-recourse-iso-42001-nist-ai-rmf-california-ab-2013-sparse-merkle-revocation-ai-governance",
+  "version": "1.14.1",
+  "toolSetDigest": {
+    "spec": "mcp-tool-set-digest/1",
+    "contract": "sha256-OJvAGBUxM7PgGRb1SM1DN7l0ym/LFscTnYona1mK7tA=",
+    "extras": "sha256-ctalwBeoVFoNcz9pBiGwwXShoOKJmSKPuciyFXrtGcM="
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://homouniversalis.ai/mcp/diamond?pillar=universal-justice"
+    }
+  ],
+  "contact": "mailto:david@homouniversalis.ai",
+  "issuedAt": "2026-12-25T15:50:00Z",
+  "expiresAt": "2027-06-25T15:50:00Z",
+  "key": {
+    "method": "http",
+    "domain": "homouniversalis.ai",
+    "alg": "ed25519",
+    "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
+  },
+  "previous": "sha256:87b8adb47d5b6261214cd5c4b9a460859fd4cc07009c008ac1788a8caaa2551f",
+  "signature": "P0Vtai1cdqatok+95iNtrN1yDlOCbJJwlKD2SJQ8X2AQzXF/SWdWzKUgm7/lE3yXVSdf7UFer1J6qEhPvEqOCw=="
+}

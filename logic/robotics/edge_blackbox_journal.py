@@ -39,6 +39,7 @@ import threading
 import time
 from typing import Any, Final, Mapping, Sequence
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.robotics.embodied_edge_core import (
     canonical_leaf_bytes,
     edge_rule14_mask,

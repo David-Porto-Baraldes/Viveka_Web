@@ -1,11 +1,11 @@
 {
   "spec": "addon-declaration/0.2",
   "name": "ai.homouniversalis/double-entry-accounting-financial-audit-reconciliation-xbrl-dora-compliance-sox-404-rag-citation-verification-hallucination-spreadsheet-gb-45438-tc260-pipl-veritas",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "toolSetDigest": {
     "spec": "mcp-tool-set-digest/1",
-    "contract": "sha256-fuqIaEPdsLaO1IbTV106vjJVJheApLSxEeXJmlMSCsk=",
-    "extras": "sha256-/mNSF0kJljEdUeigaVHB1IYcWlwLeIfV6FSx/O74V/A="
+    "contract": "sha256-OJvAGBUxM7PgGRb1SM1DN7l0ym/LFscTnYona1mK7tA=",
+    "extras": "sha256-ctalwBeoVFoNcz9pBiGwwXShoOKJmSKPuciyFXrtGcM="
   },
   "remotes": [
     {
@@ -14,13 +14,14 @@
     }
   ],
   "contact": "mailto:david@homouniversalis.ai",
-  "issuedAt": "2026-12-01T18:55:00Z",
-  "expiresAt": "2027-05-30T18:55:00Z",
+  "issuedAt": "2026-12-25T15:50:00Z",
+  "expiresAt": "2027-06-25T15:50:00Z",
   "key": {
     "method": "http",
     "domain": "homouniversalis.ai",
     "alg": "ed25519",
     "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
   },
-  "signature": "AZBkscC6mIS6xYw3WYBPQrHqLb6foCLt8RACYamREkznQNxNMrXeUjhrKfEzNIN01Cclw2jSPvGZ4nW5kSdZDg=="
+  "previous": "sha256:03d8f94ef66b9aeef0837caf196008cccc55073a380c6d8cca0789277c809ed6",
+  "signature": "G5w30+fafa8W3gazPMMx6Y8yMXO6JZyRz3zHlFdv7fgDV2WxflAZ8Qc/CzaCXoXFplqI2Ft2E7ZUYcuEK6RnDw=="
 }

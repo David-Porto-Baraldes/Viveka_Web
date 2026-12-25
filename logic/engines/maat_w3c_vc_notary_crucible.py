@@ -36,6 +36,7 @@ from cryptography.hazmat.primitives.asymmetric.utils import (
     encode_dss_signature,
 )
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.es256 import (
     der_to_jose_es256_low_s as _shared_der_to_jose_es256_low_s,
     sign_jose_es256_low_s as _shared_sign_jose_es256_low_s,

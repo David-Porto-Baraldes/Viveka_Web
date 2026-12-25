@@ -36,6 +36,7 @@ import time
 from typing import Any, Callable, Final, Mapping
 import uuid
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.robotics.embodied_edge_core import (
     EMBODIED_SPEC_VERSION,
     ZERO_TWIST,

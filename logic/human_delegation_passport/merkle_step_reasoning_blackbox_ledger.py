@@ -10,25 +10,15 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from fractions import Fraction
-import hashlib
-import hmac
-import json
-import re
-import unicodedata
+import hashlib, hmac, json, re, sys, unicodedata
+sys.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 
-try:
-    from logic.human_delegation_passport import voice_accessibility_human_passport_vc as _m2
-except ImportError:
-    _m2 = None
-from logic.human_delegation_passport import jcs_p256_merkle_delegation_kernel as _m1
+from logic.human_delegation_passport import (
+    jcs_p256_merkle_delegation_kernel as _m1,
+    voice_accessibility_human_passport_vc as _m2,
+)
 
-__all__ = [
-    "STEP_LEDGER_PROTOCOL_ID",
-    "append_verified_agent_action_step",
-    "seal_step_provenance_sth",
-    "verify_step_inclusion_and_attribution",
-    "run_self_tests",
-]
+__all__ = "STEP_LEDGER_PROTOCOL_ID append_verified_agent_action_step seal_step_provenance_sth verify_step_inclusion_and_attribution run_self_tests".split()
 
 STEP_LEDGER_PROTOCOL_ID = "hdp.merkle_step_ledger.v1"
 _STEP_DOMAIN = "hdp.m4.step.v1"
@@ -43,10 +33,15 @@ _MAX_REVOCATIONS = 256
 _MAX_JCS_BYTES = 1_048_576
 _MAX_TS_S = 253_402_300_799
 
-_HEX_RE = re.compile(r"\A[0-9a-f]+\Z")
-_PCT_SEQ_RE = re.compile(r"(?:%[0-9a-fA-F]{2})+")
-_Q_STR_RE = re.compile(r"\A(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*|\.[0-9]+)?\Z")
-_WS_CF_RE = re.compile(r"[\u00a0\u2000-\u200f\u2028-\u202f\u2060\ufeff]")
+_HEX_RE, _PCT_SEQ_RE, _Q_STR_RE, _WS_CF_RE = map(
+    re.compile,
+    (
+        r"\A[0-9a-f]+\Z",
+        r"(?:%[0-9a-fA-F]{2})+",
+        r"\A(?:0|[1-9][0-9]*)(?:/[1-9][0-9]*|\.[0-9]+)?\Z",
+        r"[\u00a0\u2000-\u200f\u2028-\u202f\u2060\ufeff]",
+    ),
+)
 
 _PII_PATTERNS = (
     ("email", re.compile(r"[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}")),

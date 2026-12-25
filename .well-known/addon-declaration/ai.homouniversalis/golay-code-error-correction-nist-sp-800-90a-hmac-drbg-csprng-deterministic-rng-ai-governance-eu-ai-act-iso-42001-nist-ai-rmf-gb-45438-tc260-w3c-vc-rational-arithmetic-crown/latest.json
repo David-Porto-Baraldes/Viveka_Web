@@ -1,11 +1,11 @@
 {
   "spec": "addon-declaration/0.2",
   "name": "ai.homouniversalis/golay-code-error-correction-nist-sp-800-90a-hmac-drbg-csprng-deterministic-rng-ai-governance-eu-ai-act-iso-42001-nist-ai-rmf-gb-45438-tc260-w3c-vc-rational-arithmetic-crown",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "toolSetDigest": {
     "spec": "mcp-tool-set-digest/1",
-    "contract": "sha256-fuqIaEPdsLaO1IbTV106vjJVJheApLSxEeXJmlMSCsk=",
-    "extras": "sha256-/mNSF0kJljEdUeigaVHB1IYcWlwLeIfV6FSx/O74V/A="
+    "contract": "sha256-OJvAGBUxM7PgGRb1SM1DN7l0ym/LFscTnYona1mK7tA=",
+    "extras": "sha256-ctalwBeoVFoNcz9pBiGwwXShoOKJmSKPuciyFXrtGcM="
   },
   "remotes": [
     {
@@ -14,13 +14,14 @@
     }
   ],
   "contact": "mailto:david@homouniversalis.ai",
-  "issuedAt": "2026-12-01T18:55:00Z",
-  "expiresAt": "2027-05-30T18:55:00Z",
+  "issuedAt": "2026-12-25T15:50:00Z",
+  "expiresAt": "2027-06-25T15:50:00Z",
   "key": {
     "method": "http",
     "domain": "homouniversalis.ai",
     "alg": "ed25519",
     "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
   },
-  "signature": "AxqUF4xXJ3t3cAp35NRE95T9ePUAYXy7kpiZFjYl37hlXsiY8o+xKaGz1OoqcARMvdXVy6XRqkSuGiOPmAWrDw=="
+  "previous": "sha256:3bbb292230222f67fe6bb8ce355358f7ed878b8a22e0bd5fc88513d72e32ae8e",
+  "signature": "STALz91DQxAmA6FZh/QiFSetZ5Na80I+VE1aSeaVrl3K2dHuv4tviiv+CLfzzRHO2+zsVrD24G0mz55ReP5RAw=="
 }

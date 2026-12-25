@@ -4,12 +4,9 @@
 
 from __future__ import annotations
 
-import copy
-import hashlib
-import hmac
-import re
-import unicodedata
+import copy, hashlib, hmac, re, sys, unicodedata
 from fractions import Fraction
+sys.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 
 from logic.human_delegation_passport import (
     a2a_skill_outcome_metering_receipt as m5,
@@ -19,22 +16,22 @@ from logic.human_delegation_passport import (
 
 DISPUTE_RESOLUTION_PROTOCOL_ID = "https://a2a-protocol.org/extensions/dispute-resolution/v1"
 
-__all__ = [
-    "DISPUTE_RESOLUTION_PROTOCOL_ID",
-    "build_agent_card_dispute_extension",
-    "build_consumer_dispute_acceptance",
-    "build_dual_signed_escrow_contract",
-    "build_signed_dispute_claim",
-    "build_signed_actor_revocation",
-    "adjudicate_a2a_task_dispute",
-    "run_self_tests",
-]
+__all__ = "DISPUTE_RESOLUTION_PROTOCOL_ID build_agent_card_dispute_extension build_consumer_dispute_acceptance build_dual_signed_escrow_contract build_signed_dispute_claim build_signed_actor_revocation adjudicate_a2a_task_dispute run_self_tests".split()
 
 _MODES = frozenset("ALL_OR_NOTHING PRO_RATA automated_merkle_escrow deterministic_merkle_escrow".split())
 _BASE_ATT = frozenset("M4_MERKLE_STEP_LEDGER M5_SKILL_OUTCOME_RECEIPT".split())
-_RE_H64, _RE_H96, _RE_H128 = re.compile(r"^[0-9a-f]{64}$"), re.compile(r"^[0-9a-f]{96}$"), re.compile(r"^[0-9a-f]{128}$")
-_RE_RAT, _RE_DID, _RE_ID = re.compile(r"^(0|[1-9][0-9]*)(/[1-9][0-9]*)?$"), re.compile(r"^did:[a-z0-9]+:[A-Za-z0-9._:-]{2,120}$"), re.compile(r"^[A-Za-z0-9._:-]{1,128}$")
-_RE_HTTPS = re.compile(r"^https://([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+)(?::([1-9][0-9]{0,4}))?(/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]*)?$")
+_RE_H64, _RE_H96, _RE_H128, _RE_RAT, _RE_DID, _RE_ID, _RE_HTTPS = map(
+    re.compile,
+    (
+        r"^[0-9a-f]{64}$",
+        r"^[0-9a-f]{96}$",
+        r"^[0-9a-f]{128}$",
+        r"^(0|[1-9][0-9]*)(/[1-9][0-9]*)?$",
+        r"^did:[a-z0-9]+:[A-Za-z0-9._:-]{2,120}$",
+        r"^[A-Za-z0-9._:-]{1,128}$",
+        r"^https://([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+)(?::([1-9][0-9]{0,4}))?(/[A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]*)?$",
+    ),
+)
 _BAD_KEYS = frozenset("seed seed32 secret private_key token access_token refresh_token auth_token api_token bearer_token password passphrase mnemonic authorization api_key bearer ssn email phone tax_id dob pii_salt voice_readback_transcript".split())
 _BAD_SUF = tuple("_seed _seed32 _secret _private_key _password _passphrase _mnemonic _api_key _auth_token _access_token _refresh_token _bearer_token secret_key".split())
 _SHADOW = frozenset("dispute-resolution dispute_resolution disputeResolution".split())

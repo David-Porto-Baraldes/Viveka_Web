@@ -14,6 +14,7 @@ import re
 from typing import Any, Callable, Final, NoReturn
 import unicodedata
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.human_delegation_passport import a2a_dispute_resolution_escrow_arbiter as m6
 from logic.human_delegation_passport import a2a_skill_outcome_metering_receipt as m5
 from logic.human_delegation_passport import jcs_p256_merkle_delegation_kernel as m1

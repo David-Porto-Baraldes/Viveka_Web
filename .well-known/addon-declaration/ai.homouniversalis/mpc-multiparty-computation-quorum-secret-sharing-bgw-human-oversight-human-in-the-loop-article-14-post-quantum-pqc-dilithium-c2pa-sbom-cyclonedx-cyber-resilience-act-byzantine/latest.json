@@ -1,11 +1,11 @@
 {
   "spec": "addon-declaration/0.2",
   "name": "ai.homouniversalis/mpc-multiparty-computation-quorum-secret-sharing-bgw-human-oversight-human-in-the-loop-article-14-post-quantum-pqc-dilithium-c2pa-sbom-cyclonedx-cyber-resilience-act-byzantine",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "toolSetDigest": {
     "spec": "mcp-tool-set-digest/1",
-    "contract": "sha256-fuqIaEPdsLaO1IbTV106vjJVJheApLSxEeXJmlMSCsk=",
-    "extras": "sha256-/mNSF0kJljEdUeigaVHB1IYcWlwLeIfV6FSx/O74V/A="
+    "contract": "sha256-OJvAGBUxM7PgGRb1SM1DN7l0ym/LFscTnYona1mK7tA=",
+    "extras": "sha256-ctalwBeoVFoNcz9pBiGwwXShoOKJmSKPuciyFXrtGcM="
   },
   "remotes": [
     {
@@ -14,13 +14,14 @@
     }
   ],
   "contact": "mailto:david@homouniversalis.ai",
-  "issuedAt": "2026-12-01T18:55:00Z",
-  "expiresAt": "2027-05-30T18:55:00Z",
+  "issuedAt": "2026-12-25T15:50:00Z",
+  "expiresAt": "2027-06-25T15:50:00Z",
   "key": {
     "method": "http",
     "domain": "homouniversalis.ai",
     "alg": "ed25519",
     "id": "sha256:bc7c6e0b46e15e934924916e0e5d3632989beb51e2dfbd7524186623bb47acff"
   },
-  "signature": "NzaRU1bnKaLG6niIaltxAWZ8Wq7bVWE76Gt1o8fREWj6QJtntLSCvZDGuJExT6pQoUDFULKTjtrn/SJWvcMvDA=="
+  "previous": "sha256:266db47114079791a6d79af41b7bc2e620e25603bed3472a71f9445061359644",
+  "signature": "ozcAGepTEbuai2ExW4/gqrTY63kOMrNze5rT+GzVTjDddEz71isOZ9JKh8G7dM8L/nBuymaGO4nCjug4usVxAw=="
 }

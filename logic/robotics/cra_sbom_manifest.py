@@ -5,7 +5,7 @@ HU-ROBOTIC-REGULATORY-PASSPORT v1.0 — EU Cyber Resilience Act (CRA) Determinis
 Zero-Dependency Supply-Chain Auditor & Boot-Time Integrity Verifier
 (`logic/robotics/cra_sbom_manifest.py`).
 
-Covers the complete 13-module Pure-Stdlib On-Board Embodied Consciousness Edge SDK:
+Covers the complete 53-module Pure-Stdlib On-Board Embodied Consciousness, Sovereign Trust Mesh, Abundance Treasury, Wing III Sovereign Commerce & Zero-Knowledge KYA Mandate Charter Edge SDK:
   1. `logic/crypto/jcs.py` — RFC 8785 JSON Canonicalization Scheme (I-JSON, zero floats)
   2. `logic/robotics/embodied_edge_core.py` — Folio V Q^3 proxemics, cost-zero-stop & Rule 14
   3. `logic/robotics/ros2_embodied_symbiosis_bridge.py` — ROS 2 DDS boundary & watchdog gate
@@ -19,6 +19,46 @@ Covers the complete 13-module Pure-Stdlib On-Board Embodied Consciousness Edge S
  11. `logic/justice/universal_justice_core.py` — Folio X Tetraktys 10/10 Universal Justice, Fairness, Recourse, Ville Drift, Art. 73 & AB 2013
  12. `logic/veritas/pacioli_veritas_core.py` — Folio XI Pacioli Double-Entry Q, Verifiable RAG Citations, GB 45438 / TC260 & DORA Art. 15
  13. `logic/scholar/scholar_veritas_core.py` — Folio XII GB/T 7714-2025 Citations, Rational Meta-Analysis, Kahn DAG & Vault Non-Interference
+ 14. `logic/corona/sacred_equation_core.py` — Folio XIII 13th Central Sphere (12+1 Q^3 Kissing Crown, NIST DRBG, Golay [24,12,8]_2 & Sacred Equation Synthesis)
+ 15. `logic/crypto/pqc_classical_curves.py` — Universal PQC Classical Elliptic-Curve Primitives (ES256 P-256 low-S & Ed25519)
+ 16. `logic/crypto/pqc_primitives.py` — Universal PQC ML-DSA Ring-NTT & SLH-DSA FORS-24 + WOTS+-SHA256 Primitives & Binary Wire Codecs
+ 17. `logic/crypto/universal_pqc_armor_core.py` — Universal PQC Triple-Wing Hybrid Envelope, RFC 6962 SHA-384 Merkle Tree & Rule 14 Sanctuary
+ 18. `logic/crypto/pqc_mtc_jws.py` — Universal PQC Merkle Tree Certificates & Sub-400-Byte (`283` B) Compact Proofs (`HU-MTC-JWS v1.0`)
+ 19. `logic/crypto/folio_pocket_lens_core.py` — Universal PQC ISO/IEC 18004 QR SVG Seal Encoder & Exact-Q EvidenceAtom Hallucination Firewall (`HU-FOLIO-POCKET-LENS v1.0`)
+ 20. `logic/crypto/crystal_pact_escrow_notary_core.py` — 368-Titan Zero-Custody Proof-of-Delivery, Cost-Zero-Stop & Exact-Q 50/25/25 Settlement Kernel (`HU-CRYSTAL-PACT-ESCROW-NOTARY v1.0`)
+ 21. `logic/crypto/aegis_mcp_supply_chain_sentinel_core.py` — 368-Titan Deterministic MCP Supply-Chain, MTL/1, Unicode Trojan, Schema Poisoning & Rug-Pull Sentinel (`HU-AEGIS-MCP-SUPPLY-CHAIN-SENTINEL v1.0`)
+ 22. `logic/trust_mesh/jcs_p256_ed25519_merkle_kernel.py` — 2,944-Titan Cathedral M1 RFC 8785 JCS, Exact-Q, P-256/Ed25519 & RFC 6962 SHA-384 Kernel
+ 23. `logic/trust_mesh/mcp_a2a_dpop_rfc8707_guard.py` — 2,944-Titan Cathedral M2 MCP 2026-07-28 & A2A v1.0 OAuth 2.1 RFC 9449 DPoP + RFC 8707 Resource Guard
+ 24. `logic/trust_mesh/plants_mtc09_c2sp_tlog_verifier.py` — 2,944-Titan Cathedral M3 IETF PLANTS MTC-09 Subtree Proofs, C2SP Tlog-Tiles & Hybrid Cosignature Verifier
+ 25. `logic/trust_mesh/eu_cra_cyclonedx_csaf_enisa_engine.py` — 2,944-Titan Cathedral M4 EU CRA Art. 14 ENISA 24h/72h/14d Clock, CycloneDX 1.6, CSAF 2.0 & OpenVEX Engine
+ 26. `logic/trust_mesh/rule14_epistemic_receipt_sanctuary.py` — 2,944-Titan Cathedral M5 Rule 14 Zero-PII Sanctuary, Signed Tool Receipts & Anti-Hallucination Gate
+ 27. `logic/trust_mesh/x402_erc8004_escrow_arbiter.py` — 2,944-Titan Cathedral M6 Conditional x402-Escrow State Machine, Exact-Q 50/25/25 Split & ERC-8004 Validation Proof
+ 28. `logic/trust_mesh/zero_trust_aaif_mesh_gateway.py` — 2,944-Titan Cathedral M7 Unified A2A v1.0 + MCP 2026-07-28 Zero-Trust Mesh Gateway
+ 29. `logic/trust_mesh/sovereign_mesh_crown_integrator.py` — 2,944-Titan Cathedral M8 Sovereign Mesh Crown Integrator (`67/67` Constellation Mutants Killed)
+ 30. `logic/abundance_treasury/exact_q_multicurrency_pricing_kernel.py` — 2,944-Titan Abundance Cathedral M1 Exact-Q Multi-Currency Pricing, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel
+ 31. `logic/abundance_treasury/latam_impulse_checkout_orchestrator.py` — 2,944-Titan Abundance Cathedral M2 LATAM/Global Multi-Currency Checkout, Lazy HMAC Shortlinks & Concise Gate
+ 32. `logic/abundance_treasury/x402_mpp_wellknown_catalog_engine.py` — 2,944-Titan Abundance Cathedral M3 Signed `/.well-known/x402`, W3C Payment Manifest & MPP Discovery Engine
+ 33. `logic/abundance_treasury/web_direct_vvk_orbit_cashier.py` — 2,944-Titan Abundance Cathedral M4 Zero-Login Web Direct `VVK-XXXX-YYYY` Orbit Cashier & Signed Single-Use Vouchers
+ 34. `logic/abundance_treasury/persephone_30m_daily_grace_valve.py` — 2,944-Titan Abundance Cathedral M5 30M-Arrival Persephone Daily Grace Valve, Velvet Waitlist & Zero-Surprise-Bill Invariant
+ 35. `logic/abundance_treasury/pacioli_demeter_persephone_treasury.py` — 2,944-Titan Abundance Cathedral M6 Pacioli Double-Entry `50 / 25 / 25` Exact-Q Sovereign Treasury & Family Referral Engine
+ 36. `logic/abundance_treasury/universal_abundance_funnel_gateway.py` — 2,944-Titan Abundance Cathedral M7 Omnichannel CoW Abundance Funnel & Free-MCP (`0/1`) Discovery Gateway
+ 37. `logic/abundance_treasury/abundance_treasury_crown_integrator.py` — 2,944-Titan Abundance Cathedral M8 Sovereign Abundance Crown Integrator (`64/64` Constellation Mutants Killed)
+ 38. `logic/sovereign_commerce/commerce_jcs_crypto_pricing_kernel.py` — 2,944-Titan Wing III Commerce Cathedral M1 Exact-Q Pricing, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel
+ 39. `logic/sovereign_commerce/x402_v2_mcp_http_protocol_engine.py` — 2,944-Titan Wing III Commerce Cathedral M2 Linux Foundation x402 V2 HTTP & MCP Transport Engine
+ 40. `logic/sovereign_commerce/mpp_rfc9110_mcp_challenge_engine.py` — 2,944-Titan Wing III Commerce Cathedral M3 Stripe & Tempo MPP RFC 9110 `WWW-Authenticate: Payment` & MCP `-32042` Engine
+ 41. `logic/sovereign_commerce/sovereign_seed_meter_and_voucher_gate.py` — 2,944-Titan Wing III Commerce Cathedral M4 Prepaid Orbit Seed Voucher & CoW Credit Meter
+ 42. `logic/sovereign_commerce/enterprise_sku_catalog_and_sanctuary.py` — 2,944-Titan Wing III Commerce Cathedral M5 Commercial Enterprise SKU Catalog, Rule 14 Sanctuary & MTL/1 Digest
+ 43. `logic/sovereign_commerce/pacioli_x402_mpp_settlement_notary.py` — 2,944-Titan Wing III Commerce Cathedral M6 Pacioli Double-Entry `50 / 25 / 25` Settlement Notary & Dual-Signed Receipts
+ 44. `logic/sovereign_commerce/wing3_mcp_a2a_commercial_gateway.py` — 2,944-Titan Wing III Commerce Cathedral M7 `/mcp/commerce` + `/mcp/commerce/a2a` Router & Free Wing I/II Firewall
+ 45. `logic/sovereign_commerce/sovereign_commerce_crown_integrator.py` — 2,944-Titan Wing III Commerce Cathedral M8 Sovereign Commerce Crown Integrator (`64/64` Constellation Mutants Killed)
+ 46. `logic/kya_mandate_charter/kya_jcs_crypto_rational_kernel.py` — 2,944-Titan KYA Mandate Cathedral M1 Exact-Q Rational, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel
+ 47. `logic/kya_mandate_charter/zk_kya_principal_sanctuary.py` — 2,944-Titan KYA Mandate Cathedral M2 Zero-Knowledge Principal Sanctuary (`VVK-XXXX-YYYY`) & W3C VC 2.0 Agent Passport
+ 48. `logic/kya_mandate_charter/bounded_spend_and_action_mandate_engine.py` — 2,944-Titan KYA Mandate Cathedral M3 AP2 / PSD3-SCA Bounded Spend & ROS 2 Action Mandate Charter Engine
+ 49. `logic/kya_mandate_charter/shadow_mcp_causal_intent_firewall.py` — 2,944-Titan KYA Mandate Cathedral M4 Shadow-MCP `MTL/1` Pinning & Causal Intent Anti-Prompt-Injection Firewall
+ 50. `logic/kya_mandate_charter/rail_preauth_and_ros2_gatekeeper.py` — 2,944-Titan KYA Mandate Cathedral M5 Multi-Rail (`x402 v2`, `MPP`, `Orbit Seeds`) & ROS 2 `Twist=0` Pre-Auth Gatekeeper
+ 51. `logic/kya_mandate_charter/insurable_cra_ai_act_liability_notary.py` — 2,944-Titan KYA Mandate Cathedral M6 EU CRA & EU AI Act Art. 12/19/50 Insurable Flight-Recorder & Pacioli `50/25/25` Notary
+ 52. `logic/kya_mandate_charter/sovereign_kya_mandate_gateway.py` — 2,944-Titan KYA Mandate Cathedral M7 `/.well-known/kya-mandate.json` + `/api/sfumato/kya-mandate` Zero-Trust Gateway
+ 53. `logic/kya_mandate_charter/kya_mandate_crown_integrator.py` — 2,944-Titan KYA Mandate Cathedral M8 Sovereign KYA & Mandate Charter Crown Integrator (`64/64` Constellation Mutants Killed)
 
 Regulatory alignment (software/cognitive supervisory layer only — honest scope `WO-13`):
   - EU Cyber Resilience Act (Regulation (EU) 2024/2847) Annex I Part I & Part II (§1 machine-readable
@@ -45,6 +85,7 @@ import sys
 import tempfile
 from typing import Any, Final, Mapping, Sequence
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.robotics.edge_blackbox_journal import (
     AppendOnlyDiskBlackBoxJournal,
     BLACKBOX_SPEC_VERSION,
@@ -140,11 +181,303 @@ EDGE_SDK_MODULES: Final[tuple[tuple[str, str, str], ...]] = (
         "hu-edge-scholar-veritas-core",
         "Folio XII pure-stdlib GB/T 7714-2025 Citations, Rational Meta-Analysis, Kahn DAG & Vault Non-Interference",
     ),
+    (
+        "logic/corona/sacred_equation_core.py",
+        "hu-edge-sacred-equation-core",
+        "Folio XIII pure-stdlib 13th Central Sphere (12+1 Q^3 Kissing Crown, NIST DRBG, Golay [24,12,8]_2 & F0c Synthesis)",
+    ),
+    (
+        "logic/crypto/pqc_classical_curves.py",
+        "hu-edge-pqc-classical-curves",
+        "Universal PQC pure-stdlib ES256 P-256 low-S & Ed25519 Classical Elliptic-Curve Primitives",
+    ),
+    (
+        "logic/crypto/pqc_primitives.py",
+        "hu-edge-pqc-primitives",
+        "Universal PQC pure-stdlib ML-DSA Ring-NTT (q=8380417) & SLH-DSA FORS-24 + WOTS+-SHA256 Primitives",
+    ),
+    (
+        "logic/crypto/universal_pqc_armor_core.py",
+        "hu-edge-universal-pqc-armor-core",
+        "Universal PQC pure-stdlib Triple-Wing Hybrid Envelope, RFC 6962 SHA-384 Merkle Tree & Rule 14 Sanctuary",
+    ),
+    (
+        "logic/crypto/pqc_mtc_jws.py",
+        "hu-edge-pqc-mtc-jws",
+        "Universal PQC pure-stdlib Merkle Tree Certificates & Sub-400-Byte (283 B) SHA-384 Compact Proofs",
+    ),
+    (
+        "logic/crypto/folio_pocket_lens_core.py",
+        "hu-edge-folio-pocket-lens",
+        "Universal PQC pure-stdlib ISO/IEC 18004 QR SVG Seal Codec & Exact-Q EvidenceAtom Hallucination Firewall",
+    ),
+    (
+        "logic/crypto/crystal_pact_escrow_notary_core.py",
+        "hu-edge-crystal-pact-escrow-notary",
+        "368-Titan pure-stdlib Zero-Custody Proof-of-Delivery, Cost-Zero-Stop & Exact-Q 50/25/25 Escrow Notary",
+    ),
+    (
+        "logic/crypto/aegis_mcp_supply_chain_sentinel_core.py",
+        "hu-edge-aegis-mcp-supply-chain-sentinel",
+        "368-Titan pure-stdlib MCP Supply-Chain, MTL/1 Digest, Unicode Trojan, Schema Shadowing & Rug-Pull Sentinel",
+    ),
+    (
+        "logic/trust_mesh/jcs_p256_ed25519_merkle_kernel.py",
+        "hu-trust-mesh-m1-jcs-p256-ed25519-merkle-kernel",
+        "2,944-Titan Cathedral M1 pure-stdlib RFC 8785 JCS, Exact-Q, NIST P-256 low-S, Ed25519 & RFC 6962 SHA-384 Kernel",
+    ),
+    (
+        "logic/trust_mesh/mcp_a2a_dpop_rfc8707_guard.py",
+        "hu-trust-mesh-m2-mcp-a2a-dpop-rfc8707-guard",
+        "2,944-Titan Cathedral M2 pure-stdlib MCP 2026-07-28 & A2A v1.0 OAuth 2.1 RFC 9449 DPoP + RFC 8707 Resource Guard",
+    ),
+    (
+        "logic/trust_mesh/plants_mtc09_c2sp_tlog_verifier.py",
+        "hu-trust-mesh-m3-plants-mtc09-c2sp-tlog-verifier",
+        "2,944-Titan Cathedral M3 pure-stdlib IETF PLANTS MTC-09 Subtree Proofs, C2SP Tlog-Tiles & Hybrid Cosignature Verifier",
+    ),
+    (
+        "logic/trust_mesh/eu_cra_cyclonedx_csaf_enisa_engine.py",
+        "hu-trust-mesh-m4-eu-cra-cyclonedx-csaf-enisa-engine",
+        "2,944-Titan Cathedral M4 pure-stdlib EU CRA Art. 14 ENISA 24h/72h/14d Clock, CycloneDX 1.6, CSAF 2.0 & OpenVEX Engine",
+    ),
+    (
+        "logic/trust_mesh/rule14_epistemic_receipt_sanctuary.py",
+        "hu-trust-mesh-m5-rule14-epistemic-receipt-sanctuary",
+        "2,944-Titan Cathedral M5 pure-stdlib Rule 14 Zero-PII Sanctuary, Signed Tool Receipts & Anti-Hallucination Gate",
+    ),
+    (
+        "logic/trust_mesh/x402_erc8004_escrow_arbiter.py",
+        "hu-trust-mesh-m6-x402-erc8004-escrow-arbiter",
+        "2,944-Titan Cathedral M6 pure-stdlib Conditional x402-Escrow State Machine, Exact-Q 50/25/25 Split & ERC-8004 Proof",
+    ),
+    (
+        "logic/trust_mesh/zero_trust_aaif_mesh_gateway.py",
+        "hu-trust-mesh-m7-zero-trust-aaif-mesh-gateway",
+        "2,944-Titan Cathedral M7 pure-stdlib Unified A2A v1.0 + MCP 2026-07-28 Zero-Trust Mesh Gateway",
+    ),
+    (
+        "logic/trust_mesh/sovereign_mesh_crown_integrator.py",
+        "hu-trust-mesh-m8-sovereign-mesh-crown-integrator",
+        "2,944-Titan Cathedral M8 pure-stdlib Sovereign Mesh Crown Integrator (67/67 Constellation Mutants Killed)",
+    ),
+    (
+        "logic/abundance_treasury/exact_q_multicurrency_pricing_kernel.py",
+        "hu-abundance-treasury-m1-exact-q-multicurrency-pricing-kernel",
+        "2,944-Titan Abundance Cathedral M1 pure-stdlib Exact-Q Multi-Currency Pricing, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel",
+    ),
+    (
+        "logic/abundance_treasury/latam_impulse_checkout_orchestrator.py",
+        "hu-abundance-treasury-m2-latam-impulse-checkout-orchestrator",
+        "2,944-Titan Abundance Cathedral M2 pure-stdlib LATAM/Global Multi-Currency Checkout, Lazy HMAC Shortlinks & Concise Gate",
+    ),
+    (
+        "logic/abundance_treasury/x402_mpp_wellknown_catalog_engine.py",
+        "hu-abundance-treasury-m3-x402-mpp-wellknown-catalog-engine",
+        "2,944-Titan Abundance Cathedral M3 pure-stdlib Signed x402, W3C Payment Manifest & MPP Discovery Catalog Engine",
+    ),
+    (
+        "logic/abundance_treasury/web_direct_vvk_orbit_cashier.py",
+        "hu-abundance-treasury-m4-web-direct-vvk-orbit-cashier",
+        "2,944-Titan Abundance Cathedral M4 pure-stdlib Zero-Login Web Direct VVK-XXXX-YYYY Orbit Cashier & Single-Use Vouchers",
+    ),
+    (
+        "logic/abundance_treasury/persephone_30m_daily_grace_valve.py",
+        "hu-abundance-treasury-m5-persephone-30m-daily-grace-valve",
+        "2,944-Titan Abundance Cathedral M5 pure-stdlib 30M-Arrival Persephone Daily Grace Valve & Zero-Bill Ceiling Invariant",
+    ),
+    (
+        "logic/abundance_treasury/pacioli_demeter_persephone_treasury.py",
+        "hu-abundance-treasury-m6-pacioli-demeter-persephone-treasury",
+        "2,944-Titan Abundance Cathedral M6 pure-stdlib Pacioli Double-Entry 50/25/25 Sovereign Treasury & Family Referral Engine",
+    ),
+    (
+        "logic/abundance_treasury/universal_abundance_funnel_gateway.py",
+        "hu-abundance-treasury-m7-universal-abundance-funnel-gateway",
+        "2,944-Titan Abundance Cathedral M7 pure-stdlib Omnichannel CoW Abundance Funnel & Free-MCP (0/1) Discovery Gateway",
+    ),
+    (
+        "logic/abundance_treasury/abundance_treasury_crown_integrator.py",
+        "hu-abundance-treasury-m8-abundance-treasury-crown-integrator",
+        "2,944-Titan Abundance Cathedral M8 pure-stdlib Sovereign Abundance Crown Integrator (64/64 Constellation Mutants Killed)",
+    ),
+    (
+        "logic/sovereign_commerce/commerce_jcs_crypto_pricing_kernel.py",
+        "hu-sovereign-commerce-m1-commerce-jcs-crypto-pricing-kernel",
+        "2,944-Titan Wing III Commerce Cathedral M1 pure-stdlib Exact-Q Pricing, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel",
+    ),
+    (
+        "logic/sovereign_commerce/x402_v2_mcp_http_protocol_engine.py",
+        "hu-sovereign-commerce-m2-x402-v2-mcp-http-protocol-engine",
+        "2,944-Titan Wing III Commerce Cathedral M2 pure-stdlib Linux Foundation x402 V2 HTTP & MCP Transport Engine",
+    ),
+    (
+        "logic/sovereign_commerce/mpp_rfc9110_mcp_challenge_engine.py",
+        "hu-sovereign-commerce-m3-mpp-rfc9110-mcp-challenge-engine",
+        "2,944-Titan Wing III Commerce Cathedral M3 pure-stdlib Stripe & Tempo MPP RFC 9110 WWW-Authenticate Payment & MCP -32042 Engine",
+    ),
+    (
+        "logic/sovereign_commerce/sovereign_seed_meter_and_voucher_gate.py",
+        "hu-sovereign-commerce-m4-sovereign-seed-meter-and-voucher-gate",
+        "2,944-Titan Wing III Commerce Cathedral M4 pure-stdlib Prepaid Orbit Seed Voucher & CoW Credit Meter",
+    ),
+    (
+        "logic/sovereign_commerce/enterprise_sku_catalog_and_sanctuary.py",
+        "hu-sovereign-commerce-m5-enterprise-sku-catalog-and-sanctuary",
+        "2,944-Titan Wing III Commerce Cathedral M5 pure-stdlib Enterprise SKU Catalog, Rule 14 Sanctuary & MTL/1 Tool-Set Digest",
+    ),
+    (
+        "logic/sovereign_commerce/pacioli_x402_mpp_settlement_notary.py",
+        "hu-sovereign-commerce-m6-pacioli-x402-mpp-settlement-notary",
+        "2,944-Titan Wing III Commerce Cathedral M6 pure-stdlib Pacioli 50/25/25 Settlement Notary & Dual-Signed Verifiable Receipts",
+    ),
+    (
+        "logic/sovereign_commerce/wing3_mcp_a2a_commercial_gateway.py",
+        "hu-sovereign-commerce-m7-wing3-mcp-a2a-commercial-gateway",
+        "2,944-Titan Wing III Commerce Cathedral M7 pure-stdlib /mcp/commerce + /mcp/commerce/a2a Commercial Gateway & Free Wing I/II Firewall",
+    ),
+    (
+        "logic/sovereign_commerce/sovereign_commerce_crown_integrator.py",
+        "hu-sovereign-commerce-m8-sovereign-commerce-crown-integrator",
+        "2,944-Titan Wing III Commerce Cathedral M8 pure-stdlib Sovereign Commerce Crown Integrator (64/64 Constellation Mutants Killed)",
+    ),
+    (
+        "logic/kya_mandate_charter/kya_jcs_crypto_rational_kernel.py",
+        "hu-kya-mandate-m1-kya-jcs-crypto-rational-kernel",
+        "2,944-Titan KYA Mandate Cathedral M1 pure-stdlib Exact-Q Rational, RFC 8785 JCS, P-256/Ed25519 & RFC 6962 SHA-384 Kernel",
+    ),
+    (
+        "logic/kya_mandate_charter/zk_kya_principal_sanctuary.py",
+        "hu-kya-mandate-m2-zk-kya-principal-sanctuary",
+        "2,944-Titan KYA Mandate Cathedral M2 pure-stdlib Zero-Knowledge Principal Sanctuary (VVK-XXXX-YYYY) & W3C VC 2.0 Agent Passport",
+    ),
+    (
+        "logic/kya_mandate_charter/bounded_spend_and_action_mandate_engine.py",
+        "hu-kya-mandate-m3-bounded-spend-and-action-mandate-engine",
+        "2,944-Titan KYA Mandate Cathedral M3 pure-stdlib AP2 / PSD3-SCA Bounded Spend & ROS 2 Action Mandate Charter Engine",
+    ),
+    (
+        "logic/kya_mandate_charter/shadow_mcp_causal_intent_firewall.py",
+        "hu-kya-mandate-m4-shadow-mcp-causal-intent-firewall",
+        "2,944-Titan KYA Mandate Cathedral M4 pure-stdlib Shadow-MCP MTL/1 Pinning & Causal Intent Anti-Prompt-Injection Firewall",
+    ),
+    (
+        "logic/kya_mandate_charter/rail_preauth_and_ros2_gatekeeper.py",
+        "hu-kya-mandate-m5-rail-preauth-and-ros2-gatekeeper",
+        "2,944-Titan KYA Mandate Cathedral M5 pure-stdlib Multi-Rail (x402 v2, MPP, Orbit Seeds) & ROS 2 Twist=0 Pre-Auth Gatekeeper",
+    ),
+    (
+        "logic/kya_mandate_charter/insurable_cra_ai_act_liability_notary.py",
+        "hu-kya-mandate-m6-insurable-cra-ai-act-liability-notary",
+        "2,944-Titan KYA Mandate Cathedral M6 pure-stdlib EU CRA & EU AI Act Art. 12/19/50 Insurable Flight-Recorder & Pacioli 50/25/25 Notary",
+    ),
+    (
+        "logic/kya_mandate_charter/sovereign_kya_mandate_gateway.py",
+        "hu-kya-mandate-m7-sovereign-kya-mandate-gateway",
+        "2,944-Titan KYA Mandate Cathedral M7 pure-stdlib /.well-known/kya-mandate.json & /api/sfumato/kya-mandate Zero-Trust Gateway",
+    ),
+    (
+        "logic/kya_mandate_charter/kya_mandate_crown_integrator.py",
+        "hu-kya-mandate-m8-kya-mandate-crown-integrator",
+        "2,944-Titan KYA Mandate Cathedral M8 pure-stdlib Sovereign KYA & Mandate Charter Crown Integrator (64/64 Constellation Mutants Killed)",
+    ),
+    (
+        "logic/human_delegation_passport/jcs_p256_merkle_delegation_kernel.py",
+        "hu-human-delegation-passport-m1-jcs-p256-merkle-delegation-kernel",
+        "2,944-Titan AAIF Human Delegation Cathedral M1 pure-stdlib RFC 8785 JCS, Exact-Q, Ed25519/P-256 & RFC 6962 SHA-384 Merkle Kernel",
+    ),
+    (
+        "logic/human_delegation_passport/voice_accessibility_human_passport_vc.py",
+        "hu-human-delegation-passport-m2-voice-accessibility-human-passport-vc",
+        "2,944-Titan AAIF Human Delegation Cathedral M2 pure-stdlib W3C VC 2.0 & eIDAS 2.0 Voice-Readback Accessible Passport & Kill Switch",
+    ),
+    (
+        "logic/human_delegation_passport/rfc8693_multihop_a2a_mcp_attenuator.py",
+        "hu-human-delegation-passport-m3-rfc8693-multihop-a2a-mcp-attenuator",
+        "2,944-Titan AAIF Human Delegation Cathedral M3 pure-stdlib A2A #2537 Multi-Hop RFC 8693 Attenuator & RFC 9728 Protected Resource Binder",
+    ),
+    (
+        "logic/human_delegation_passport/merkle_step_reasoning_blackbox_ledger.py",
+        "hu-human-delegation-passport-m4-merkle-step-reasoning-blackbox-ledger",
+        "2,944-Titan AAIF Human Delegation Cathedral M4 pure-stdlib MCP #3639 Step-by-Step Auditable Action & Content Provenance Merkle STH Ledger",
+    ),
+    (
+        "logic/human_delegation_passport/a2a_skill_outcome_metering_receipt.py",
+        "hu-human-delegation-passport-m5-a2a-skill-outcome-metering-receipt",
+        "2,944-Titan AAIF Human Delegation Cathedral M5 pure-stdlib A2A #2670 SkillOutcomeReceipt & Advertised AgentCard Verification Engine",
+    ),
+    (
+        "logic/human_delegation_passport/a2a_dispute_resolution_escrow_arbiter.py",
+        "hu-human-delegation-passport-m6-a2a-dispute-resolution-escrow-arbiter",
+        "2,944-Titan AAIF Human Delegation Cathedral M6 pure-stdlib A2A #2530 Rev 3 Dispute-Resolution Extension & Exact-Q Escrow Arbiter",
+    ),
+    (
+        "logic/human_delegation_passport/mycelium_accessibility_compliance_verifier.py",
+        "hu-human-delegation-passport-m7-mycelium-accessibility-compliance-verifier",
+        "2,944-Titan AAIF Human Delegation Cathedral M7 pure-stdlib EU AI Act Art. 14/50, European Accessibility Act & AAIF Conformity Verifier",
+    ),
+    (
+        "logic/human_delegation_passport/aaif_human_delegation_crown_integrator.py",
+        "hu-human-delegation-passport-m8-aaif-human-delegation-crown-integrator",
+        "2,944-Titan AAIF Human Delegation Cathedral M8 pure-stdlib End-to-End Accessible Delegation & Dispute Crown Integrator (64/64 Mutants Killed)",
+    ),
 )
 
 _ALLOWED_INTERNAL_PREFIXES: Final[frozenset[str]] = frozenset(
     {
         "logic.crypto.jcs",
+        "logic.crypto.pqc_classical_curves",
+        "logic.crypto.pqc_primitives",
+        "logic.crypto.universal_pqc_armor_core",
+        "logic.crypto.pqc_mtc_jws",
+        "logic.crypto.folio_pocket_lens_core",
+        "logic.crypto.crystal_pact_escrow_notary_core",
+        "logic.crypto.aegis_mcp_supply_chain_sentinel_core",
+        "logic.trust_mesh",
+        "logic.trust_mesh.jcs_p256_ed25519_merkle_kernel",
+        "logic.trust_mesh.mcp_a2a_dpop_rfc8707_guard",
+        "logic.trust_mesh.plants_mtc09_c2sp_tlog_verifier",
+        "logic.trust_mesh.eu_cra_cyclonedx_csaf_enisa_engine",
+        "logic.trust_mesh.rule14_epistemic_receipt_sanctuary",
+        "logic.trust_mesh.x402_erc8004_escrow_arbiter",
+        "logic.trust_mesh.zero_trust_aaif_mesh_gateway",
+        "logic.trust_mesh.sovereign_mesh_crown_integrator",
+        "logic.abundance_treasury",
+        "logic.abundance_treasury.exact_q_multicurrency_pricing_kernel",
+        "logic.abundance_treasury.latam_impulse_checkout_orchestrator",
+        "logic.abundance_treasury.x402_mpp_wellknown_catalog_engine",
+        "logic.abundance_treasury.web_direct_vvk_orbit_cashier",
+        "logic.abundance_treasury.persephone_30m_daily_grace_valve",
+        "logic.abundance_treasury.pacioli_demeter_persephone_treasury",
+        "logic.abundance_treasury.universal_abundance_funnel_gateway",
+        "logic.abundance_treasury.abundance_treasury_crown_integrator",
+        "logic.sovereign_commerce",
+        "logic.sovereign_commerce.commerce_jcs_crypto_pricing_kernel",
+        "logic.sovereign_commerce.x402_v2_mcp_http_protocol_engine",
+        "logic.sovereign_commerce.mpp_rfc9110_mcp_challenge_engine",
+        "logic.sovereign_commerce.sovereign_seed_meter_and_voucher_gate",
+        "logic.sovereign_commerce.enterprise_sku_catalog_and_sanctuary",
+        "logic.sovereign_commerce.pacioli_x402_mpp_settlement_notary",
+        "logic.sovereign_commerce.wing3_mcp_a2a_commercial_gateway",
+        "logic.sovereign_commerce.sovereign_commerce_crown_integrator",
+        "logic.kya_mandate_charter",
+        "logic.kya_mandate_charter.kya_jcs_crypto_rational_kernel",
+        "logic.kya_mandate_charter.zk_kya_principal_sanctuary",
+        "logic.kya_mandate_charter.bounded_spend_and_action_mandate_engine",
+        "logic.kya_mandate_charter.shadow_mcp_causal_intent_firewall",
+        "logic.kya_mandate_charter.rail_preauth_and_ros2_gatekeeper",
+        "logic.kya_mandate_charter.insurable_cra_ai_act_liability_notary",
+        "logic.kya_mandate_charter.sovereign_kya_mandate_gateway",
+        "logic.kya_mandate_charter.kya_mandate_crown_integrator",
+        "logic.human_delegation_passport",
+        "logic.human_delegation_passport.jcs_p256_merkle_delegation_kernel",
+        "logic.human_delegation_passport.voice_accessibility_human_passport_vc",
+        "logic.human_delegation_passport.rfc8693_multihop_a2a_mcp_attenuator",
+        "logic.human_delegation_passport.merkle_step_reasoning_blackbox_ledger",
+        "logic.human_delegation_passport.a2a_skill_outcome_metering_receipt",
+        "logic.human_delegation_passport.a2a_dispute_resolution_escrow_arbiter",
+        "logic.human_delegation_passport.mycelium_accessibility_compliance_verifier",
+        "logic.human_delegation_passport.aaif_human_delegation_crown_integrator",
         "logic.robotics.embodied_edge_core",
         "logic.robotics.ros2_embodied_symbiosis_bridge",
         "logic.robotics.edge_blackbox_journal",
@@ -157,6 +490,7 @@ _ALLOWED_INTERNAL_PREFIXES: Final[frozenset[str]] = frozenset(
         "logic.justice.universal_justice_core",
         "logic.veritas.pacioli_veritas_core",
         "logic.scholar.scholar_veritas_core",
+        "logic.corona.sacred_equation_core",
     }
 )
 
@@ -191,7 +525,7 @@ def default_repo_root() -> Path:
 
 def audit_edge_sdk_zero_external_deps(repo_root: str | Path | None = None) -> dict[str, Any]:
     """
-    Walk the Python AST of all 13 edge SDK modules and verify:
+    Walk the Python AST of all 14 edge SDK modules and verify:
       1. Zero external PyPI / C-extension imports (`external_imports == []`),
       2. Zero cloud engine imports (`logic.engines` never imported),
       3. Zero outbound network stdlib modules (`socket`, `urllib`, `http`, `ssl`, etc. never imported),
@@ -272,7 +606,7 @@ def _component_leaf_record(rel_path: str, bom_ref: str, sha256_hex: str, size_by
 
 def build_edge_sdk_cyclonedx_sbom(repo_root: str | Path | None = None) -> dict[str, Any]:
     """
-    Build a deterministic CycloneDX 1.6 Software Bill of Materials (SBOM) for the 13-module
+    Build a deterministic CycloneDX 1.6 Software Bill of Materials (SBOM) for the 14-module
     Homo Universalis Embodied Consciousness Edge SDK (EU Cyber Resilience Act Annex I Part II §1).
     """
     root = Path(repo_root) if repo_root is not None else default_repo_root()
@@ -463,7 +797,7 @@ def run_cra_sbom_self_test(repo_root: str | Path | None = None) -> dict[str, Any
     if not r2["sbom_integrity_verified"] and "sbom_rfc6962_merkle_root_mismatch" in r2["violations"]:
         killed.append("S2_sbom_merkle_root_tamper_detected")
 
-    # S3 & S4 in isolated temporary mirror of the 13 edge files
+    # S3 & S4 in isolated temporary mirror of the 14 edge files
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_root = Path(tmpdir)
         for rel_path, _, _ in EDGE_SDK_MODULES:
@@ -616,6 +950,7 @@ def get_manufacturer_safety_boundary_contract() -> dict[str, Any]:
                 "HU-UNIVERSAL-JUSTICE-LIFECYCLE-v1.0",
                 "HU-VERITAS-PACIOLI-OFFICE-v1.0",
                 "HU-CANGZHOU-LEONARDO-SCHOLAR-v1.0",
+                "HU-EQUATIO-CORONAE-v1.0",
                 BLACKBOX_SPEC_VERSION,
                 PASSPORT_SPEC_VERSION,
             ],
@@ -670,7 +1005,7 @@ def get_international_symbiotic_standards_crosswalk() -> dict[str, Any]:
             ),
             "eu_cyber_resilience_act_2024_2847": (
                 "Annex I Part I & II (deterministic CycloneDX 1.6 SBOM, 0 external PyPI dependencies "
-                "across all 13 edge modules) & Art. 14 (< 24h early warning, < 72h notification, <= 14d fix)."
+                "across all 14 edge modules) & Art. 14 (< 24h early warning, < 72h notification, <= 14d fix)."
             ),
             "eu_machinery_regulation_2023_1230": (
                 "Annex III §1.1.9 & §1.2.1 command-corruption protection via Dual Golden Seal (ES256 + "
@@ -798,6 +1133,7 @@ def build_robotic_regulatory_passport_core(repo_root: str | Path | None = None) 
             "folio_x_universal_justice": "https://homouniversalis.ai/api/sfumato/universal-justice",
             "folio_xi_pacioli_veritas": "https://homouniversalis.ai/api/sfumato/pacioli-veritas",
             "folio_xii_scholar_veritas": "https://homouniversalis.ai/api/sfumato/scholar-veritas",
+            "folio_xiii_sacred_equation": "https://homouniversalis.ai/api/sfumato/sacred-equation",
             "manufacturer_manual_doc": "docs/HU_ROBOTIC_REGULATORY_PASSPORT_v1.md",
         },
     }

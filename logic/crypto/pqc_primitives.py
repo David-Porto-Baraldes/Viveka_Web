@@ -19,6 +19,7 @@ import os
 import sys
 from typing import Any
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.pqc_classical_curves import (
     ALLOWED_CLASSICAL_ALGS,
     b64u_decode_strict,

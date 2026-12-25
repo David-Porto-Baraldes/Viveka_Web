@@ -13,6 +13,7 @@ import unicodedata
 from fractions import Fraction
 from typing import Any
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.sovereign_commerce import commerce_jcs_crypto_pricing_kernel as m1
 
 COMMERCE_CATALOG_PROTOCOL_ID = "HU-WING3-COMMERCE-CATALOG-v1"

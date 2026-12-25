@@ -28,6 +28,7 @@ from pathlib import Path
 import sys
 from typing import Any, Final, Mapping
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.folio_pocket_lens_core import (
     POCKET_LENS_SPEC_VERSION,
     QR_STANDARD_SPEC,

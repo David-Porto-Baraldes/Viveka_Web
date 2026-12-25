@@ -29,6 +29,7 @@ import re
 from typing import Any, Final, Mapping, Sequence
 import unicodedata
 
+import sys as _hu_sy; _hu_sy.path.append(__file__.rsplit("/", 1)[0] + "/../..")
 from logic.crypto.jcs import jcs_signable_bytes
 
 EMBODIED_SPEC_VERSION: Final[str] = "HU-EMBODIED-SYMBIOSIS/v1.0"

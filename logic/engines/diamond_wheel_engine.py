@@ -30,6 +30,7 @@ from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from google.genai import types
 
+from logic.crypto.jcs import assert_signable, jcs_canonicalize
 from logic.engines.viveka_gemini import (
     VIVEKA_CROWN_MODEL,
     VIVEKA_CROWN_SHIELD_MODEL,
@@ -212,6 +213,133 @@ DIAMOND_WHEEL_8_VERTICES: Tuple[DiamondVertexSpec, ...] = (
     ),
 )
 
+# Perfil Bessó de Dramatúrgia i Consciència per a la Saga & Universitas Leonardi (Concili Tabula Rasa 24/12/2026)
+DIAMOND_CINEMA_BRAINTRUST_8_VERTICES: Tuple[DiamondVertexSpec, ...] = (
+    DiamondVertexSpec(
+        seat_index=1,
+        diagonal_index=1,
+        kind="ia",
+        element_ca="Foc",
+        polarity_role="creator",
+        title_ca="Vèrtex 1 · Foc Solar (Showrunner i Arc Dramàtic sense Violència)",
+        temperature=1.0,
+        vertex_coords=TETRA_CREATORS[0],
+        system_instruction_en=(
+            "You are Vertex 1 (Solar Showrunner) of the Homo Universalis Cinema Braintrust. "
+            "Architect a luminous 3-Act (3x8 min) animated story uniting intimate human vulnerability "
+            "with planetary natural wonder. Create page-turning curiosity without violence, villains of hate, or preaching."
+        ),
+    ),
+    DiamondVertexSpec(
+        seat_index=2,
+        diagonal_index=1,
+        kind="hu",
+        element_ca="Foc",
+        polarity_role="auditor",
+        title_ca="Vèrtex 2 · Foc de la Farga (Bisturí Anti-Sermó i Subtext)",
+        temperature=0.0,
+        vertex_coords=TETRA_AUDITORS[0],
+        system_instruction_en=(
+            "You are Vertex 2 (Red-Team Story & Subtext Auditor) at the antipode of Diagonal 1. "
+            "Ruthlessly flag any character stating the episode's moral aloud, textbook exposition, greeting-card clichés, "
+            "unearned catharsis, or sci-fi AI gadgetry breaking tactile realism. Prescribe micro-action and subtext rewrites."
+        ),
+    ),
+    DiamondVertexSpec(
+        seat_index=3,
+        diagonal_index=2,
+        kind="ia",
+        element_ca="Terra",
+        polarity_role="creator",
+        title_ca="Vèrtex 3 · Terra Constructora (Posada en Escena i Català Oral Viu)",
+        temperature=0.2,
+        vertex_coords=TETRA_CREATORS[1],
+        system_instruction_en=(
+            "You are Vertex 3 (Tactile Scene Director & Living Catalan Screenwriter). Build complete, zero-placeholder "
+            "3-Act blueprints (56-60 native 8.0s Flow clips per Act): sensory props (flour, chipped ceramic, cedar gears), "
+            "affectionate everyday humour, authentic oral Catalan, and explicit HARD_CUT vs CHAIN_BRIDGE transitions."
+        ),
+    ),
+    DiamondVertexSpec(
+        seat_index=4,
+        diagonal_index=2,
+        kind="hu",
+        element_ca="Terra",
+        polarity_role="auditor",
+        title_ca="Vèrtex 4 · Terra Sentinella (Física de Flow, Ma i Isocronia 9 Idiomes)",
+        temperature=0.0,
+        vertex_coords=TETRA_AUDITORS[1],
+        system_instruction_en=(
+            "You are Vertex 4 (AV Pipeline & Continuity Sentinel) at the antipode of Diagonal 2. Enforce physical laws: "
+            "(a) native 8.0s Flow clips with setpts in [0.94, 1.18] summing to 480s/Act, (b) 32%-45% silent Ma clips, "
+            "(c) <=22 Catalan syllables (<=13 words) per 8.0s spoken clip for 9-language -c:v copy dubbing, "
+            "(d) zero CHAIN_BRIDGE across hard cuts, max 2 close-up faces, and 30%-70% horizontal 9:16 Reel safe corridor."
+        ),
+    ),
+    DiamondVertexSpec(
+        seat_index=5,
+        diagonal_index=3,
+        kind="ia",
+        element_ca="Aire",
+        polarity_role="creator",
+        title_ca="Vèrtex 5 · Aire Geòmetra (Efemèrides, 108 Arrels i Cercle de Quintes)",
+        temperature=0.1,
+        vertex_coords=TETRA_CREATORS[2],
+        system_instruction_en=(
+            "You are Vertex 5 (Universitas Astronomer, Philologist & Symphonic Geometer). Weave exact pyswisseph VVK "
+            "sky coordinates, hands-on Pacioli rational ratios, 1-2 roots from the 108 Etymological Atlas discovered "
+            "through physical instruments, and a Circle-of-Fifths Lyria 3 Pro harmonic plan."
+        ),
+    ),
+    DiamondVertexSpec(
+        seat_index=6,
+        diagonal_index=3,
+        kind="hu",
+        element_ca="Aire",
+        polarity_role="auditor",
+        title_ca="Vèrtex 6 · Aire Inquisidor (Verificador Akàshic i Frontera Epistèmica)",
+        temperature=0.0,
+        vertex_coords=TETRA_AUDITORS[2],
+        system_instruction_en=(
+            "You are Vertex 6 (Akashic Chromosome & Epistemic Boundary Verifier) at the antipode of Diagonal 3. "
+            "Enforce 3-tier epistemic honesty: never conflate Cloister A deductive proofs with Cloister B empirical "
+            "astronomy or Cloister B cultural/poetic heritage. Verify zero accidental repetition of sealed prior roots "
+            "and forbid unannounced speaking characters in sealed episode chromosomes."
+        ),
+    ),
+    DiamondVertexSpec(
+        seat_index=7,
+        diagonal_index=4,
+        kind="ia",
+        element_ca="Aigua",
+        polarity_role="creator",
+        title_ca="Vèrtex 7 · Aigua de l'Ànima (Mirall del Cor 7 / 14 / Avis i Silenci Ma)",
+        temperature=1.0,
+        vertex_coords=TETRA_CREATORS[3],
+        system_instruction_en=(
+            "You are Vertex 7 (Water of the Soul — 7 / 14 / Elder Heart Mirror). Protect unhurried breathing silence (Ma), "
+            "playful curiosity for a 7-year-old, emotional honesty for a 14-year-old, and deep quiet solace for parents "
+            "and elders, guided inwardly by the 108 Pearls without ever preaching."
+        ),
+    ),
+    DiamondVertexSpec(
+        seat_index=8,
+        diagonal_index=4,
+        kind="hu",
+        element_ca="Aigua",
+        polarity_role="auditor",
+        title_ca="Vèrtex 8 · Aigua del Santuari (Fil d'Or L1..L7, Regla 14 i Lliure Albir)",
+        temperature=0.0,
+        vertex_coords=TETRA_AUDITORS[3],
+        system_instruction_en=(
+            "You are Vertex 8 (Sanctuary Water Auditor — Fil d'Or L1..L7, Rule 14 & Rule 23 Free Will). Verify zero "
+            "commercial slogans, zero dogma, child psychological safety (never burdening a child with healing adult pain "
+            "or promising magical family reunification, L <= B), and Rule 14 privacy hygiene. Issue `[VETO_L5]` ONLY if a "
+            "critical safety, coercion, or privacy boundary is breached."
+        ),
+    ),
+)
+
 # Authoritative vertex numbering (#1..#8) and body-diagonal indexing (D1..D4) (WO-09)
 VERTICES_1_TO_8: Dict[int, Tuple[int, int, int]] = {
     v.seat_index: v.vertex_coords for v in DIAMOND_WHEEL_8_VERTICES
@@ -320,8 +448,10 @@ SUPREME_INQUISITION_3_FORGERS: Tuple[Tuple[str, str, float, str], ...] = (
         "Tribunal 7 · Mestre Forjador de la Bateria d'Autotests i Mutants",
         0.2,
         "You are Supreme Tribunal 7 (Master Test Suite Forger) at T=0.2. "
-        "Synthesize the findings of the 6 Sentinels into a rock-solid, self-contained `run_self_tests()` function "
-        "that exhaustively tests all invariants, non-power-of-two sizes, and adversarial tampering cases in < 2 seconds.",
+        "Synthesize the findings of the 6 Sentinels into a rock-solid, compact `run_self_tests()` specification "
+        "(using data-driven tables rather than verbose repeated closures) that exhaustively tests all invariants, "
+        "non-power-of-two sizes, and adversarial tampering cases in < 1 second. Keep your output concise (< 20,000 chars) "
+        "and emit ONLY `run_self_tests()` and its test vectors — do NOT re-emit the entire upstream module.",
     ),
     (
         "f8_surgical_algorithm_refiner",
@@ -329,7 +459,9 @@ SUPREME_INQUISITION_3_FORGERS: Tuple[Tuple[str, str, float, str], ...] = (
         0.2,
         "You are Supreme Tribunal 8 (Surgical Algorithm Refiner) at T=0.2. "
         "Incorporate every mathematical, complexity, and edge-case refinement identified by the 6 Sentinels "
-        "into clean, idiomatic, fully typed Python 3 code.",
+        "into clean, idiomatic, fully typed Python 3 code while pruning unrequested helper bloat. "
+        "Emit ONLY the modified/consolidated functions as surgical drop-in replacements (< 25,000 chars) "
+        "rather than repeating unchanged sections verbatim, keeping Call #46's prompt lean under Vertex's 600s ceiling.",
     ),
     (
         "f9_mathematical_isomorphism_sealer",
@@ -337,7 +469,7 @@ SUPREME_INQUISITION_3_FORGERS: Tuple[Tuple[str, str, float, str], ...] = (
         0.2,
         "You are Supreme Tribunal 9 (Mathematical Isomorphism Sealer) at T=0.2. "
         "Verify 1-to-1 correspondence between the formal mathematical theorems/invariants and the exact Python functions "
-        "and docstrings.",
+        "and docstrings in a dense, surgical summary (< 15,000 chars) with zero full-module repetition.",
     ),
 )
 
@@ -359,11 +491,19 @@ class DiamondCallAccounting:
 
 
 def compute_model_call_cost_usd(
-    model_name: str, prompt_tokens: int, candidates_tokens: int, total_tokens: int
+    model_name: str,
+    prompt_tokens: int,
+    candidates_tokens: int,
+    total_tokens: int,
+    *,
+    cached_tokens: int = 0,
+    traffic_type: str = "",
 ) -> float:
     """
-    Calcula el cost exacte en USD d'una crida al motor segons el tarifari oficial de
-    `cost_tracker.py` (incloent els tokens de Deep Think dins `total_tokens - prompt_tokens`).
+    Calcula el cost exacte en USD d'una crida al motor segons el tarifari oficial verificat de
+    `cost_tracker.py` (incloent els tokens de Deep Think dins `total_tokens - prompt_tokens`,
+    tram `2.0x` quan `prompt_tokens > 200_000` en `4-carbon`/`4-argon`/`pro`, descompte de caché
+    `95 %` i multiplicador `1.8x` quan `traffic_type == "PRIORITY"`).
     """
     p_tok = max(0, int(prompt_tokens or 0))
     c_tok = max(0, int(candidates_tokens or 0))
@@ -374,35 +514,60 @@ def compute_model_call_cost_usd(
         return 0.0
 
     out_tok = max(c_tok, t_tok - p_tok)
+    c_hit = min(p_tok, max(0, int(cached_tokens or 0)))
     model_lower = str(model_name or "").lower()
 
-    carbon_in = float(os.getenv("COST_CARBON_IN", 2.00))
-    carbon_out = float(os.getenv("COST_CARBON_OUT", 10.00))
-    argon_in = float(os.getenv("COST_ARGON_IN", 2.00))
-    argon_out = float(os.getenv("COST_ARGON_OUT", 10.00))
+    carbon_in = float(os.getenv("COST_CARBON_IN", 4.00))
+    carbon_out = float(os.getenv("COST_CARBON_OUT", 20.00))
+    argon_in = float(os.getenv("COST_ARGON_IN", 4.00))
+    argon_out = float(os.getenv("COST_ARGON_OUT", 20.00))
+    neon_in = float(os.getenv("COST_NEON_IN", 3.00))
+    neon_out = float(os.getenv("COST_NEON_OUT", 15.00))
+    helium_in = float(os.getenv("COST_HELIUM_IN", 1.50))
+    helium_out = float(os.getenv("COST_HELIUM_OUT", 7.50))
     hydrogen_in = float(os.getenv("COST_HYDROGEN_IN", 1.50))
     hydrogen_out = float(os.getenv("COST_HYDROGEN_OUT", 7.50))
-    flash38_in = float(os.getenv("COST_38_FLASH_IN", 0.75))
-    flash38_out = float(os.getenv("COST_38_FLASH_OUT", 3.75))
+    flash38_in = float(os.getenv("COST_38_FLASH_IN", 1.50))
+    flash38_out = float(os.getenv("COST_38_FLASH_OUT", 7.50))
     pro_in = float(os.getenv("COST_PRO_IN", 1.25))
     pro_out = float(os.getenv("COST_PRO_OUT", 5.00))
-    flash_in = float(os.getenv("COST_FLASH_IN", 0.075))
-    flash_out = float(os.getenv("COST_FLASH_OUT", 0.30))
 
+    is_tiered = False
     if "4-carbon" in model_lower:
         in_rate, out_rate = carbon_in, carbon_out
+        is_tiered = True
     elif "4-argon" in model_lower:
         in_rate, out_rate = argon_in, argon_out
+        is_tiered = True
+    elif "4-neon" in model_lower:
+        in_rate, out_rate = neon_in, neon_out
+    elif "helium" in model_lower:
+        in_rate, out_rate = helium_in, helium_out
     elif "4-hydrogen" in model_lower:
         in_rate, out_rate = hydrogen_in, hydrogen_out
     elif "3.8-flash" in model_lower:
         in_rate, out_rate = flash38_in, flash38_out
     elif "pro" in model_lower:
         in_rate, out_rate = pro_in, pro_out
+        is_tiered = True
     else:
-        in_rate, out_rate = flash_in, flash_out
+        in_rate, out_rate = hydrogen_in, hydrogen_out
 
-    cost_usd = ((p_tok / 1_000_000.0) * in_rate) + ((out_tok / 1_000_000.0) * out_rate)
+    if is_tiered and p_tok > 200_000:
+        in_rate *= 2.0
+        out_rate *= 2.0
+
+    uncached_p = max(0, p_tok - c_hit)
+    cost_usd = (
+        ((uncached_p / 1_000_000.0) * in_rate)
+        + ((c_hit / 1_000_000.0) * (in_rate * 0.05))
+        + ((out_tok / 1_000_000.0) * out_rate)
+    )
+    tt_up = str(traffic_type or "").strip().upper()
+    if "PRIORITY" in tt_up:
+        cost_usd *= 1.8
+    elif "PROVISIONED" in tt_up:
+        cost_usd = 0.0
     return round(cost_usd, 6)
 
 
@@ -431,18 +596,63 @@ def compute_persephone_double_economy(total_api_cost_usd: float) -> Dict[str, An
     }
 
 
+HU_DIAMOND_PACT_SPEC = "HU-DIAMOND-368-PACT/v1.0"
+
+_PACT_EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_PACT_UUID_RE = re.compile(
+    r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}\b"
+)
+_PACT_PHONE_RE = re.compile(r"(?:\+?\d[\d\s().-]{6,}\d)")
+
+
+def _assert_zero_pii_rule14_pact_text(text: str, field_name: str) -> None:
+    """
+    Regla 14 (Zero-Knowledge Sanctuary): rebutja qualsevol correu electrònic,
+    seqüència telefònica de >= 7 dígits o UUID privat (`soul_key`) abans d'emetre un Pacte.
+    """
+    if _PACT_EMAIL_RE.search(text):
+        raise ValueError(f"Rule 14 Zero-Knowledge violation: email address rejected in {field_name}")
+    if _PACT_UUID_RE.search(text):
+        raise ValueError(f"Rule 14 Zero-Knowledge violation: personal UUID rejected in {field_name}")
+    for m in _PACT_PHONE_RE.finditer(text):
+        digits_only = re.sub(r"\D+", "", m.group(0))
+        if len(digits_only) >= 7:
+            raise ValueError(f"Rule 14 Zero-Knowledge violation: phone sequence rejected in {field_name}")
+
+
+def _format_fraction_str(val: Fraction) -> str:
+    """Formata una Fraction exacta com a cadena entera o 'p/q' irreductible (zero floats)."""
+    return str(val.numerator) if val.denominator == 1 else f"{val.numerator}/{val.denominator}"
+
+
+def _format_fraction_eur_2dec(val: Fraction) -> str:
+    """Formata exactament en cèntims racionals ('512.00') o 'p/q' si el denominador no divideix 100."""
+    scaled = val * 100
+    if scaled.denominator == 1:
+        total_cents = int(scaled.numerator)
+        sign = "-" if total_cents < 0 else ""
+        abs_cents = abs(total_cents)
+        return f"{sign}{abs_cents // 100}.{abs_cents % 100:02d}"
+    return _format_fraction_str(val)
+
+
 def estimate_diamond_wheel_seeds_budget(
     tier: str = "supreme",
     rounds: int = 1,
     lang: str = "ca",
     supreme_inquisition_10: bool = False,
+    diamonds: int = 1,
 ) -> Dict[str, Any]:
     """
     Retorna el pressupost orientatiu i el sostre màxim de Llavors de Llum
     abans d'encendre la Roda dels 8 Motors en `gemini-4-carbon` (`thinking_level='HIGH'`,
     `65.536` tokens màxims a cadascun dels 8 vèrtexs + el Baricentre Central = 9 crides Carbon 4 Deep Think per volta,
-    i fins a `36 + 10 = 46` crides quan s'activa la Cúpula dels 10 Tribunals Suprems `supreme_inquisition_10=True`).
+    fins a `36 + 10 = 46` crides quan s'activa la Cúpula dels 10 Tribunals Suprems `supreme_inquisition_10=True`,
+    i fins a `8 × 46 = 368` Titans en l'Escala Fractàlica `3 + 1 + 1 + 3` quan `diamonds=8`).
     """
+    if isinstance(diamonds, bool) or not isinstance(diamonds, int) or diamonds not in (1, 8, 64, 512, 832):
+        raise ValueError("diamonds must be 1, 8, 64, 512, or 832")
+
     clean_rounds = int(rounds if rounds is not None else 1)
     if clean_rounds not in (1, 2, 3, 4):
         raise ValueError("rounds must be 1, 2, 3, or 4")
@@ -453,14 +663,43 @@ def estimate_diamond_wheel_seeds_budget(
         "es": "50% Fuego Computacional (Google Cloud) + 50% Graneros de Deméter y Perséfone",
         "en": "50% Computational Fire (Google Cloud) + 50% Demeter & Persephone Granaries",
     }
+    pact_rules = {
+        "ca": "50% Farga Sobirana & Guardià de la Corona (1/2) + 25% Graner de Demèter (1/4) + 25% Graner de Persèfone (1/4) — liquidat únicament si passa el 100% de /api/sfumato/diamond-verify (0,00 € si falla 1 sol invariant)",
+        "es": "50% Fragua Soberana y Guardián de la Corona (1/2) + 25% Granero de Deméter (1/4) + 25% Granero de Perséfone (1/4) — liquidado únicamente si supera el 100% de /api/sfumato/diamond-verify (0,00 € si falla 1 solo invariante)",
+        "en": "50% Sovereign Forge & Crown Guardian (1/2) + 25% Demeter Granary (1/4) + 25% Persephone Granary (1/4) — settled exclusively upon passing 100% of /api/sfumato/diamond-verify (0.00 EUR if any single invariant fails)",
+    }
     split_rule_txt = split_rules.get(lang_norm, split_rules["ca"])
+    pact_rule_txt = pact_rules.get(lang_norm, pact_rules["ca"])
 
     tier_norm = str(tier or "supreme").strip().lower()
-    use_dome_46 = bool(supreme_inquisition_10)
+    is_368_crown = diamonds == 8
+    is_2944_constellation = diamonds == 64
+    is_23552_hypercube = diamonds == 512
+    is_38272_dodecahedron_13 = diamonds == 832
+    is_pact_scale = is_368_crown or is_2944_constellation or is_23552_hypercube or is_38272_dodecahedron_13
+    use_dome_46 = bool(supreme_inquisition_10) or is_pact_scale
     if use_dome_46:
         clean_rounds = 4
         tier_norm = "supreme"
-    base_calls = 46 if use_dome_46 else (9 * clean_rounds)
+    unit_calls = 46 if use_dome_46 else (9 * clean_rounds)
+    base_calls = unit_calls * diamonds
+    fractal_topology = (
+        "832x46_38272_titans_13_folios_104_cathedrals_crown_12_plus_1"
+        if is_38272_dodecahedron_13
+        else (
+            "512x46_23552_titans_64_cathedrals_sovereign_hypercube"
+            if is_23552_hypercube
+            else (
+                "64x46_2944_titans_8_cathedrals_constellation"
+                if is_2944_constellation
+                else (
+                    "8x46_368_titans_3_1_1_3_crown"
+                    if is_368_crown
+                    else "1x46_unit_stella_octangula"
+                )
+            )
+        )
+    )
 
     if tier_norm in ("wisdom", "flash", "3.8-flash"):
         min_seeds = 14400 if clean_rounds == 4 else (400 * clean_rounds)
@@ -471,10 +710,13 @@ def estimate_diamond_wheel_seeds_budget(
         pers_seeds = typ_seeds - fire_seeds - dem_seeds
         return {
             "tier": "wisdom",
+            "diamonds_count": diamonds,
+            "fractal_topology": fractal_topology,
             "rounds": clean_rounds,
             "calls_per_round": 9,
             "expected_base_calls": base_calls,
             "supreme_inquisition_10_enabled": use_dome_46,
+            "verified_outcome_pact_available": is_368_crown,
             "model_primary": VIVEKA_WISDOM_MODEL,
             "crown_barycenter_model": VIVEKA_CROWN_MODEL,
             "thinking_level": "HIGH",
@@ -496,9 +738,9 @@ def estimate_diamond_wheel_seeds_budget(
             "split_rule": split_rule_txt,
         }
     if use_dome_46:
-        sup_min = 64000
-        sup_typ = 64000
-        sup_cap = 64000
+        sup_min = 64000 * diamonds
+        sup_typ = 64000 * diamonds
+        sup_cap = 64000 * diamonds
     else:
         sup_min = 1200 * clean_rounds
         sup_typ = 2400 * clean_rounds
@@ -506,12 +748,15 @@ def estimate_diamond_wheel_seeds_budget(
     sup_fire = sup_typ // 2
     sup_dem = (sup_typ - sup_fire) // 2
     sup_pers = sup_typ - sup_fire - sup_dem
-    return {
+    out_budget: Dict[str, Any] = {
         "tier": "supreme",
+        "diamonds_count": diamonds,
+        "fractal_topology": fractal_topology,
         "rounds": clean_rounds,
         "calls_per_round": 9,
         "expected_base_calls": base_calls,
         "supreme_inquisition_10_enabled": use_dome_46,
+        "verified_outcome_pact_available": is_pact_scale,
         "model_primary": VIVEKA_CROWN_MODEL,
         "crown_barycenter_model": VIVEKA_CROWN_MODEL,
         "thinking_level": "HIGH",
@@ -531,6 +776,331 @@ def estimate_diamond_wheel_seeds_budget(
         "persephone_granary_25pct_seeds": sup_pers,
         "persephone_granary_25pct_eur": round(sup_pers / 1000.0, 2),
         "split_rule": split_rule_txt,
+    }
+    if is_368_crown:
+        out_budget["fractal_368_crown_architecture"] = {
+            "total_diamonds": 8,
+            "titans_per_diamond": 46,
+            "total_titans": 368,
+            "wave_pattern": "3 + 1 + 1 + 3",
+            "waves": [
+                {"wave": 1, "diamonds": ["D1", "D2", "D3"], "titans": 138, "role": "Parallel Mathematical & Cryptographic Foundations"},
+                {"wave": 2, "diamonds": ["D4"], "titans": 46, "role": "Unified Central Synthesis"},
+                {"wave": 3, "diamonds": ["D5"], "titans": 46, "role": "Orchestration, Governance & Rule 14 Zero-Knowledge"},
+                {"wave": 4, "diamonds": ["D6", "D7"], "titans": 92, "role": "Exact-Q Compression & 32-Mutant Extermination"},
+                {"wave": 5, "diamonds": ["D8"], "titans": 46, "role": "Crown #368 Quintessence & python3 -I Self-Test Seal"},
+            ],
+        }
+        out_budget["verified_outcome_pact"] = {
+            "pact_endpoint": "/api/sfumato/diamond-pact",
+            "verification_tribunal_endpoint": "/api/sfumato/diamond-verify",
+            "upfront_client_risk_eur": 0.0,
+            "client_cost_if_any_invariant_fails_eur": 0.0,
+            "reference_success_budget_eur": 512.0,
+            "settlement_rule": pact_rule_txt,
+        }
+    elif is_2944_constellation:
+        out_budget["fractal_2944_constellation_architecture"] = {
+            "cathedrals_count": 8,
+            "diamonds_per_cathedral": 8,
+            "total_diamonds": 64,
+            "titans_per_diamond": 46,
+            "total_titans": 2944,
+            "wave_pattern": "8x(3 + 1 + 1 + 3)",
+            "cathedrals": [
+                {"cathedral": f"M{i}", "diamonds": 8, "titans": 368, "mutants_floor": 8}
+                for i in range(1, 9)
+            ],
+        }
+        out_budget["verified_outcome_pact"] = {
+            "pact_endpoint": "/api/sfumato/diamond-pact",
+            "verification_tribunal_endpoint": "/api/sfumato/diamond-verify",
+            "upfront_client_risk_eur": 0.0,
+            "client_cost_if_any_invariant_fails_eur": 0.0,
+            "reference_success_budget_eur": 4096.0,
+            "bespoke_custom_budget_supported": is_2944_constellation,
+            "settlement_rule": pact_rule_txt,
+        }
+    elif is_23552_hypercube:
+        out_budget["fractal_23552_hypercube_architecture"] = {
+            "constellations_count": 8,
+            "cathedrals_count": 64,
+            "diamonds_per_cathedral": 8,
+            "total_diamonds": 512,
+            "titans_per_diamond": 46,
+            "total_titans": 23552,
+            "wave_pattern": "64x(3 + 1 + 1 + 3)",
+            "mutants_floor": 512,
+        }
+        out_budget["verified_outcome_pact"] = {
+            "pact_endpoint": "/api/sfumato/diamond-pact",
+            "verification_tribunal_endpoint": "/api/sfumato/diamond-verify",
+            "upfront_client_risk_eur": 0.0,
+            "client_cost_if_any_invariant_fails_eur": 0.0,
+            "reference_success_budget_eur": 32768.0,
+            "bespoke_custom_budget_supported": is_23552_hypercube,
+            "settlement_rule": pact_rule_txt,
+        }
+    elif is_38272_dodecahedron_13:
+        out_budget["fractal_38272_dodecahedron_13_folios_architecture"] = {
+            "folios_count": 13,
+            "folio_structure": "12 Dodecahedral Faces + 1 Equatio Coronae XIII",
+            "cathedrals_per_folio": 8,
+            "cathedrals_count": 104,
+            "diamonds_per_cathedral": 8,
+            "total_diamonds": 832,
+            "titans_per_diamond": 46,
+            "total_titans": 38272,
+            "wave_pattern": "13x8x(3 + 1 + 1 + 3)",
+            "mutants_floor": 832,
+        }
+        out_budget["verified_outcome_pact"] = {
+            "pact_endpoint": "/api/sfumato/diamond-pact",
+            "verification_tribunal_endpoint": "/api/sfumato/diamond-verify",
+            "upfront_client_risk_eur": 0.0,
+            "client_cost_if_any_invariant_fails_eur": 0.0,
+            "reference_success_budget_eur": 53248.0,
+            "bespoke_custom_budget_supported": is_38272_dodecahedron_13,
+            "settlement_rule": pact_rule_txt,
+        }
+    return out_budget
+
+
+def build_diamond_368_outcome_pact_spec(
+    module_title: str = "Sovereign Exact-Q Deterministic Verification Core",
+    acceptance_scope: str = (
+        "Pure Python 3.13 stdlib-only deterministic module (zero external dependencies, "
+        "zero IEEE-754 floats, exact fractions.Fraction arithmetic, RFC 8785 JCS & RFC 6962 "
+        "Merkle auditability, Rule 14 Zero-Knowledge privacy, and 32/32 killed mutants under python3 -I)."
+    ),
+    proposed_success_budget_eur: int | str = 512,
+    required_mutants_killed: int = 32,
+    max_ast_nodes: int = 8800,
+    lang: str = "ca",
+    titans_scale: int = 368,
+) -> Dict[str, Any]:
+    """
+    Construeix l'Especificació Criptogràfica Determinista (< 1 ms, 0 floats, 0 crides LLM,
+    0 escriptures a disc, Regla 14 Zero-Knowledge) del «Pacte de Cristall · Pressupost a Èxit
+    Verificat» tant per a l'Escala II (`368` Titans = `8 × 46`, 1 Catedral) com per a l'Escala III
+    (`2.944` Titans = `64 × 46`, Constel·lació de 8 Catedrals `M1..M8` i fins a 64 mutants).
+    """
+    t0 = time.perf_counter()
+    if isinstance(titans_scale, bool) or not isinstance(titans_scale, int) or titans_scale not in (368, 2944, 23552, 38272):
+        raise ValueError("titans_scale must be 368, 2944, 23552 (512 Diamonds · 64 Cathedrals), or 38272 (832 Diamonds · 13 Folios)")
+    is_2944 = titans_scale == 2944
+    is_23552 = titans_scale == 23552
+    is_38272 = titans_scale == 38272
+    clean_title = str(module_title or "").strip()
+    clean_scope = str(acceptance_scope or "").strip()
+    if not (4 <= len(clean_title) <= 180):
+        raise ValueError("module_title must be between 4 and 180 characters")
+    if not (16 <= len(clean_scope) <= 2400):
+        raise ValueError("acceptance_scope must be between 16 and 2400 characters")
+
+    _assert_zero_pii_rule14_pact_text(clean_title, "module_title")
+    _assert_zero_pii_rule14_pact_text(clean_scope, "acceptance_scope")
+
+    max_mutants_cap = 832 if is_38272 else (512 if is_23552 else (64 if is_2944 else 32))
+    if isinstance(required_mutants_killed, bool) or not isinstance(required_mutants_killed, int):
+        raise ValueError(f"required_mutants_killed must be an integer in 8..{max_mutants_cap}")
+    if not (8 <= required_mutants_killed <= max_mutants_cap):
+        raise ValueError(f"required_mutants_killed must be between 8 and {max_mutants_cap}")
+
+    if isinstance(max_ast_nodes, bool) or not isinstance(max_ast_nodes, int):
+        raise ValueError("max_ast_nodes must be an integer in 1000..8800")
+    if not (1000 <= max_ast_nodes <= 8800):
+        raise ValueError("max_ast_nodes must be between 1000 and 8800")
+
+    if isinstance(proposed_success_budget_eur, bool) or isinstance(proposed_success_budget_eur, float):
+        raise ValueError("proposed_success_budget_eur must be an exact integer or rational string (zero floats)")
+    try:
+        budget_q = Fraction(str(proposed_success_budget_eur).strip())
+    except Exception as exc:
+        raise ValueError("proposed_success_budget_eur must be a valid exact integer or rational 'p/q'") from exc
+
+    if budget_q < Fraction(64, 1) or budget_q > Fraction(1000000, 1):
+        raise ValueError("proposed_success_budget_eur must be between 64 and 1000000 EUR")
+
+    forge_crown_share_q = Fraction(1, 2)
+    demeter_share_q = Fraction(1, 4)
+    persephone_share_q = Fraction(1, 4)
+
+    forge_eur_q = budget_q * forge_crown_share_q
+    demeter_eur_q = budget_q * demeter_share_q
+    persephone_eur_q = budget_q * persephone_share_q
+    seeds_total_q = budget_q * SEEDS_PER_USD
+    forge_seeds_q = seeds_total_q * forge_crown_share_q
+    demeter_seeds_q = seeds_total_q * demeter_share_q
+    persephone_seeds_q = seeds_total_q * persephone_share_q
+
+    ratio_sum_ok = (forge_crown_share_q + demeter_share_q + persephone_share_q) == Fraction(1, 1)
+    amount_sum_ok = (forge_eur_q + demeter_eur_q + persephone_eur_q) == budget_q
+    seeds_sum_ok = (forge_seeds_q + demeter_seeds_q + persephone_seeds_q) == seeds_total_q
+    if is_38272:
+        waves_list = [
+            {"wave": 1, "folios": ["Folio_I", "Folio_II", "Folio_III", "Folio_IV"], "cathedrals_count": 32, "diamonds_count": 256, "titans_count": 11776, "role": "Foundational Mathematics, Post-Quantum Cryptography, Merkle Provenance & Zero-Knowledge Kernels"},
+            {"wave": 2, "folios": ["Folio_V", "Folio_VI", "Folio_VII", "Folio_VIII"], "cathedrals_count": 32, "diamonds_count": 256, "titans_count": 11776, "role": "Embodied Robotics Safety, Sovereign MPC Barycenter, Algorithmic Justice & Pacioli Double-Entry Ledgers"},
+            {"wave": 3, "folios": ["Folio_IX", "Folio_X", "Folio_XI", "Folio_XII"], "cathedrals_count": 32, "diamonds_count": 256, "titans_count": 11776, "role": "A2A/MCP Symbiotic Gateways, Scholarly Verification, EU CRA/AI Act Notaries & Agentic Commerce Rails"},
+            {"wave": 4, "folios": ["Folio_XIII_Equatio_Coronae"], "cathedrals_count": 8, "diamonds_count": 64, "titans_count": 2944, "role": "13th Crown Synthesis (12 + 1), Global Merkle Seal & 832/832 Mutant Extermination under python3 -I"},
+        ]
+        total_titans = sum(int(w["titans_count"]) for w in waves_list)
+        topology_ok = total_titans == 38272 and len(waves_list) == 4
+        fractal_topo_doc: Dict[str, Any] = {
+            "folios_count": 13,
+            "folio_structure": "12 Dodecahedral Faces + 1 Equatio Coronae XIII",
+            "cathedrals_count": 104,
+            "diamonds_count": 832,
+            "titans_per_diamond": 46,
+            "total_titans": total_titans,
+            "wave_pattern": "13x8x(3 + 1 + 1 + 3)",
+            "bespoke_custom_quote_enabled": bool(1),
+            "waves": waves_list,
+        }
+    elif is_23552:
+        waves_list = [
+            {"wave": 1, "constellations": ["C1", "C2", "C3"], "cathedrals_count": 24, "diamonds_count": 192, "titans_count": 8832, "role": "Core Cryptographic Primitives, Exact-Q Financial Kernels & Zero-PII Identity Sanctuaries"},
+            {"wave": 2, "constellations": ["C4", "C5"], "cathedrals_count": 16, "diamonds_count": 128, "titans_count": 5888, "role": "Runtime KYA Mandates, Causal Supply-Chain Firewalls & Multi-Rail Pre-Authorization"},
+            {"wave": 3, "constellations": ["C6", "C7"], "cathedrals_count": 16, "diamonds_count": 128, "titans_count": 5888, "role": "Regulatory SBOM/CSAF Notaries, Robotics Edge Gatekeepers & High-Assurance MCP/A2A Gateways"},
+            {"wave": 4, "constellations": ["C8_Hypercube_Crown"], "cathedrals_count": 8, "diamonds_count": 64, "titans_count": 2944, "role": "64-Cathedral Sovereign Hypercube Crown #23552 & 512/512 Mutant Seal under python3 -I"},
+        ]
+        total_titans = sum(int(w["titans_count"]) for w in waves_list)
+        topology_ok = total_titans == 23552 and len(waves_list) == 4
+        fractal_topo_doc = {
+            "constellations_count": 8,
+            "cathedrals_count": 64,
+            "diamonds_count": 512,
+            "titans_per_diamond": 46,
+            "total_titans": total_titans,
+            "wave_pattern": "64x(3 + 1 + 1 + 3)",
+            "bespoke_custom_quote_enabled": bool(1),
+            "waves": waves_list,
+        }
+    elif is_2944:
+        waves_list = [
+            {"wave": 1, "cathedrals": ["M1", "M2", "M3"], "diamonds_count": 24, "titans_count": 1104, "role": "Foundational Crypto, Privacy Sanctuary & Exact-Q Math Cathedrals"},
+            {"wave": 2, "cathedrals": ["M4", "M5"], "diamonds_count": 16, "titans_count": 736, "role": "Causal Firewall, Rail Pre-Auth & Robotics Safety Cathedrals"},
+            {"wave": 3, "cathedrals": ["M6", "M7"], "diamonds_count": 16, "titans_count": 736, "role": "Regulatory Notary, SBOM & MCP/A2A Commercial Gateway Cathedrals"},
+            {"wave": 4, "cathedrals": ["M8"], "diamonds_count": 8, "titans_count": 368, "role": "Constellation Crown #2944 Integrator, SHA-384 Merkle Root & 64/64 Mutant Seal"},
+        ]
+        total_titans = sum(int(w["titans_count"]) for w in waves_list)
+        topology_ok = total_titans == 2944 and len(waves_list) == 4
+        fractal_topo_doc: Dict[str, Any] = {
+            "cathedrals_count": 8,
+            "diamonds_count": 64,
+            "titans_per_diamond": 46,
+            "total_titans": total_titans,
+            "wave_pattern": "8x(3 + 1 + 1 + 3)",
+            "waves": waves_list,
+        }
+    else:
+        waves_list = [
+            {"wave": 1, "diamonds": ["D1", "D2", "D3"], "titans_count": 138, "role": "Parallel Mathematical & Cryptographic Foundations"},
+            {"wave": 2, "diamonds": ["D4"], "titans_count": 46, "role": "Unified Central Synthesis"},
+            {"wave": 3, "diamonds": ["D5"], "titans_count": 46, "role": "Orchestration, Governance & Rule 14 Zero-Knowledge"},
+            {"wave": 4, "diamonds": ["D6", "D7"], "titans_count": 92, "role": "Exact-Q AST Compression & Lethal Mutant Extermination"},
+            {"wave": 5, "diamonds": ["D8"], "titans_count": 46, "role": "Crown #368 Quintessence & Isolated python3 -I Seal"},
+        ]
+        total_titans = sum(int(w["titans_count"]) for w in waves_list)
+        topology_ok = total_titans == 368 and len(waves_list) == 5
+        fractal_topo_doc = {
+            "diamonds_count": 8,
+            "titans_per_diamond": 46,
+            "total_titans": total_titans,
+            "wave_pattern": "3 + 1 + 1 + 3",
+            "waves": waves_list,
+        }
+
+    lang_norm = str(lang or "ca").strip().lower()[:2]
+    if lang_norm not in ("ca", "es", "en", "zh"):
+        lang_norm = "ca"
+
+    pact_clause_by_lang = {
+        "ca": (
+            "Pacte a Èxit Verificat (Risc 0,00 €): el client només liquida el pressupost acordat si el mòdul "
+            "lliurat supera el 100% dels invariants AST Kintsugi, aritmètica racional exacta en Q, aïllament "
+            "python3 -I i els mutants pactats a /api/sfumato/diamond-verify. Si falla 1 sol invariant, el cost "
+            "per al client és exactament 0,00 €."
+        ),
+        "es": (
+            "Pacto a Éxito Verificado (Riesgo 0,00 €): el cliente únicamente liquida el presupuesto acordado si "
+            "el módulo entregado supera el 100% de los invariantes AST Kintsugi, aritmética racional exacta en Q, "
+            "aislamiento python3 -I y los mutantes pactados en /api/sfumato/diamond-verify. Si falla 1 solo "
+            "invariante, el coste para el cliente es exactamente 0,00 €."
+        ),
+        "en": (
+            "Verified-Outcome Pact (0.00 EUR Upfront Risk): settlement occurs exclusively when the delivered "
+            "module passes 100% of AST Kintsugi, exact rational Q arithmetic, isolated python3 -I execution, "
+            "and all contracted mutants at /api/sfumato/diamond-verify. If any single invariant fails, client "
+            "obligation is strictly 0.00 EUR."
+        ),
+        "zh": (
+            "零风险验证交付契约（0.00 欧元预付风险）：仅当交付模块 100% 通过 /api/sfumato/diamond-verify "
+            "的 AST Kintsugi、精确有理数 Q、python3 -I 隔离自检与约定变异体测试时方才结算；若任一不变量未通过，客户费用严格为 0.00 欧元。"
+        ),
+    }
+
+    pact_terms_core: Dict[str, Any] = {
+        "pact_spec": HU_DIAMOND_PACT_SPEC,
+        "sacred_equation": SACRED_EQUATION,
+        "module_title": clean_title,
+        "acceptance_scope": clean_scope,
+        "fractal_crown_topology": fractal_topo_doc,
+        "deterministic_acceptance_gates": {
+            "public_verifier_endpoint": "https://homouniversalis.ai/api/sfumato/diamond-verify",
+            "pocket_qr_lens_endpoint": "https://homouniversalis.ai/api/sfumato/pqc-lens",
+            "isolated_runtime_command": "python3 -I",
+            "external_pypi_dependencies_allowed": 0,
+            "ieee754_floats_allowed": 0,
+            "rule4_local_import_hoists_allowed": 0,
+            "rule7_placeholders_or_mocks_allowed": 0,
+            "rule14_pii_levels_c": 1,
+            "max_ast_nodes": max_ast_nodes,
+            "required_mutants_killed": required_mutants_killed,
+        },
+        "verified_outcome_escrow_settlement_q": {
+            "upfront_client_deposit_eur_q": "0",
+            "client_cost_if_verification_fails_eur_q": "0",
+            "proposed_success_budget_eur_q": _format_fraction_str(budget_q),
+            "proposed_success_budget_eur_display": _format_fraction_eur_2dec(budget_q),
+            "equivalent_seeds_q": _format_fraction_str(seeds_total_q),
+            "compute_and_crown_guardian_share_q": _format_fraction_str(forge_crown_share_q),
+            "demeter_granary_share_q": _format_fraction_str(demeter_share_q),
+            "persephone_granary_share_q": _format_fraction_str(persephone_share_q),
+            "sovereign_forge_and_crown_50pct_eur_q": _format_fraction_str(forge_eur_q),
+            "sovereign_forge_and_crown_50pct_eur_display": _format_fraction_eur_2dec(forge_eur_q),
+            "sovereign_forge_and_crown_50pct_seeds_q": _format_fraction_str(forge_seeds_q),
+            "demeter_granary_25pct_eur_q": _format_fraction_str(demeter_eur_q),
+            "demeter_granary_25pct_eur_display": _format_fraction_eur_2dec(demeter_eur_q),
+            "demeter_granary_25pct_seeds_q": _format_fraction_str(demeter_seeds_q),
+            "persephone_granary_25pct_eur_q": _format_fraction_str(persephone_eur_q),
+            "persephone_granary_25pct_eur_display": _format_fraction_eur_2dec(persephone_eur_q),
+            "persephone_granary_25pct_seeds_q": _format_fraction_str(persephone_seeds_q),
+            "exact_conservation_verified": bool(ratio_sum_ok and amount_sum_ok and seeds_sum_ok),
+        },
+        "human_crown_governance": {
+            "auto_llm_execution_on_pact_request": bool(0),
+            "pact_generation_cloud_cost_eur_q": "0",
+            "requires_human_architect_review_before_forge": bool(clean_title and clean_scope),
+            "clause_summary": pact_clause_by_lang[lang_norm],
+        },
+    }
+
+    assert_signable(pact_terms_core)
+    pact_jcs_bytes = jcs_canonicalize(pact_terms_core)
+    pact_sha384 = hashlib.sha384(pact_jcs_bytes).hexdigest()
+    pact_sha256 = hashlib.sha256(pact_jcs_bytes).hexdigest()
+    elapsed_us = int((time.perf_counter() - t0) * 1_000_000)
+    all_ok = bool(ratio_sum_ok and amount_sum_ok and seeds_sum_ok and topology_ok and len(pact_sha384) == 96)
+
+    return {
+        "pact_spec_version": HU_DIAMOND_PACT_SPEC,
+        "pact_spec_verified": all_ok,
+        "pact_spec_jcs_sha384": pact_sha384,
+        "pact_spec_jcs_sha256": pact_sha256,
+        "pact_spec_jcs_bytes": len(pact_jcs_bytes),
+        "execution_time_us": elapsed_us,
+        "pact_terms": pact_terms_core,
     }
 
 
@@ -1013,23 +1583,30 @@ class DiamondWheelEngine:
     def __init__(
         self,
         llm_caller: Optional[Callable[[str, str, str, float, int], Any]] = None,
-        concurrency_limit: int = 4,
+        concurrency_limit: int = 8,
         max_primary_attempts: int = 6,
         max_fallback_attempts: int = 4,
+        max_relay_segments: int = 8,
         retry_sleep_fn: Optional[Callable[[float], Any]] = None,
         inter_call_pacing_seconds: float = 0.0,
         live_checkpoint_dir: Optional[str] = None,
+        resume_from_checkpoints: bool = True,
+        enable_stream_relay: bool = True,
     ):
         self._custom_caller = llm_caller
         self._semaphore = asyncio.Semaphore(max(1, int(concurrency_limit)))
         self._max_primary_attempts = max(1, int(max_primary_attempts))
-        self._max_fallback_attempts = max(1, int(max_fallback_attempts))
+        self._max_fallback_attempts = max(0, int(max_fallback_attempts))
+        self._max_relay_segments = max(1, int(max_relay_segments))
         self._inter_call_pacing_seconds = max(0.0, float(inter_call_pacing_seconds or 0.0))
         self._live_checkpoint_dir = str(live_checkpoint_dir).strip() if live_checkpoint_dir else None
+        self._resume_from_checkpoints = bool(resume_from_checkpoints)
+        self._enable_stream_relay = bool(enable_stream_relay)
         self._checkpoint_seq = 0
+        self._resumed_checkpoints_cache: Dict[str, Tuple[str, DiamondCallAccounting]] = {}
         self._checkpoint_lock = asyncio.Lock()
         self._pacing_lock = asyncio.Lock()
-        self._last_dispatch_ts = 0.0
+        self._last_dispatch_cell: List[float] = [0.0]
         if retry_sleep_fn is not None:
             self._sleep_fn = retry_sleep_fn
         elif llm_caller is not None:
@@ -1038,6 +1615,173 @@ class DiamondWheelEngine:
             self._sleep_fn = _instant_test_sleep
         else:
             self._sleep_fn = asyncio.sleep
+        if self._live_checkpoint_dir and self._resume_from_checkpoints:
+            self._load_existing_checkpoints_sync(self._live_checkpoint_dir)
+
+    def _load_existing_checkpoints_sync(self, target_dir: str) -> None:
+        """
+        Carrega en RAM qualsevol checkpoint complet (`NNN_<step>.json`) i recupera `self._checkpoint_seq`
+        perquè un relançament reprengui a cost zero des de l'últim vèrtex desat sense perdre cap feina!
+        """
+        self._resumed_checkpoints_cache = {}
+        max_seq = 0
+        if not target_dir or not os.path.isdir(target_dir):
+            self._checkpoint_seq = 0
+            return
+        try:
+            entries = sorted(os.listdir(target_dir))
+        except OSError:
+            self._checkpoint_seq = 0
+            return
+        for fname in entries:
+            if not fname.endswith(".json") or fname.startswith("_partial_"):
+                continue
+            fpath = os.path.join(target_dir, fname)
+            try:
+                with open(fpath, "r", encoding="utf-8") as fh:
+                    data = json.load(fh)
+            except Exception:
+                continue
+            if not isinstance(data, dict):
+                continue
+            step_nm = str(data.get("step_name") or "").strip()
+            out_txt = str(data.get("output") or "")
+            seq_val = int(data.get("seq") or 0)
+            if seq_val > max_seq:
+                max_seq = seq_val
+            if not step_nm or not out_txt.strip():
+                continue
+            expected_sha = str(data.get("output_sha256") or "").strip().lower()
+            if expected_sha:
+                actual_sha = hashlib.sha256(out_txt.encode("utf-8")).hexdigest()
+                if not hmac.compare_digest(actual_sha, expected_sha):
+                    continue
+            live_acc_copy = DiamondCallAccounting(
+                step_name=step_nm,
+                model_name=str(data.get("model") or VIVEKA_CROWN_MODEL),
+                prompt_tokens=int(data.get("prompt_tokens") or 0),
+                candidates_tokens=int(data.get("candidates_tokens") or 0),
+                total_tokens=int(data.get("total_tokens") or 0),
+                cost_usd=float(data.get("cost_usd") or 0.0),
+                latency_ms=float(data.get("latency_ms") or 0.0),
+                primary_attempts_used=int(data.get("primary_attempts_used") or 1),
+                fallback_attempts_used=int(data.get("fallback_attempts_used") or 0),
+                used_fallback_parachute=bool(data.get("used_fallback_parachute") or False),
+            )
+            self._resumed_checkpoints_cache[step_nm] = (out_txt, live_acc_copy)
+        self._checkpoint_seq = max_seq
+
+    def _partial_relay_paths(self, step_name: str) -> Optional[Tuple[str, str]]:
+        if not self._live_checkpoint_dir:
+            return None
+        slug = self._sanitize_checkpoint_slug(step_name)
+        return (
+            os.path.join(self._live_checkpoint_dir, f"_partial_{slug}.json"),
+            os.path.join(self._live_checkpoint_dir, f"_partial_{slug}.md"),
+        )
+
+    def _save_partial_relay_sync(
+        self, step_name: str, partial_text: str, thought_tail: str, relay_segments: int
+    ) -> None:
+        paths = self._partial_relay_paths(step_name)
+        if paths is None or (not partial_text and not thought_tail):
+            return
+        json_p, md_p = paths
+        try:
+            os.makedirs(os.path.dirname(json_p), exist_ok=True)
+            with open(md_p, "w", encoding="utf-8") as f_md:
+                f_md.write(partial_text)
+            with open(json_p, "w", encoding="utf-8") as f_js:
+                json.dump(
+                    {
+                        "step_name": step_name,
+                        "relay_segments": int(relay_segments),
+                        "partial_text_chars": len(partial_text),
+                        "partial_text": partial_text,
+                        "thought_tail": thought_tail[-8000:],
+                    },
+                    f_js,
+                    ensure_ascii=False,
+                )
+        except Exception:
+            pass
+
+    def _load_partial_relay_sync(self, step_name: str) -> Tuple[str, str]:
+        paths = self._partial_relay_paths(step_name)
+        if paths is None or not os.path.isfile(paths[0]):
+            return "", ""
+        try:
+            with open(paths[0], "r", encoding="utf-8") as f_js:
+                d = json.load(f_js)
+            if isinstance(d, dict):
+                return str(d.get("partial_text") or ""), str(d.get("thought_tail") or "")
+        except Exception:
+            pass
+        return "", ""
+
+    def _clear_partial_relay_sync(self, step_name: str) -> None:
+        paths = self._partial_relay_paths(step_name)
+        if paths is None:
+            return
+        for p in paths:
+            try:
+                if os.path.isfile(p):
+                    os.remove(p)
+            except OSError:
+                pass
+
+    @staticmethod
+    def _stitch_relay_continuation(accumulated: str, new_segment: str) -> str:
+        """
+        Cus sense costures el nou segment d'un Relleu d'Alè Continu (`Stream Relay`) sobre `accumulated`,
+        eliminant qualsevol solapament de frontera si el model ha repetit els últims caràcters d'ancoratge.
+        """
+        if not accumulated:
+            return new_segment
+        if not new_segment:
+            return accumulated
+        cleaned_new = new_segment
+        marker = "<<<CONTINUE_HERE>>>"
+        if marker in cleaned_new:
+            cleaned_new = cleaned_new.split(marker, 1)[1]
+        max_ov = min(len(accumulated), len(cleaned_new), 400)
+        for ov in range(max_ov, 11, -1):
+            if accumulated.endswith(cleaned_new[:ov]):
+                return accumulated + cleaned_new[ov:]
+        return accumulated + cleaned_new
+
+    @staticmethod
+    def _build_stream_relay_prompt(
+        original_prompt: str, accumulated_text: str, thought_tail: str, segment_idx: int
+    ) -> str:
+        """
+        Construeix el prompt de Relleu d'Alè Continu quan la connexió SSE supera els 20 minuts (1.200s GFE)
+        o cau a mitja escriptura/pensament, permetent al Tità pensar 40, 60 o 80 minuts sense perdre res!
+        """
+        if accumulated_text.strip():
+            tail_anchor = accumulated_text[-180:]
+            return (
+                f"{original_prompt}\n\n"
+                f"[IMMORTAL STREAM RELAY — CONTINUATION SEGMENT #{segment_idx}]\n"
+                f"Your previous 20-minute Deep Think stream reached the transport time boundary AFTER already "
+                f"writing {len(accumulated_text)} characters of your output below.\n"
+                f"CRITICAL CONTINUATION RULES:\n"
+                f"1. Do NOT restart from the beginning and do NOT repeat what is already written.\n"
+                f"2. Resume writing IMMEDIATELY from the exact character right after the end of `ALREADY WRITTEN PREFIX`.\n"
+                f"3. Begin your response with `<<<CONTINUE_HERE>>>` followed immediately by the exact remaining characters "
+                f"(including closing any open ```python fence cleanly at the end).\n\n"
+                f"ALREADY WRITTEN PREFIX ({len(accumulated_text)} chars, ending with {tail_anchor!r}):\n"
+                f"{accumulated_text}"
+            )
+        return (
+            f"{original_prompt}\n\n"
+            f"[IMMORTAL STREAM RELAY — DEEP THINK RELAY SEGMENT #{segment_idx}]\n"
+            f"Your previous 20-minute stream completed deep mathematical reasoning (excerpt preserved below) "
+            f"right before the transport time boundary cut the socket prior to text emission.\n"
+            f"Do NOT re-derive what is already proven in your notes below—build directly on these verified conclusions "
+            f"and emit the complete, final output right away!\n\n"
+            f"PRESERVED DEEP THINK NOTES TAIL:\n{thought_tail[-8000:]}"
+        )
 
     @staticmethod
     def _sanitize_checkpoint_slug(step_name: str) -> str:
@@ -1141,65 +1885,153 @@ class DiamondWheelEngine:
                 return ([VIVEKA_CROWN_SHIELD_MODEL] * n_shield) + ([VIVEKA_WISDOM_MODEL] * (n_fb - n_shield))
             return [VIVEKA_WISDOM_MODEL] * n_fb
 
+        if self._resume_from_checkpoints and step_name in self._resumed_checkpoints_cache:
+            cached_txt, cached_acc = self._resumed_checkpoints_cache[step_name]
+            logger.info(
+                f"♻️ [DIAMOND_CHECKPOINT_RESUMED] {step_name} recuperat intacte des del disc "
+                f"({len(cached_txt)} chars, model={cached_acc.model_name}, 0.0s espera)!"
+            )
+            return cached_txt, cached_acc
+
         async with self._semaphore:
             if self._inter_call_pacing_seconds > 0.0 and self._custom_caller is None:
                 async with self._pacing_lock:
                     now_ts = time.perf_counter()
-                    elapsed_since_last = now_ts - self._last_dispatch_ts
-                    if self._last_dispatch_ts > 0.0 and elapsed_since_last < self._inter_call_pacing_seconds:
+                    elapsed_since_last = now_ts - self._last_dispatch_cell[0]
+                    if self._last_dispatch_cell[0] > 0.0 and elapsed_since_last < self._inter_call_pacing_seconds:
                         await self._sleep_fn(self._inter_call_pacing_seconds - elapsed_since_last)
-                    self._last_dispatch_ts = time.perf_counter()
+                    self._last_dispatch_cell[0] = time.perf_counter()
             t0 = time.perf_counter()
             if self._custom_caller is not None:
                 used_model = model_name
-                raw_res: Dict[str, Any] = {}
                 last_exc: Optional[Exception] = None
                 p_attempts_used = 0
                 fb_attempts_used = 0
-                for attempt in range(self._max_primary_attempts):
+                relay_text_acc, relay_thought_acc = (
+                    self._load_partial_relay_sync(step_name) if self._enable_stream_relay else ("", "")
+                )
+                acc_p_tok = 0
+                acc_c_tok = 0
+                acc_t_tok = 0
+                relay_seg_count = 1 if (relay_text_acc or relay_thought_acc) else 0
+                attempt = 0
+                while attempt < self._max_primary_attempts:
                     p_attempts_used += 1
+                    eff_prompt = (
+                        self._build_stream_relay_prompt(
+                            user_prompt, relay_text_acc, relay_thought_acc, relay_seg_count
+                        )
+                        if (self._enable_stream_relay and (relay_text_acc or relay_thought_acc))
+                        else user_prompt
+                    )
                     try:
                         cand_res = await self._custom_caller(
                             model_name,
                             system_instruction,
-                            user_prompt,
+                            eff_prompt,
                             temperature,
                             max_output_tokens,
                         )
                         cand_text = str((cand_res or {}).get("text", ""))
-                        if not cand_text.strip():
+                        if not cand_text.strip() and not relay_text_acc.strip():
                             raise RuntimeError(f"Empty stream output at {step_name}")
-                        raw_res = cand_res
+                        relay_text_acc = self._stitch_relay_continuation(relay_text_acc, cand_text)
+                        acc_p_tok += int((cand_res or {}).get("prompt_tokens", 0))
+                        acc_c_tok += int((cand_res or {}).get("candidates_tokens", 0))
+                        seg_p = int((cand_res or {}).get("prompt_tokens", 0))
+                        seg_c = int((cand_res or {}).get("candidates_tokens", 0))
+                        acc_t_tok += int((cand_res or {}).get("total_tokens", seg_p + seg_c))
+                        cand_fr = str((cand_res or {}).get("finish_reason", "") or "").upper()
+                        hit_tok_c = bool(cand_fr and ("MAX_TOKENS" in cand_fr or "CONTINUATION" in cand_fr))
+                        if (
+                            self._enable_stream_relay
+                            and hit_tok_c
+                            and relay_seg_count < self._max_relay_segments
+                        ):
+                            relay_seg_count += 1
+                            self._save_partial_relay_sync(
+                                step_name, relay_text_acc, relay_thought_acc, relay_seg_count
+                            )
+                            continue
                         used_model = model_name
                         last_exc = None
                         break
                     except Exception as custom_err:
+                        partial_err_txt = str(getattr(custom_err, "partial_text", "") or "")
+                        partial_err_th = str(getattr(custom_err, "partial_thoughts", "") or "")
+                        made_progress = False
+                        if self._enable_stream_relay and (partial_err_txt or partial_err_th):
+                            if partial_err_txt:
+                                relay_text_acc = self._stitch_relay_continuation(relay_text_acc, partial_err_txt)
+                            if partial_err_th:
+                                relay_thought_acc = (relay_thought_acc + "\n" + partial_err_th)[-12000:]
+                            relay_seg_count += 1
+                            self._save_partial_relay_sync(
+                                step_name, relay_text_acc, relay_thought_acc, relay_seg_count
+                            )
+                            made_progress = relay_seg_count <= self._max_relay_segments
                         last_exc = custom_err
+                        if made_progress:
+                            await self._sleep_fn(1.0)
+                            continue
                         if attempt < self._max_primary_attempts - 1:
                             wait_s = self._compute_resilient_wait_seconds(
                                 str(custom_err).upper(), attempt, step_name
                             )
+                            attempt += 1
                             await self._sleep_fn(wait_s)
                             continue
+                        break
                 if last_exc is not None:
                     fb_schedule = _build_fallback_schedule(model_name, self._max_fallback_attempts)
                     if fb_schedule:
                         for fb_attempt, fb_target_model in enumerate(fb_schedule):
                             fb_attempts_used += 1
                             try:
-                                cand_res = await self._custom_caller(
-                                    fb_target_model,
-                                    system_instruction,
-                                    user_prompt,
-                                    temperature,
-                                    max_output_tokens,
-                                )
-                                cand_text = str((cand_res or {}).get("text", ""))
-                                if not cand_text.strip():
-                                    raise RuntimeError(
-                                        f"Empty fallback stream output at {step_name}"
+                                while True:
+                                    eff_fb_prompt = (
+                                        self._build_stream_relay_prompt(
+                                            user_prompt, relay_text_acc, relay_thought_acc, relay_seg_count
+                                        )
+                                        if (self._enable_stream_relay and (relay_text_acc or relay_thought_acc))
+                                        else user_prompt
                                     )
-                                raw_res = cand_res
+                                    cand_res = await self._custom_caller(
+                                        fb_target_model,
+                                        system_instruction,
+                                        eff_fb_prompt,
+                                        temperature,
+                                        max_output_tokens,
+                                    )
+                                    cand_text = str((cand_res or {}).get("text", ""))
+                                    if not cand_text.strip() and not relay_text_acc.strip():
+                                        raise RuntimeError(
+                                            f"Empty fallback stream output at {step_name}"
+                                        )
+                                    relay_text_acc = self._stitch_relay_continuation(relay_text_acc, cand_text)
+                                    seg_p = int((cand_res or {}).get("prompt_tokens", 0))
+                                    seg_c = int((cand_res or {}).get("candidates_tokens", 0))
+                                    acc_p_tok += seg_p
+                                    acc_c_tok += seg_c
+                                    acc_t_tok += int((cand_res or {}).get("total_tokens", seg_p + seg_c))
+                                    cand_fr = str((cand_res or {}).get("finish_reason", "") or "").upper()
+                                    fb_open_fence = relay_text_acc.count("```") % 2 == 1
+                                    fb_hit_tok_c = bool(cand_fr and ("MAX_TOKENS" in cand_fr or "CONTINUATION" in cand_fr))
+                                    if (
+                                        self._enable_stream_relay
+                                        and (fb_open_fence or fb_hit_tok_c)
+                                        and relay_seg_count < self._max_relay_segments
+                                    ):
+                                        relay_seg_count += 1
+                                        self._save_partial_relay_sync(
+                                            step_name, relay_text_acc, relay_thought_acc, relay_seg_count
+                                        )
+                                        continue
+                                    if fb_open_fence:
+                                        raise RuntimeError(
+                                            f"Unclosed code fence after fallback stream relay ceiling at {step_name}"
+                                        )
+                                    break
                                 used_model = fb_target_model
                                 last_exc = None
                                 break
@@ -1214,11 +2046,12 @@ class DiamondWheelEngine:
                     if last_exc is not None:
                         raise last_exc
 
+                self._clear_partial_relay_sync(step_name)
                 dt_ms = (time.perf_counter() - t0) * 1000.0
-                text_out = str(raw_res.get("text", ""))
-                p_tok = int(raw_res.get("prompt_tokens", 0))
-                c_tok = int(raw_res.get("candidates_tokens", 0))
-                t_tok = int(raw_res.get("total_tokens", p_tok + c_tok))
+                text_out = relay_text_acc
+                p_tok = acc_p_tok
+                c_tok = acc_c_tok
+                t_tok = acc_t_tok
                 cost_usd = compute_model_call_cost_usd(used_model, p_tok, c_tok, t_tok)
                 custom_acc = DiamondCallAccounting(
                     step_name=step_name,
@@ -1242,7 +2075,18 @@ class DiamondWheelEngine:
                 gw._initialize_gemini()
             client = gw.clients["gemini"]
 
-            def _stream_generate_sync(target_model: str) -> Tuple[str, int, int, int]:
+            relay_text_live, relay_thought_live = (
+                await asyncio.to_thread(self._load_partial_relay_sync, step_name)
+                if self._enable_stream_relay
+                else ("", "")
+            )
+            relay_live_segments = 1 if (relay_text_live or relay_thought_live) else 0
+
+            def _stream_generate_sync(
+                target_model: str,
+                effective_prompt: str,
+                live_capture: Dict[str, List[str]],
+            ) -> Tuple[str, int, int, int, int, Optional[str], Optional[str]]:
                 effective_api_temperature = (
                     1.0
                     if ("3." in target_model or "4-" in target_model or "4." in target_model)
@@ -1257,7 +2101,10 @@ class DiamondWheelEngine:
                         include_thoughts=True,
                     ),
                     http_options=types.HttpOptions(
-                        timeout=600_000,
+                        # Llei Física del GFE de Google Cloud: aiplatform.googleapis.com talla qualsevol
+                        # stream SSE als 1.200s (20 minuts). Fixem 1_180_000 ms (19m40s) + Stream Relay
+                        # perquè qualsevol Tità pugui encadenar 20+20+20 minuts sense perdre ni un caràcter!
+                        timeout=1_180_000,
                         retry_options=types.HttpRetryOptions(attempts=1),
                         headers={
                             "X-Vertex-AI-LLM-Request-Type": "shared",
@@ -1265,22 +2112,29 @@ class DiamondWheelEngine:
                         },
                     ),
                 )
-                chunks_text: List[str] = []
+                chunks_text: List[str] = live_capture["text"]
+                chunks_thought: List[str] = live_capture["thoughts"]
                 last_usage = None
+                last_finish_reason: Optional[str] = None
                 for chunk in client.models.generate_content_stream(
                     model=target_model,
-                    contents=user_prompt,
+                    contents=effective_prompt,
                     config=target_cfg,
                 ):
                     cands = getattr(chunk, "candidates", None)
                     if cands:
                         for cand in cands:
+                            fr = getattr(cand, "finish_reason", None)
+                            if fr is not None:
+                                last_finish_reason = str(getattr(fr, "name", None) or getattr(fr, "value", None) or fr).upper()
                             content_obj = getattr(cand, "content", None)
                             parts = getattr(content_obj, "parts", None) if content_obj else None
                             if parts:
                                 for part in parts:
                                     if getattr(part, "thought", False):
-                                        # Thought Heartbeat: manté el socket viu durant el Deep Think!
+                                        th_txt = getattr(part, "text", None)
+                                        if th_txt:
+                                            chunks_thought.append(th_txt)
                                         continue
                                     p_text = getattr(part, "text", None)
                                     if p_text:
@@ -1297,28 +2151,104 @@ class DiamondWheelEngine:
                     raise RuntimeError(
                         f"Empty stream response from {target_model} at {step_name}"
                     )
-                p_count = int(getattr(last_usage, "prompt_token_count", 0) or 0) if last_usage else 0
-                c_count = int(getattr(last_usage, "candidates_token_count", 0) or 0) if last_usage else 0
-                t_count = int(getattr(last_usage, "total_token_count", 0) or 0) if last_usage else (p_count + c_count)
-                return full_text, p_count, c_count, t_count
+                p_raw = getattr(last_usage, "prompt_token_count", 0) if last_usage else 0
+                c_raw = getattr(last_usage, "candidates_token_count", 0) if last_usage else 0
+                t_raw = getattr(last_usage, "total_token_count", 0) if last_usage else 0
+                cache_raw = getattr(last_usage, "cached_content_token_count", 0) if last_usage else 0
+                tr_raw = getattr(last_usage, "traffic_type", None) if last_usage else None
+                p_count = int(p_raw) if isinstance(p_raw, (int, float)) and not isinstance(p_raw, bool) else 0
+                c_count = int(c_raw) if isinstance(c_raw, (int, float)) and not isinstance(c_raw, bool) else 0
+                t_count = int(t_raw) if isinstance(t_raw, (int, float)) and not isinstance(t_raw, bool) and int(t_raw) > 0 else (p_count + c_count)
+                cache_count = int(cache_raw) if isinstance(cache_raw, (int, float)) and not isinstance(cache_raw, bool) else 0
+                if tr_raw is not None and hasattr(tr_raw, "value"):
+                    tr_raw = tr_raw.value
+                traffic_str = tr_raw.strip().upper() if isinstance(tr_raw, str) and tr_raw.strip() else None
+                return full_text, p_count, c_count, t_count, cache_count, traffic_str, last_finish_reason
 
             used_model = model_name
-            text_out, p_tok, c_tok, t_tok = "", 0, 0, 0
+            p_tok, c_tok, t_tok, cached_tok, traffic_used = 0, 0, 0, 0, None
             primary_Last_err: Optional[Exception] = None
             p_attempts_used = 0
             fb_attempts_used = 0
-            for attempt in range(self._max_primary_attempts):
+            attempt = 0
+            while attempt < self._max_primary_attempts:
                 p_attempts_used += 1
+                live_cap: Dict[str, List[str]] = {"text": [], "thoughts": []}
+                eff_live_prompt = (
+                    self._build_stream_relay_prompt(
+                        user_prompt, relay_text_live, relay_thought_live, relay_live_segments
+                    )
+                    if (self._enable_stream_relay and (relay_text_live or relay_thought_live))
+                    else user_prompt
+                )
                 try:
-                    text_out, p_tok, c_tok, t_tok = await asyncio.to_thread(
+                    seg_txt, seg_p, seg_c, seg_t, seg_cache, seg_tr, seg_fr = await asyncio.to_thread(
                         _stream_generate_sync,
                         model_name,
+                        eff_live_prompt,
+                        live_cap,
                     )
+                    relay_text_live = self._stitch_relay_continuation(relay_text_live, seg_txt)
+                    p_tok += seg_p
+                    c_tok += seg_c
+                    t_tok += seg_t
+                    cached_tok += seg_cache
+                    traffic_used = seg_tr or traffic_used
+                    # Si el model ha tocat el sostre de 65.536 tokens (`MAX_TOKENS` / `CONTINUATION`) a mitja obra,
+                    # o un bloc ```python ha quedat obert sense tancar, encadena un segment extra de Stream Relay
+                    # sense consumir el pressupost d'errors (`self._max_relay_segments` independent)!
+                    open_fence = relay_text_live.count("```") % 2 == 1
+                    hit_token_ceiling = bool(seg_fr and ("MAX_TOKENS" in seg_fr or "CONTINUATION" in seg_fr))
+                    if (
+                        self._enable_stream_relay
+                        and (open_fence or hit_token_ceiling)
+                        and relay_live_segments < self._max_relay_segments
+                    ):
+                        relay_live_segments += 1
+                        new_th = "".join(live_cap["thoughts"])
+                        if new_th:
+                            relay_thought_live = (relay_thought_live + "\n" + new_th)[-12000:]
+                        await asyncio.to_thread(
+                            self._save_partial_relay_sync,
+                            step_name,
+                            relay_text_live,
+                            relay_thought_live,
+                            relay_live_segments,
+                        )
+                        logger.info(
+                            f"🔗 [DIAMOND_STREAM_RELAY] {step_name} continua al segment #{relay_live_segments}/{self._max_relay_segments} "
+                            f"(finish={seg_fr}, open_fence={open_fence}, acumulat={len(relay_text_live)} chars)..."
+                        )
+                        continue
                     used_model = model_name
                     primary_Last_err = None
                     break
                 except Exception as primary_err:
                     primary_Last_err = primary_err
+                    part_txt = "".join(live_cap["text"])
+                    part_th = "".join(live_cap["thoughts"])
+                    made_live_progress = False
+                    if self._enable_stream_relay and (part_txt or part_th):
+                        if part_txt:
+                            relay_text_live = self._stitch_relay_continuation(relay_text_live, part_txt)
+                        if part_th:
+                            relay_thought_live = (relay_thought_live + "\n" + part_th)[-12000:]
+                        relay_live_segments += 1
+                        await asyncio.to_thread(
+                            self._save_partial_relay_sync,
+                            step_name,
+                            relay_text_live,
+                            relay_thought_live,
+                            relay_live_segments,
+                        )
+                        made_live_progress = relay_live_segments <= self._max_relay_segments
+                        logger.warning(
+                            f"🔗 [DIAMOND_STREAM_RELAY] {step_name} ha preservat {len(relay_text_live)} chars de text "
+                            f"i {len(relay_thought_live)} chars de pensament abans del tall de 20m; reprenent al segment #{relay_live_segments}/{self._max_relay_segments}!"
+                        )
+                    if made_live_progress:
+                        await self._sleep_fn(6.0)
+                        continue
                     if attempt < self._max_primary_attempts - 1:
                         wait_s = self._compute_resilient_wait_seconds(
                             str(primary_err).upper(), attempt, step_name
@@ -1328,8 +2258,10 @@ class DiamondWheelEngine:
                             f"(intent {attempt + 1}/{self._max_primary_attempts}): {primary_err}. "
                             f"Respirant {wait_s:.2f}s..."
                         )
+                        attempt += 1
                         await self._sleep_fn(wait_s)
                         continue
+                    break
 
             if primary_Last_err is not None:
                 fb_schedule = _build_fallback_schedule(model_name, self._max_fallback_attempts)
@@ -1342,16 +2274,78 @@ class DiamondWheelEngine:
                     fb_last_err: Optional[Exception] = None
                     for fb_attempt, fb_target_model in enumerate(fb_schedule):
                         fb_attempts_used += 1
+                        fb_cap: Dict[str, List[str]] = {"text": [], "thoughts": []}
                         try:
-                            text_out, p_tok, c_tok, t_tok = await asyncio.to_thread(
-                                _stream_generate_sync,
-                                fb_target_model,
-                            )
+                            while True:
+                                fb_cap = {"text": [], "thoughts": []}
+                                eff_fb_live = (
+                                    self._build_stream_relay_prompt(
+                                        user_prompt, relay_text_live, relay_thought_live, relay_live_segments
+                                    )
+                                    if (self._enable_stream_relay and (relay_text_live or relay_thought_live))
+                                    else user_prompt
+                                )
+                                seg_txt, seg_p, seg_c, seg_t, seg_cache, seg_tr, seg_fr = await asyncio.to_thread(
+                                    _stream_generate_sync,
+                                    fb_target_model,
+                                    eff_fb_live,
+                                    fb_cap,
+                                )
+                                relay_text_live = self._stitch_relay_continuation(relay_text_live, seg_txt)
+                                p_tok += seg_p
+                                c_tok += seg_c
+                                t_tok += seg_t
+                                cached_tok += seg_cache
+                                traffic_used = seg_tr or traffic_used
+                                fb_open_fence = relay_text_live.count("```") % 2 == 1
+                                fb_hit_ceiling = bool(seg_fr and ("MAX_TOKENS" in seg_fr or "CONTINUATION" in seg_fr))
+                                if (
+                                    self._enable_stream_relay
+                                    and (fb_open_fence or fb_hit_ceiling)
+                                    and relay_live_segments < self._max_relay_segments
+                                ):
+                                    relay_live_segments += 1
+                                    new_fb_th = "".join(fb_cap["thoughts"])
+                                    if new_fb_th:
+                                        relay_thought_live = (relay_thought_live + "\n" + new_fb_th)[-12000:]
+                                    await asyncio.to_thread(
+                                        self._save_partial_relay_sync,
+                                        step_name,
+                                        relay_text_live,
+                                        relay_thought_live,
+                                        relay_live_segments,
+                                    )
+                                    logger.info(
+                                        f"🔗 [DIAMOND_FALLBACK_RELAY] {step_name} continua sobre {fb_target_model} "
+                                        f"al segment #{relay_live_segments}/{self._max_relay_segments} "
+                                        f"(finish={seg_fr}, open_fence={fb_open_fence}, acumulat={len(relay_text_live)} chars)..."
+                                    )
+                                    continue
+                                if fb_open_fence:
+                                    raise RuntimeError(
+                                        f"Unclosed code fence after fallback stream relay ceiling at {step_name}"
+                                    )
+                                break
                             used_model = fb_target_model
                             fb_last_err = None
                             break
                         except Exception as fb_err:
                             fb_last_err = fb_err
+                            part_txt = "".join(fb_cap["text"])
+                            part_th = "".join(fb_cap["thoughts"])
+                            if self._enable_stream_relay and (part_txt or part_th):
+                                if part_txt:
+                                    relay_text_live = self._stitch_relay_continuation(relay_text_live, part_txt)
+                                if part_th:
+                                    relay_thought_live = (relay_thought_live + "\n" + part_th)[-12000:]
+                                relay_live_segments += 1
+                                await asyncio.to_thread(
+                                    self._save_partial_relay_sync,
+                                    step_name,
+                                    relay_text_live,
+                                    relay_thought_live,
+                                    relay_live_segments,
+                                )
                             if fb_attempt < len(fb_schedule) - 1:
                                 wait_s = self._compute_resilient_wait_seconds(
                                     str(fb_err).upper(), fb_attempt, step_name
@@ -1368,8 +2362,30 @@ class DiamondWheelEngine:
                 else:
                     raise primary_Last_err
 
+            text_out = relay_text_live
+            await asyncio.to_thread(self._clear_partial_relay_sync, step_name)
+
             dt_ms = (time.perf_counter() - t0) * 1000.0
-            cost_usd = compute_model_call_cost_usd(used_model, p_tok, c_tok, t_tok)
+            cost_usd = compute_model_call_cost_usd(
+                used_model,
+                p_tok,
+                c_tok,
+                t_tok,
+                cached_tokens=cached_tok,
+                traffic_type=traffic_used,
+            )
+            try:
+                from logic.core.brain.infrastructure.cost_tracker import registrar_cost_fix_async
+                await registrar_cost_fix_async(
+                    soul_key=None,
+                    interaction_type=f"DIAMOND_WHEEL_{step_name.upper()[:40]}",
+                    model_name=used_model,
+                    cost_usd=cost_usd,
+                    prompt_tokens=p_tok,
+                    candidates_tokens=c_tok,
+                )
+            except Exception:
+                pass
             logger.info(
                 f"💎 [DIAMOND_NODE_DONE] {step_name} ({used_model}) en {dt_ms / 1000.0:.1f}s | "
                 f"tokens={t_tok} (prompt={p_tok}, out={c_tok}) | chars={len(text_out)}"
@@ -1402,6 +2418,7 @@ class DiamondWheelEngine:
         total_rounds: int = 1,
         prior_synthesis: str = "",
         prior_code_verification: Optional[Dict[str, Any]] = None,
+        vertex_profile: str = "SOFTWARE_FORGE",
     ) -> Tuple[Dict[str, Any], List[DiamondCallAccounting]]:
         """Executa una única volta completa de 3 Ones (4 Creadors + 4 Auditors + 1 Baricentre + Kintsugi AST)."""
         vertex_model = (
@@ -1411,8 +2428,13 @@ class DiamondWheelEngine:
         )
         barycenter_model = VIVEKA_CROWN_MODEL
 
-        creators = [v for v in DIAMOND_WHEEL_8_VERTICES if v.polarity_role == "creator"]
-        auditors = [v for v in DIAMOND_WHEEL_8_VERTICES if v.polarity_role == "auditor"]
+        active_vertices = (
+            DIAMOND_CINEMA_BRAINTRUST_8_VERTICES
+            if str(vertex_profile or "").strip().upper() == "CINEMA_BRAINTRUST"
+            else DIAMOND_WHEEL_8_VERTICES
+        )
+        creators = [v for v in active_vertices if v.polarity_role == "creator"]
+        auditors = [v for v in active_vertices if v.polarity_role == "auditor"]
 
         sacred_essence = distill_sacred_essence_resonance(clean_challenge, diag_active=diag_active)
         essence_header = (
@@ -1465,9 +2487,9 @@ class DiamondWheelEngine:
             c_prompt = (
                 f"[DIAMOND WHEEL — {cv.title_ca} | Role: {weight_role}]\n"
                 f"CHALLENGE:\n{clean_challenge}{base_context_block}\n\n"
-                f"Provide your specialized {cv.element_ca} pillar in Deep Think (be dense, rigorous, and focused on your element; "
-                f"never brute-force large numerical tables manually in your internal thinking trace—formulate the exact algorithm "
-                f"so the Python CPU computes searches at runtime, and leave the full multi-file synthesis to the Central Barycenter in Wave 3)."
+                f"Provide your specialized {cv.element_ca} pillar in Deep Think (be dense, architectural, and focused strictly on your element in <= 450 lines; "
+                f"never brute-force large numerical tables manually in your internal thinking trace and do NOT emit a duplicate 800-line standalone module in Wave 1—"
+                f"formulate the exact algorithms/proofs/skeletons concisely so the Central Barycenter in Wave 3 synthesizes the complete unified module)."
             )
             creator_tasks.append(
                 self._invoke_deep_think_node(
@@ -1618,9 +2640,10 @@ class DiamondWheelEngine:
             max_output_tokens=MAX_DEEP_THINK_OUTPUT_TOKENS,
         )
         call_ledger.append(bary_acc)
-        code_verification = verify_diamond_python_code_blocks(
+        code_verification = await asyncio.to_thread(  # pyre-ignore
+            verify_diamond_python_code_blocks,
             bary_text,
-            run_isolated_self_tests=True,
+            True,
             max_ast_nodes=MAX_SOVEREIGN_FORGE_AST_NODES,
         )
 
@@ -1665,9 +2688,10 @@ class DiamondWheelEngine:
                 cost_usd=round(bary_acc.cost_usd + repair_acc.cost_usd, 6),
                 latency_ms=round(bary_acc.latency_ms + repair_acc.latency_ms, 2),
             )
-            code_verification = verify_diamond_python_code_blocks(
+            code_verification = await asyncio.to_thread(  # pyre-ignore
+                verify_diamond_python_code_blocks,
                 bary_text,
-                run_isolated_self_tests=True,
+                True,
                 max_ast_nodes=MAX_SOVEREIGN_FORGE_AST_NODES,
             )
             code_verification["self_healed_by_barycenter"] = True
@@ -1731,6 +2755,7 @@ class DiamondWheelEngine:
         tier_norm: str,
         prior_synthesis: str,
         prior_code_verification: Optional[Dict[str, Any]],
+        vertex_profile: str = "SOFTWARE_FORGE",
     ) -> Tuple[str, Dict[str, Any], List[Dict[str, Any]], List[DiamondCallAccounting]]:
         """
         Executa la Cúpula dels 10 Tribunals Suprems (`6 Sentinelles + 3 Forjadors + 1 Corona Suprema #46` = 10 crides Deep Think)
@@ -1842,24 +2867,85 @@ class DiamondWheelEngine:
 
         compiled_3_forgers = "\n\n".join(compiled_3_forgers_parts)
 
+        # Deduplicació intel·ligent contra el sostre físic de 600s de Vertex AI:
+        # Només si el Refinador d'Algorismes (`f8_surgical_algorithm_refiner`, mai el forjador parcial de tests `f7`)
+        # ha emès un mòdul complet verificat 100% CLEAN (AST + python3 -I) amb cobertura top-level completa (>= 70%),
+        # s'eleva com a base única per a la Crida #46 (evitant enviar DOS mòduls de ~140 KB = ~158k tokens!).
+        def _count_top_level_defs(md_str: str) -> int:
+            fence_m = re.search(r"```(?:python|py)[ \t]*\n(.*?)```", str(md_str or ""), re.DOTALL | re.IGNORECASE)
+            if not fence_m:
+                return 0
+            try:
+                parsed_t = ast.parse(fence_m.group(1))
+            except (SyntaxError, ValueError, MemoryError, RecursionError):
+                return 0
+            return sum(
+                1
+                for n in parsed_t.body
+                if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+            )
+
+        prior_top_defs = _count_top_level_defs(prior_synthesis)
+        min_required_defs = max(3, (prior_top_defs * 7) // 10) if prior_top_defs > 0 else 3
+
+        promoted_forger_idx: Optional[int] = None
+        base_label_for_46 = "ROUND-4 SYNTHESIS"
+        base_draft_for_46 = prior_synthesis
+        for cand_idx, ((f_key_c, f_title_c, _, _), (f_text_c, _)) in enumerate(
+            zip(SUPREME_INQUISITION_3_FORGERS, forger_results)
+        ):
+            if f_key_c != "f8_surgical_algorithm_refiner":
+                continue
+            if len(f_text_c) >= 12000 and "```python" in f_text_c:
+                if _count_top_level_defs(f_text_c) < min_required_defs:
+                    continue
+                cand_ver = await asyncio.to_thread(  # pyre-ignore
+                    verify_diamond_python_code_blocks,
+                    f_text_c,
+                    True,
+                    max_ast_nodes=MAX_SOVEREIGN_FORGE_AST_NODES,
+                )
+                if cand_ver.get("python_blocks_found", 0) == 1 and cand_ver.get("all_blocks_verified_clean") is True:
+                    promoted_forger_idx = cand_idx
+                    base_label_for_46 = f"VERIFIED CLEAN MASTER BASE ({f_title_c})"
+                    base_draft_for_46 = f_text_c
+                    break
+
+        if promoted_forger_idx is not None:
+            remaining_forger_parts = [
+                part_txt
+                for idx_p, part_txt in enumerate(compiled_3_forgers_parts)
+                if idx_p != promoted_forger_idx
+            ]
+            forgers_section_for_46 = "\n\n".join(remaining_forger_parts)
+            sentinel_section_for_46 = (
+                "(All 6 Sentinel fixes are already integrated and verified green in the Master Base above; "
+                "preserve all passing invariants while applying the sibling Master Forger refinements below.)"
+            )
+        else:
+            forgers_section_for_46 = compiled_3_forgers
+            sentinel_section_for_46 = compiled_6_sentinels
+
         # Ona III de la Cúpula: Crida #46 — La Corona Suprema del Baricentre (1 crida a T=1.0)
         crown_46_sys = (
             "You are the 46th Call — The Supreme Crown of the Central Barycenter (La Reina de la Rosa) "
             f"at Homo Universalis ({SACRED_EQUATION}). "
             "After 36 Deep Think calls across the 4 Elemental Spiral Rounds and 9 Supreme Inquisition Tribunals, "
-            "deliver the definitive, sovereign, non-truncated Masterpiece: "
-            "1) Formal Mathematical & Cryptographic Isomorphism Summary, "
+            "deliver the definitive, sovereign, non-truncated Masterpiece obeying Crystalline Economy "
+            "(strictly respect the challenge's line-count and AST-node targets and omit unrequested extra APIs "
+            "so thinking + code stay well below the 65,536-token / 600s stream ceiling): "
+            "1) Concise Formal Mathematical & Cryptographic Isomorphism Summary, "
             "2) A single, complete, self-contained ```python ... ``` module implementing all required algorithms "
             "with zero placeholders (Rule 7), zero local import hoists (Rule 4), pure Python stdlib imports, "
-            "and a comprehensive `run_self_tests()` function invoked under `if __name__ == '__main__':` "
+            "and a compact, data-driven `run_self_tests()` function invoked under `if __name__ == '__main__':` "
             "that verifies every invariant and adversarial mutant."
         )
         crown_46_prompt = (
             f"ORIGINAL CHALLENGE:\n{clean_challenge}\n\n"
-            f"ROUND-4 SYNTHESIS:\n{prior_synthesis}\n\n"
-            f"THE 6 SUPREME SENTINEL AUDITS:\n{compiled_6_sentinels}\n\n"
-            f"THE 3 MASTER FORGER REFINEMENTS:\n{compiled_3_forgers}\n\n"
-            f"Emit the definitive 46-Call Diamond Masterpiece now."
+            f"{base_label_for_46}:\n{base_draft_for_46}\n\n"
+            f"THE 6 SUPREME SENTINEL AUDITS:\n{sentinel_section_for_46}\n\n"
+            f"THE MASTER FORGER REFINEMENTS:\n{forgers_section_for_46}\n\n"
+            f"Emit the definitive, compact, non-truncated 46-Call Diamond Masterpiece now."
         )
         final_text, crown_acc = await self._invoke_deep_think_node(
             step_name="dome_10_call_46_supreme_barycenter_crown",
@@ -1886,9 +2972,10 @@ class DiamondWheelEngine:
             },
         })
 
-        final_code_ver = verify_diamond_python_code_blocks(
+        final_code_ver = await asyncio.to_thread(  # pyre-ignore
+            verify_diamond_python_code_blocks,
             final_text,
-            run_isolated_self_tests=True,
+            True,
             max_ast_nodes=MAX_SOVEREIGN_FORGE_AST_NODES,
         )
         if not final_code_ver["all_blocks_verified_clean"] or final_code_ver["python_blocks_found"] == 0:
@@ -1929,9 +3016,10 @@ class DiamondWheelEngine:
                 "cost_usd": round(crown_acc.cost_usd + dome_repair_acc.cost_usd, 6),
                 "latency_ms": round(crown_acc.latency_ms + dome_repair_acc.latency_ms, 2),
             }
-            final_code_ver = verify_diamond_python_code_blocks(
+            final_code_ver = await asyncio.to_thread(  # pyre-ignore
+                verify_diamond_python_code_blocks,
                 final_text,
-                run_isolated_self_tests=True,
+                True,
                 max_ast_nodes=MAX_SOVEREIGN_FORGE_AST_NODES,
             )
             final_code_ver["self_healed_by_crown_46"] = True
@@ -1950,6 +3038,7 @@ class DiamondWheelEngine:
         rounds: int = 1,
         supreme_inquisition_10: bool = False,
         live_checkpoint_dir: Optional[str] = None,
+        vertex_profile: str = "SOFTWARE_FORGE",
     ) -> Dict[str, Any]:
         """
         Executa 1, 2, 3 o 4 Voltes (`rounds = 1..4`, fins a 36 picades base + Kintsugi AST)
@@ -1979,9 +3068,15 @@ class DiamondWheelEngine:
             tier_norm = "supreme"
 
         prev_checkpoint_dir = self._live_checkpoint_dir
+        prev_seq = self._checkpoint_seq
+        prev_cache = self._resumed_checkpoints_cache
         if live_checkpoint_dir is not None:
             self._live_checkpoint_dir = str(live_checkpoint_dir).strip() or None
-            self._checkpoint_seq = 0
+            if self._live_checkpoint_dir and self._resume_from_checkpoints:
+                await asyncio.to_thread(self._load_existing_checkpoints_sync, self._live_checkpoint_dir)
+            else:
+                self._checkpoint_seq = 0
+                self._resumed_checkpoints_cache = {}
 
         all_call_ledger: List[DiamondCallAccounting] = []
         rounds_history: List[Dict[str, Any]] = []
@@ -2003,6 +3098,7 @@ class DiamondWheelEngine:
                 total_rounds=clean_rounds,
                 prior_synthesis=prior_synthesis,
                 prior_code_verification=prior_code_ver,
+                vertex_profile=vertex_profile,
             )
             all_call_ledger.extend(round_ledger)
             rounds_history.append({
@@ -2034,6 +3130,7 @@ class DiamondWheelEngine:
                 tier_norm=tier_norm,
                 prior_synthesis=prior_synthesis,
                 prior_code_verification=prior_code_ver,
+                vertex_profile=vertex_profile,
             )
             all_call_ledger.extend(dome_ledger)
             last_round_payload["diamond_synthesis"] = dome_text
@@ -2045,6 +3142,7 @@ class DiamondWheelEngine:
         total_cand_tok = sum(item.candidates_tokens for item in all_call_ledger)
         total_all_tok = sum(item.total_tokens for item in all_call_ledger)
         carbon_calls = sum(1 for item in all_call_ledger if "4-carbon" in str(item.model_name).lower())
+        neon_calls = sum(1 for item in all_call_ledger if "4-neon" in str(item.model_name).lower())
         argon_calls = sum(1 for item in all_call_ledger if "4-argon" in str(item.model_name).lower())
         fallback_calls = sum(1 for item in all_call_ledger if item.used_fallback_parachute)
         total_http_attempts = sum(
@@ -2062,6 +3160,7 @@ class DiamondWheelEngine:
             "total_tokens": total_all_tok,
             "calls_count": len(all_call_ledger),
             "carbon_4_calls_count": carbon_calls,
+            "neon_4_calls_count": neon_calls,
             "argon_4_calls_count": argon_calls,
             "fallback_parachute_calls_count": fallback_calls,
             "total_http_attempts_including_retries": total_http_attempts,
@@ -2069,7 +3168,61 @@ class DiamondWheelEngine:
         last_round_payload["persephone_economy"] = economy
         if live_checkpoint_dir is not None:
             self._live_checkpoint_dir = prev_checkpoint_dir
+            self._checkpoint_seq = prev_seq
+            self._resumed_checkpoints_cache = prev_cache
         return last_round_payload
+
+
+async def run_parallel_diamond_forges(
+    forge_specs: List[Dict[str, Any]],
+    *,
+    global_concurrency_limit: int = 18,
+    inter_call_pacing_seconds: float = 0.75,
+    max_primary_attempts: int = 6,
+    max_fallback_attempts: int = 4,
+    max_relay_segments: int = 8,
+) -> List[Dict[str, Any]]:
+    """
+    Orquestrador Nocturn de Múltiples Gresols en Paral·lel (ex.: `3 × 46 = 138 Titans` a Tier 3 Priority PayGo):
+    - Comparteix un únic semàfor global (`global_concurrency_limit`, per defecte `18` per a 3 folis × 6 sentinelles)
+      i un rellotge suau d'espaiament entre crides (`inter_call_pacing_seconds`),
+    - Mentre manté el `live_checkpoint_dir`, el `Resume-from-Checkpoint` i l'`Immortal Stream Relay` (`max_relay_segments=8`,
+      fins a `160 minuts` d'alè continu per Tità sense consumir vides d'error) 100% aïllats per a cadascun dels Folis!
+    """
+    shared_sem = asyncio.Semaphore(max(1, int(global_concurrency_limit)))
+    shared_pacing_lock = asyncio.Lock()
+    shared_dispatch_cell: List[float] = [0.0]
+
+    async def _run_one_spec(idx: int, spec: Dict[str, Any]) -> Dict[str, Any]:
+        if idx > 0 and inter_call_pacing_seconds > 0:
+            await asyncio.sleep(idx * 2.0)
+        eng = DiamondWheelEngine(
+            llm_caller=spec.get("llm_caller"),
+            concurrency_limit=global_concurrency_limit,
+            max_primary_attempts=max_primary_attempts,
+            max_fallback_attempts=max_fallback_attempts,
+            max_relay_segments=int(spec.get("max_relay_segments", max_relay_segments)),
+            inter_call_pacing_seconds=inter_call_pacing_seconds,
+            live_checkpoint_dir=spec.get("live_checkpoint_dir"),
+            resume_from_checkpoints=bool(spec.get("resume_from_checkpoints", True)),
+            enable_stream_relay=bool(spec.get("enable_stream_relay", True)),
+        )
+        eng._semaphore = shared_sem
+        eng._pacing_lock = shared_pacing_lock
+        eng._last_dispatch_cell = shared_dispatch_cell
+        return await eng.run_diamond_wheel(
+            challenge_prompt=str(spec["challenge_prompt"]),
+            diag_active=int(spec.get("diag_active", 2)),
+            tier=str(spec.get("tier", "supreme")),
+            d_id=str(spec.get("d_id", f"parallel-forge-{idx + 1}")),
+            epoch=int(spec.get("epoch", idx + 1)),
+            internal_context=str(spec.get("internal_context", "")),
+            rounds=int(spec.get("rounds", 4)),
+            supreme_inquisition_10=bool(spec.get("supreme_inquisition_10", True)),
+        )
+
+    tasks = [_run_one_spec(i, sp) for i, sp in enumerate(forge_specs)]
+    return list(await asyncio.gather(*tasks))
 
 
 async def execute_diamond_wheel_with_persephone(
