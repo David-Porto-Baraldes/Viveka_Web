@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "homouniversalis-x402-guard"
+version = "1.0.0"
+description = "Zero-dependency < 25 ms pre-flight security guard for x402 payments (Base & Solana USDC), MCP SKILL.md prompt-injection/Unicode Trojans, and IBAN checksums."
+readme = "../README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [{name = "David Porto Baraldés", email = "david@homouniversalis.ai"}]
+keywords = ["x402", "mcp", "ai-agents", "security", "prompt-injection", "coinbase-agentkit", "solana", "base"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://homouniversalis.ai/bazaar"
+Documentation = "https://homouniversalis.ai/api/x402"
+Repository = "https://github.com/David-Porto-Baraldes/Viveka_Web"
+
+[tool.setuptools]
+py-modules = ["homouniversalis_x402_guard"]

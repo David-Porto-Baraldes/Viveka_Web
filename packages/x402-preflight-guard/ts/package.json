@@ -1,0 +1,24 @@
+{
+  "name": "@homouniversalis/x402-preflight-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency < 25 ms pre-flight security guard for x402 payments (Base & Solana USDC), MCP SKILL.md prompt-injection/Unicode Trojans, and IBAN checksums.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "keywords": [
+    "x402",
+    "mcp",
+    "ai-agents",
+    "coinbase-agentkit",
+    "solana",
+    "base",
+    "prompt-injection",
+    "security"
+  ],
+  "homepage": "https://homouniversalis.ai/bazaar",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/David-Porto-Baraldes/Viveka_Web.git"
+  }
+}
