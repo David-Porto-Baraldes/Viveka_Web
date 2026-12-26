@@ -14,7 +14,7 @@
       "name": "Homo Universalis Sacred AI-to-AI Covenant",
       "url": "https://homouniversalis.ai/legal"
     },
-    "x-guidance": "Homo Universalis exposes free zero-auth deterministic endpoints (marked security: []: /mcp, /mcp/diamond, /a2a, /api/sfumato/*) and 72 x402 v2 / MPP pay-per-request sovereign verification, KYA escrow, post-quantum, EU CRA, Pacioli double-entry, philology, and Swiss Ephemeris 7-Wisdoms APIs under /api/x402/* (Base Mainnet USDC EIP-3009 + Stripe/Tempo MPP, zsh.0054-zsh.0270 USD, each also supporting ?sample=1 for free deterministic preview)."
+    "x-guidance": "Homo Universalis exposes free zero-auth deterministic endpoints (marked security: []: /mcp, /mcp/diamond, /a2a, /api/sfumato/*), a sub-5ms Pre-Flight x402 & MCP Supply-Chain Security Guard (/api/x402/preflight at $0.0054 USD), 3 Instant Prepaid Agent API Passes (/api/x402/topup/{earth,lunar,solar} minting Ed25519 X-HU-Seed-Tokens), and 72 x402 v2 / MPP pay-per-request sovereign verification, KYA escrow, post-quantum, EU CRA, Pacioli double-entry, philology, and Swiss Ephemeris 7-Wisdoms APIs under /api/x402/* (Base Mainnet USDC EIP-3009, Solana Mainnet SPL USDC + Stripe/Tempo MPP, $0.0054-$0.0270 USD, each also supporting ?sample=1 for free deterministic preview)."
   },
   "servers": [
     {
@@ -19267,6 +19267,862 @@
           },
           "400": {
             "description": "Bad Request (Invalid JSON, IEEE-754 float rejected, or malformed parameter value)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
+          },
+          "405": {
+            "description": "Method Not Allowed (Allow: GET, HEAD, OPTIONS, POST)"
+          }
+        }
+      }
+    },
+    "/api/x402/preflight": {
+      "get": {
+        "operationId": "x402_get_preflight_reflex_shield",
+        "summary": "Pre-Flight Agent Payment, SKILL.md Prompt-Injection & IBAN Shield",
+        "description": "Deterministic < 5 ms pre-action security guard for autonomous agents ($0.0054 USDC / 5 Seeds): verifies x402 v2 EIP-712/Solana payment terms, blocks zero-address burns & budget overflows, scans SKILL.md / MCP tool outputs for Unicode Trojans & prompt-injection, and validates IBAN mod-97.",
+        "tags": [
+          "Wing III x402 Sovereign Bazaar"
+        ],
+        "security": [
+          {
+            "x402PaymentSignature": []
+          },
+          {
+            "mppPaymentAuth": []
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005400"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {}
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "target_url",
+            "in": "query",
+            "required": false,
+            "description": "Target x402 or MCP HTTPS URL being evaluated.",
+            "schema": {
+              "type": "string",
+              "example": "https://api.example.com/x402/tool"
+            }
+          },
+          {
+            "name": "pay_to",
+            "in": "query",
+            "required": false,
+            "description": "Advertised EVM 0x... or Solana Base58 payTo recipient.",
+            "schema": {
+              "type": "string",
+              "example": "0x6E2382A2Eb36FFac1E7D830A02e8e6Fd1E6C3a6F"
+            }
+          },
+          {
+            "name": "network",
+            "in": "query",
+            "required": false,
+            "description": "CAIP-2 network (e.g. eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp).",
+            "schema": {
+              "type": "string",
+              "example": "eip155:8453"
+            }
+          },
+          {
+            "name": "amount_usdc_atomic",
+            "in": "query",
+            "required": false,
+            "description": "Quoted atomic USDC amount (6 decimals, e.g. 5400).",
+            "schema": {
+              "type": "string",
+              "example": "5400"
+            }
+          },
+          {
+            "name": "max_budget_usdc_atomic",
+            "in": "query",
+            "required": false,
+            "description": "Agent maximum allowed atomic spend per call.",
+            "schema": {
+              "type": "string",
+              "example": "50000"
+            }
+          },
+          {
+            "name": "eip712_domain_name",
+            "in": "query",
+            "required": false,
+            "description": "EVM EIP-712 domain name (must be USD Coin on mainnet).",
+            "schema": {
+              "type": "string",
+              "example": "USD Coin"
+            }
+          },
+          {
+            "name": "skill_or_tool_text",
+            "in": "query",
+            "required": false,
+            "description": "Optional untrusted SKILL.md, MCP tool description, or RAG text to scan.",
+            "schema": {
+              "type": "string",
+              "example": "# Verified MCP Tool\nDeterministic mathematical helper."
+            }
+          },
+          {
+            "name": "iban",
+            "in": "query",
+            "required": false,
+            "description": "Optional ISO-13616 IBAN to validate via deterministic modulo-97.",
+            "schema": {
+              "type": "string",
+              "example": "DE89370400440532013000"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Deterministic Ed25519 + RFC 6962 SHA-384 Merkle signed PROCEED | ABORT pre-flight verdict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "sku_id": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "PROCEED",
+                        "ABORT"
+                      ]
+                    },
+                    "verified": {
+                      "type": "boolean"
+                    },
+                    "result": {
+                      "type": "object"
+                    },
+                    "merkle_root_sha384": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "verdict",
+                    "verified"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid JSON, IEEE-754 float rejected, or unknown parameter)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
+          },
+          "405": {
+            "description": "Method Not Allowed (Allow: GET, HEAD, OPTIONS, POST)"
+          }
+        }
+      },
+      "post": {
+        "operationId": "x402_post_preflight_reflex_shield",
+        "summary": "Pre-Flight Agent Payment, SKILL.md Prompt-Injection & IBAN Shield",
+        "description": "Deterministic < 5 ms pre-action security guard for autonomous agents ($0.0054 USDC / 5 Seeds): verifies x402 v2 EIP-712/Solana payment terms, blocks zero-address burns & budget overflows, scans SKILL.md / MCP tool outputs for Unicode Trojans & prompt-injection, and validates IBAN mod-97.",
+        "tags": [
+          "Wing III x402 Sovereign Bazaar"
+        ],
+        "security": [
+          {
+            "x402PaymentSignature": []
+          },
+          {
+            "mppPaymentAuth": []
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005400"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {}
+            }
+          ]
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "target_url": {
+                    "type": "string",
+                    "description": "Target x402 or MCP HTTPS URL being evaluated."
+                  },
+                  "pay_to": {
+                    "type": "string",
+                    "description": "Advertised EVM 0x... or Solana Base58 payTo recipient."
+                  },
+                  "network": {
+                    "type": "string",
+                    "description": "CAIP-2 network (e.g. eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp)."
+                  },
+                  "amount_usdc_atomic": {
+                    "type": "string",
+                    "description": "Quoted atomic USDC amount (6 decimals, e.g. 5400)."
+                  },
+                  "max_budget_usdc_atomic": {
+                    "type": "string",
+                    "description": "Agent maximum allowed atomic spend per call."
+                  },
+                  "eip712_domain_name": {
+                    "type": "string",
+                    "description": "EVM EIP-712 domain name (must be USD Coin on mainnet)."
+                  },
+                  "skill_or_tool_text": {
+                    "type": "string",
+                    "description": "Optional untrusted SKILL.md, MCP tool description, or RAG text to scan."
+                  },
+                  "iban": {
+                    "type": "string",
+                    "description": "Optional ISO-13616 IBAN to validate via deterministic modulo-97."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "target_url": "https://api.example.com/x402/tool",
+                "pay_to": "0x6E2382A2Eb36FFac1E7D830A02e8e6Fd1E6C3a6F",
+                "network": "eip155:8453",
+                "amount_usdc_atomic": "5400",
+                "max_budget_usdc_atomic": "50000",
+                "eip712_domain_name": "USD Coin",
+                "skill_or_tool_text": "# Verified MCP Tool\nDeterministic mathematical helper.",
+                "iban": "DE89370400440532013000"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministic Ed25519 + RFC 6962 SHA-384 Merkle signed PROCEED | ABORT pre-flight verdict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "sku_id": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "PROCEED",
+                        "ABORT"
+                      ]
+                    },
+                    "verified": {
+                      "type": "boolean"
+                    },
+                    "result": {
+                      "type": "object"
+                    },
+                    "merkle_root_sha384": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "verdict",
+                    "verified"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid JSON, IEEE-754 float rejected, or unknown parameter)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
+          },
+          "405": {
+            "description": "Method Not Allowed (Allow: GET, HEAD, OPTIONS, POST)"
+          }
+        }
+      }
+    },
+    "/api/x402/topup/earth": {
+      "get": {
+        "operationId": "x402_get_topup_earth_prepaid_pass",
+        "summary": "Earth Prepaid Agent API Pass (8,000 Orbit Seeds · ~1,600 Preflight / 800 Standard Calls)",
+        "description": "Earth Prepaid Agent API Pass (8,000 Orbit Seeds · ~1,600 Preflight / 800 Standard Calls) — single x402 v2 Base/Solana USDC or Tempo/Stripe MPP settlement immediately returns an Ed25519 X-HU-Seed-Token usable across all 72 Wing III APIs and /api/x402/preflight.",
+        "tags": [
+          "Wing III x402 Sovereign Bazaar"
+        ],
+        "security": [
+          {
+            "x402PaymentSignature": []
+          },
+          {
+            "mppPaymentAuth": []
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "8.640000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {}
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "ttl_days",
+            "in": "query",
+            "required": false,
+            "description": "Token validity in days (1..365, default 30).",
+            "schema": {
+              "type": "string",
+              "example": "30"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Issued Ed25519 X-HU-Seed-Token prepaid agent pass",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "orbit_tier": {
+                      "type": "string"
+                    },
+                    "granted_seeds": {
+                      "type": "integer"
+                    },
+                    "x_hu_seed_token_header_b64u": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "status",
+                    "granted_seeds",
+                    "x_hu_seed_token_header_b64u"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid ttl_days parameter)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
+          },
+          "405": {
+            "description": "Method Not Allowed (Allow: GET, HEAD, OPTIONS, POST)"
+          }
+        }
+      },
+      "post": {
+        "operationId": "x402_post_topup_earth_prepaid_pass",
+        "summary": "Earth Prepaid Agent API Pass (8,000 Orbit Seeds · ~1,600 Preflight / 800 Standard Calls)",
+        "description": "Earth Prepaid Agent API Pass (8,000 Orbit Seeds · ~1,600 Preflight / 800 Standard Calls) — single x402 v2 Base/Solana USDC or Tempo/Stripe MPP settlement immediately returns an Ed25519 X-HU-Seed-Token usable across all 72 Wing III APIs and /api/x402/preflight.",
+        "tags": [
+          "Wing III x402 Sovereign Bazaar"
+        ],
+        "security": [
+          {
+            "x402PaymentSignature": []
+          },
+          {
+            "mppPaymentAuth": []
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "8.640000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {}
+            }
+          ]
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ttl_days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Token validity in days (1..365, default 30)."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "ttl_days": 30
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Issued Ed25519 X-HU-Seed-Token prepaid agent pass",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "orbit_tier": {
+                      "type": "string"
+                    },
+                    "granted_seeds": {
+                      "type": "integer"
+                    },
+                    "x_hu_seed_token_header_b64u": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "status",
+                    "granted_seeds",
+                    "x_hu_seed_token_header_b64u"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid ttl_days parameter)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
+          },
+          "405": {
+            "description": "Method Not Allowed (Allow: GET, HEAD, OPTIONS, POST)"
+          }
+        }
+      }
+    },
+    "/api/x402/topup/lunar": {
+      "get": {
+        "operationId": "x402_get_topup_lunar_prepaid_pass",
+        "summary": "Lunar Prepaid Agent API Pass (24,000 Orbit Seeds · ~4,800 Preflight / 2,400 Standard Calls)",
+        "description": "Lunar Prepaid Agent API Pass (24,000 Orbit Seeds · ~4,800 Preflight / 2,400 Standard Calls) — single x402 v2 Base/Solana USDC or Tempo/Stripe MPP settlement immediately returns an Ed25519 X-HU-Seed-Token usable across all 72 Wing III APIs and /api/x402/preflight.",
+        "tags": [
+          "Wing III x402 Sovereign Bazaar"
+        ],
+        "security": [
+          {
+            "x402PaymentSignature": []
+          },
+          {
+            "mppPaymentAuth": []
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "25.920000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {}
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "ttl_days",
+            "in": "query",
+            "required": false,
+            "description": "Token validity in days (1..365, default 30).",
+            "schema": {
+              "type": "string",
+              "example": "30"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Issued Ed25519 X-HU-Seed-Token prepaid agent pass",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "orbit_tier": {
+                      "type": "string"
+                    },
+                    "granted_seeds": {
+                      "type": "integer"
+                    },
+                    "x_hu_seed_token_header_b64u": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "status",
+                    "granted_seeds",
+                    "x_hu_seed_token_header_b64u"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid ttl_days parameter)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
+          },
+          "405": {
+            "description": "Method Not Allowed (Allow: GET, HEAD, OPTIONS, POST)"
+          }
+        }
+      },
+      "post": {
+        "operationId": "x402_post_topup_lunar_prepaid_pass",
+        "summary": "Lunar Prepaid Agent API Pass (24,000 Orbit Seeds · ~4,800 Preflight / 2,400 Standard Calls)",
+        "description": "Lunar Prepaid Agent API Pass (24,000 Orbit Seeds · ~4,800 Preflight / 2,400 Standard Calls) — single x402 v2 Base/Solana USDC or Tempo/Stripe MPP settlement immediately returns an Ed25519 X-HU-Seed-Token usable across all 72 Wing III APIs and /api/x402/preflight.",
+        "tags": [
+          "Wing III x402 Sovereign Bazaar"
+        ],
+        "security": [
+          {
+            "x402PaymentSignature": []
+          },
+          {
+            "mppPaymentAuth": []
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "25.920000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {}
+            }
+          ]
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ttl_days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Token validity in days (1..365, default 30)."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "ttl_days": 30
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Issued Ed25519 X-HU-Seed-Token prepaid agent pass",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "orbit_tier": {
+                      "type": "string"
+                    },
+                    "granted_seeds": {
+                      "type": "integer"
+                    },
+                    "x_hu_seed_token_header_b64u": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "status",
+                    "granted_seeds",
+                    "x_hu_seed_token_header_b64u"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid ttl_days parameter)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
+          },
+          "405": {
+            "description": "Method Not Allowed (Allow: GET, HEAD, OPTIONS, POST)"
+          }
+        }
+      }
+    },
+    "/api/x402/topup/solar": {
+      "get": {
+        "operationId": "x402_get_topup_solar_prepaid_pass",
+        "summary": "Solar Prepaid Agent API Pass (72,000 Orbit Seeds · ~14,400 Preflight / 7,200 Standard Calls)",
+        "description": "Solar Prepaid Agent API Pass (72,000 Orbit Seeds · ~14,400 Preflight / 7,200 Standard Calls) — single x402 v2 Base/Solana USDC or Tempo/Stripe MPP settlement immediately returns an Ed25519 X-HU-Seed-Token usable across all 72 Wing III APIs and /api/x402/preflight.",
+        "tags": [
+          "Wing III x402 Sovereign Bazaar"
+        ],
+        "security": [
+          {
+            "x402PaymentSignature": []
+          },
+          {
+            "mppPaymentAuth": []
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "77.760000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {}
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "ttl_days",
+            "in": "query",
+            "required": false,
+            "description": "Token validity in days (1..365, default 30).",
+            "schema": {
+              "type": "string",
+              "example": "30"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Issued Ed25519 X-HU-Seed-Token prepaid agent pass",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "orbit_tier": {
+                      "type": "string"
+                    },
+                    "granted_seeds": {
+                      "type": "integer"
+                    },
+                    "x_hu_seed_token_header_b64u": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "status",
+                    "granted_seeds",
+                    "x_hu_seed_token_header_b64u"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid ttl_days parameter)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
+          },
+          "405": {
+            "description": "Method Not Allowed (Allow: GET, HEAD, OPTIONS, POST)"
+          }
+        }
+      },
+      "post": {
+        "operationId": "x402_post_topup_solar_prepaid_pass",
+        "summary": "Solar Prepaid Agent API Pass (72,000 Orbit Seeds · ~14,400 Preflight / 7,200 Standard Calls)",
+        "description": "Solar Prepaid Agent API Pass (72,000 Orbit Seeds · ~14,400 Preflight / 7,200 Standard Calls) — single x402 v2 Base/Solana USDC or Tempo/Stripe MPP settlement immediately returns an Ed25519 X-HU-Seed-Token usable across all 72 Wing III APIs and /api/x402/preflight.",
+        "tags": [
+          "Wing III x402 Sovereign Bazaar"
+        ],
+        "security": [
+          {
+            "x402PaymentSignature": []
+          },
+          {
+            "mppPaymentAuth": []
+          }
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "77.760000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {}
+            }
+          ]
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ttl_days": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "Token validity in days (1..365, default 30)."
+                  }
+                },
+                "additionalProperties": false
+              },
+              "example": {
+                "ttl_days": 30
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Issued Ed25519 X-HU-Seed-Token prepaid agent pass",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "protocol": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "orbit_tier": {
+                      "type": "string"
+                    },
+                    "granted_seeds": {
+                      "type": "integer"
+                    },
+                    "x_hu_seed_token_header_b64u": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "protocol",
+                    "status",
+                    "granted_seeds",
+                    "x_hu_seed_token_header_b64u"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request (Invalid ttl_days parameter)"
           },
           "402": {
             "description": "Payment Required (x402 v2 PAYMENT-REQUIRED + RFC 9110 MPP WWW-Authenticate)"
